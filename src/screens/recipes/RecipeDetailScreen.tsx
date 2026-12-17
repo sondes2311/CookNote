@@ -1,6 +1,7 @@
 
 import React, {
-    useEffect
+    useEffect,
+    useState
 } from "react"
 
 import {
@@ -31,11 +32,17 @@ import {
     spacing
 } from "@/theme/spacing"
 
+import {
+    scaleQuantity
+} from "@/utils/scaleQuantity"
+
 import AppLayout from "@/components/atomic-design/templates/AppLayout"
 
 import RecipeDetailHeader from "@/components/atomic-design/organisms/RecipeDetailHeader"
 
 import IngredientList from "@/components/atomic-design/organisms/IngredientList"
+
+import ServingsSelector from "@/components/atomic-design/molecules/ServingsSelector"
 
 import Text from "@/components/atomic-design/atoms/Text"
 
@@ -86,9 +93,35 @@ function RecipeDetailScreen(
         state => state.loadRecipeById
     )
 
+    // État des portions
+
+    const [selection, setSelection] =
+        useState<{
+            recipeId: string
+            servings: number
+        } | null>(null)
+
+    // Recette actuellement sélectionnée
+
+    const currentRecipe =
+        recipe?.id === recipeId
+            ? recipe
+            : null
+
+    // Nombre de portions
+
+    const servings =
+        selection?.recipeId === recipeId
+
+            ? selection.servings
+
+            : currentRecipe?.servings ?? 1
+
     // Chargement de la recette
 
     useEffect(() => {
+
+        setSelection(null)
 
         void loadRecipeById(recipeId)
 
@@ -97,10 +130,55 @@ function RecipeDetailScreen(
         loadRecipeById
     ])
 
+    // Recalcul des ingrédients
+
+    const scaledIngredients = currentRecipe
+
+        ? currentRecipe.ingredients.map(
+            ingredient => ({
+
+                ...ingredient,
+
+                quantity: scaleQuantity(
+
+                    ingredient.quantity,
+
+                    currentRecipe.servings,
+
+                    servings
+                )
+            })
+        )
+
+        : []
+
+    // Modification du nombre de portions
+
+    function handleServingsChange(value: number) {
+
+        if (
+            Number.isInteger(value) &&
+            value >= 1 &&
+            value <= 8
+        ) {
+
+            setSelection({
+
+                recipeId,
+
+                servings: value
+            })
+        }
+    }
+
+    // Relancer le chargement
+
     function handleRetry() {
 
         void loadRecipeById(recipeId)
     }
+
+    // Navigation
 
     function handleBack() {
 
@@ -217,23 +295,43 @@ function RecipeDetailScreen(
 
                     </View>
 
-                ) : recipe &&
-                    recipe.id === recipeId ? (
-
-                    /* Affichage de la recette */
+                ) : currentRecipe ? (
 
                     <>
 
+                        {/* Informations de la recette */}
+
                         <RecipeDetailHeader
 
-                            recipe={recipe}
+                            recipe={currentRecipe}
+
+                            servings={servings}
                         />
+
+                        {/* Sélecteur de portions */}
+
+                        <ServingsSelector
+
+                            servings={servings}
+
+                            originalServings={
+                                currentRecipe.servings
+                            }
+
+                            onServingsChange={
+                                handleServingsChange
+                            }
+                        />
+
+                        {/* Liste des ingrédients */}
 
                         <IngredientList
 
-                            ingredients={recipe.ingredients}
+                            ingredients={
+                                scaledIngredients
+                            }
 
-                            servings={recipe.servings}
+                            servings={servings}
                         />
 
                     </>

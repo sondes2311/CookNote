@@ -41,7 +41,10 @@ function RecipeDetailHeader(
     props: RecipeDetailHeaderProps
 ) {
 
-    const { recipe } = props
+    const {
+        recipe,
+        servings = recipe.servings
+    } = props
 
     const {
         colors,
@@ -113,9 +116,9 @@ function RecipeDetailHeader(
 
                 </Text>
 
-                {/* Métadonnées */}
-
                 <View style={styles.metadata}>
+
+                    {/* Durée */}
 
                     <View
                         style={[
@@ -162,6 +165,8 @@ function RecipeDetailHeader(
                         </Text>
 
                     </View>
+
+                    {/* Difficulté */}
 
                     <View
                         style={[
@@ -211,6 +216,8 @@ function RecipeDetailHeader(
 
                     </View>
 
+                    {/* Portions dynamiques */}
+
                     <View
                         style={[
                             styles.infoCard,
@@ -237,7 +244,7 @@ function RecipeDetailHeader(
                             ]}
                         >
 
-                            {recipe.servings}
+                            {servings}
 
                         </Text>
 
@@ -251,7 +258,9 @@ function RecipeDetailHeader(
                             ]}
                         >
 
-                            Portions
+                            {servings === 1
+                                ? "Portion"
+                                : "Portions"}
 
                         </Text>
 

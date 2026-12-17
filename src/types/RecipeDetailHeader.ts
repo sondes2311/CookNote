@@ -5,6 +5,8 @@ import type {
 type RecipeDetailHeaderProps = {
 
     recipe: Recipe
+
+    servings?: number
 }
 
 export type {
