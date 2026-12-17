@@ -28,16 +28,11 @@ const useRecipeSearchStore =
 
         searchRecipes: async (query) => {
 
-            const normalizedQuery = query.trim()
+            const normalizedQuery =
+                query.trim()
 
-            if (!normalizedQuery) {
-
-                get().clearSearch()
-
-                return
-            }
-
-            const currentRequest = ++requestVersion
+            const currentRequest =
+                ++requestVersion
 
             set({
 
@@ -52,10 +47,13 @@ const useRecipeSearchStore =
 
             try {
 
-                const results =
-                    await recipeRepository.search(
+                const results = normalizedQuery
+
+                    ? await recipeRepository.search(
                         normalizedQuery
                     )
+
+                    : await recipeRepository.getAll()
 
                 if (
                     currentRequest !== requestVersion
@@ -87,20 +85,19 @@ const useRecipeSearchStore =
                     status: "error",
 
                     error: error instanceof Error
+
                         ? error.message
-                        : "Impossible de rechercher les recettes."
+
+                        : "Impossible de charger les recettes."
                 })
             }
         },
 
         retry: async () => {
 
-            const { query } = get()
-
-            if (query) {
-
-                await get().searchRecipes(query)
-            }
+            await get().searchRecipes(
+                get().query
+            )
         },
 
         clearSearch: () => {

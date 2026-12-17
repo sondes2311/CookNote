@@ -31,6 +31,17 @@ import type {
     Category
 } from "@/types/Recipe"
 
+import type {
+    RecipeFilters as RecipeFiltersState,
+    DifficultyFilter,
+    DurationFilter
+} from "@/types/RecipeFilters"
+
+import {
+    defaultRecipeFilters,
+    hasActiveFilters
+} from "@/utils/filterRecipes"
+
 import AppLayout from "@/components/atomic-design/templates/AppLayout"
 
 import CategoryGrid from "@/components/atomic-design/organisms/CategoryGrid"
@@ -38,6 +49,8 @@ import CategoryGrid from "@/components/atomic-design/organisms/CategoryGrid"
 import RandomRecipe from "@/components/atomic-design/organisms/RandomRecipe"
 
 import RecipeSearchResults from "@/components/atomic-design/organisms/RecipeSearchResults"
+
+import RecipeFilters from "@/components/atomic-design/organisms/RecipeFilters"
 
 import SearchBar from "@/components/atomic-design/molecules/SearchBar"
 
@@ -98,11 +111,32 @@ function DiscoverScreen(
         state => state.session
     )
 
+    // Recherche
+
     const [searchQuery, setSearchQuery] =
         useState("")
 
+    const normalizedQuery =
+        searchQuery.trim()
+
     const debouncedQuery =
-        useDebounce(searchQuery, 400)
+        useDebounce(normalizedQuery, 400)
+
+    // Filtres
+
+    const [filters, setFilters] =
+        useState<RecipeFiltersState>(
+            defaultRecipeFilters
+        )
+
+    const isFiltered =
+        hasActiveFilters(filters)
+
+    const shouldShowResults =
+        normalizedQuery.length > 0 ||
+        isFiltered
+
+    // Store Zustand
 
     const searchRecipes = useRecipeSearchStore(
         state => state.searchRecipes
@@ -112,33 +146,34 @@ function DiscoverScreen(
         state => state.clearSearch
     )
 
-    const isSearching =
-        searchQuery.trim().length > 0
+    // Recherche avec debounce
 
     useEffect(() => {
 
+        if (!shouldShowResults) {
+
+            clearSearch()
+
+            return
+        }
+
         if (
-            debouncedQuery.trim() !==
-            searchQuery.trim()
+            debouncedQuery !== normalizedQuery
         ) {
             return
         }
 
-        if (debouncedQuery.trim()) {
-
-            void searchRecipes(debouncedQuery)
-
-        } else {
-
-            clearSearch()
-        }
+        void searchRecipes(debouncedQuery)
 
     }, [
         debouncedQuery,
-        searchQuery,
+        normalizedQuery,
+        shouldShowResults,
         searchRecipes,
         clearSearch
     ])
+
+    // Nettoyage des résultats
 
     useEffect(() => {
 
@@ -149,10 +184,14 @@ function DiscoverScreen(
 
     }, [clearSearch])
 
-    function handleSearchChange(value: string) {
+    // Modification de la recherche
+
+    function handleSearchChange(
+        value: string
+    ) {
 
         if (
-            value.trim() !== searchQuery.trim()
+            value.trim() !== normalizedQuery
         ) {
 
             clearSearch()
@@ -160,6 +199,43 @@ function DiscoverScreen(
 
         setSearchQuery(value)
     }
+
+    // Modification de la difficulté
+
+    function handleDifficultyChange(
+        difficulty: DifficultyFilter
+    ) {
+
+        setFilters(previous => ({
+
+            ...previous,
+
+            difficulty
+        }))
+    }
+
+    // Modification de la durée
+
+    function handleDurationChange(
+        maxDuration: DurationFilter
+    ) {
+
+        setFilters(previous => ({
+
+            ...previous,
+
+            maxDuration
+        }))
+    }
+
+    // Réinitialisation des filtres
+
+    function handleResetFilters() {
+
+        setFilters(defaultRecipeFilters)
+    }
+
+    // Navigation vers une catégorie
 
     function handleCategoryPress(
         category: Category
@@ -171,6 +247,8 @@ function DiscoverScreen(
         })
     }
 
+    // Navigation vers une recette
+
     function handleRecipePress(
         recipeId: string
     ) {
@@ -180,6 +258,8 @@ function DiscoverScreen(
             recipeId
         })
     }
+
+    // Header de la grille
 
     const header = (
 
@@ -241,7 +321,9 @@ function DiscoverScreen(
 
             title="CookNote"
 
-            subtitle={`Bonjour ${session?.name ?? ""} 👋`}
+            subtitle={
+                `Bonjour ${session?.name ?? ""} 👋`
+            }
 
             scrollable={false}
 
@@ -280,13 +362,32 @@ function DiscoverScreen(
                         placeholder="Rechercher une recette..."
                     />
 
+                    <RecipeFilters
+
+                        filters={filters}
+
+                        onDifficultyChange={
+                            handleDifficultyChange
+                        }
+
+                        onDurationChange={
+                            handleDurationChange
+                        }
+
+                        onReset={
+                            handleResetFilters
+                        }
+                    />
+
                 </View>
 
-                {isSearching ? (
+                {shouldShowResults ? (
 
                     <RecipeSearchResults
 
-                        query={searchQuery}
+                        query={normalizedQuery}
+
+                        filters={filters}
 
                         onRecipePress={
                             handleRecipePress
@@ -323,9 +424,9 @@ const styles = StyleSheet.create({
 
         paddingHorizontal: spacing.lg,
 
-        paddingVertical: spacing.lg,
+        paddingVertical: spacing.md,
 
-        gap: spacing.lg
+        gap: spacing.md
     },
 
     header: {
@@ -335,9 +436,9 @@ const styles = StyleSheet.create({
 
     title: {
 
-        fontSize: 26,
+        fontSize: 24,
 
-        lineHeight: 34,
+        lineHeight: 32,
 
         fontWeight: "700"
     },

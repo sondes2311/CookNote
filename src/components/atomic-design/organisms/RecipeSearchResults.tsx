@@ -1,6 +1,8 @@
 
 import React from "react"
-
+import {
+    filterRecipes
+} from "@/utils/filterRecipes"
 import {
     View,
     FlatList,
@@ -46,10 +48,10 @@ function RecipeSearchResults(
 ) {
 
     const {
-        query,
-        onRecipePress
-    } = props
-
+    query,
+    filters,
+    onRecipePress
+} = props
     const { colors } = useTheme()
 
     const results = useRecipeSearchStore(
@@ -71,7 +73,8 @@ function RecipeSearchResults(
     const retry = useRecipeSearchStore(
         state => state.retry
     )
-
+const filteredResults =
+    filterRecipes(results, filters)
     const renderItem: ListRenderItem<Recipe> =
         ({ item }) => {
 
@@ -263,8 +266,7 @@ function RecipeSearchResults(
         <FlatList
 
             style={styles.list}
-
-            data={results}
+data={filteredResults}
 
             keyExtractor={item => item.id}
 
