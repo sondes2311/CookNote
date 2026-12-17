@@ -4,11 +4,21 @@ import React from "react"
 import { View } from "react-native"
 
 import type {
+    CompositeScreenProps
+} from "@react-navigation/native"
+
+import type {
     NativeStackScreenProps
 } from "@react-navigation/native-stack"
 
 import type {
-    DiscoverStackParamList
+    BottomTabScreenProps
+} from "@react-navigation/bottom-tabs"
+
+import type {
+    DiscoverStackParamList,
+    MainTabParamList,
+    RootStackParamList
 } from "@/types/Navigation"
 
 import AppLayout from "@/components/atomic-design/templates/AppLayout"
@@ -19,13 +29,27 @@ import Button from "@/components/atomic-design/atoms/Button"
 
 import { useAuthStore } from "@/store/useAuthStore"
 
-import { useTheme } from "@/theme/ThemeContext"
-
 import { spacing } from "@/theme/spacing"
 
-type DiscoverScreenProps = NativeStackScreenProps<
-    DiscoverStackParamList,
-    "Discover"
+type DiscoverScreenProps = CompositeScreenProps<
+
+    NativeStackScreenProps<
+        DiscoverStackParamList,
+        "Discover"
+    >,
+
+    CompositeScreenProps<
+
+        BottomTabScreenProps<
+            MainTabParamList,
+            "DiscoverTab"
+        >,
+
+        NativeStackScreenProps<
+            RootStackParamList,
+            "Main"
+        >
+    >
 >
 
 function DiscoverScreen(props: DiscoverScreenProps) {
@@ -36,17 +60,15 @@ function DiscoverScreen(props: DiscoverScreenProps) {
         state => state.session
     )
 
-    const logout = useAuthStore(
-        state => state.logout
-    )
-
-    const { isDark, toggleTheme } = useTheme()
-
     return (
         <AppLayout
             title="Découvrir"
             subtitle={`Bonjour ${session?.name ?? ""}`}
             scrollable
+
+            onProfilePress={() =>
+                navigation.navigate("Profile")
+            }
         >
 
             <View style={{ gap: spacing.lg }}>
@@ -54,6 +76,13 @@ function DiscoverScreen(props: DiscoverScreenProps) {
                 <Text>
                     Découvrez de nouvelles recettes.
                 </Text>
+
+                <Button
+                    title="Scanner un QR Code"
+                    onPress={() =>
+                        navigation.navigate("QRScanner")
+                    }
+                />
 
                 <Button
                     title="Voir les plats principaux"
@@ -83,19 +112,11 @@ function DiscoverScreen(props: DiscoverScreenProps) {
                 />
 
                 <Button
-                    title={
-                        isDark
-                            ? "Thème clair"
-                            : "Thème sombre"
-                    }
+                    title="Mon profil"
                     variant="secondary"
-                    onPress={toggleTheme}
-                />
-
-                <Button
-                    title="Se déconnecter"
-                    variant="danger"
-                    onPress={logout}
+                    onPress={() =>
+                        navigation.navigate("Profile")
+                    }
                 />
 
             </View>

@@ -23,6 +23,10 @@ import AuthNavigator from "@/navigation/AuthNavigator"
 
 import MainNavigator from "@/navigation/MainNavigator"
 
+import ProfileScreen from "@/screens/profile/ProfileScreen"
+
+import QRScannerScreen from "@/screens/scanner/QRScannerScreen"
+
 const Stack =
     createNativeStackNavigator<RootStackParamList>()
 
@@ -71,21 +75,34 @@ function RootNavigator() {
 
                 {session ? (
 
-                    <Stack.Screen
-
-                        name="Main"
-
+                    <Stack.Group
                         navigationKey={session.id}
+                    >
 
-                        component={MainNavigator}
-                    />
+                        <Stack.Screen
+                            name="Main"
+                            component={MainNavigator}
+                        />
+
+                        <Stack.Screen
+                            name="Profile"
+                            component={ProfileScreen}
+                        />
+
+                        <Stack.Screen
+                            name="QRScanner"
+                            component={QRScannerScreen}
+                            options={{
+                                presentation: "modal"
+                            }}
+                        />
+
+                    </Stack.Group>
 
                 ) : (
 
                     <Stack.Screen
-
                         name="Auth"
-
                         component={AuthNavigator}
                     />
 
