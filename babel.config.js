@@ -1,4 +1,3 @@
-
 module.exports = {
   presets: ['module:@react-native/babel-preset'],
   plugins: [
@@ -7,8 +6,9 @@ module.exports = {
       {
         root: ['./'],
         alias: {
-          '@': './src',
+          '^@/(.+)': './src/\\1',
         },
+        extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
       },
     ],
   ],
