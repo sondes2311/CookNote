@@ -1,8 +1,6 @@
 
 import React from "react"
-import {
-    filterRecipes
-} from "@/utils/filterRecipes"
+
 import {
     View,
     FlatList,
@@ -28,6 +26,10 @@ import {
 } from "@/store/useRecipeSearchStore"
 
 import {
+    filterRecipes
+} from "@/utils/filterRecipes"
+
+import {
     categories
 } from "@/constants/categories"
 
@@ -43,15 +45,18 @@ import Text from "@/components/atomic-design/atoms/Text"
 
 import Button from "@/components/atomic-design/atoms/Button"
 
+import FavoriteButton from "@/components/atomic-design/molecules/FavoriteButton"
+
 function RecipeSearchResults(
     props: RecipeSearchResultsProps
 ) {
 
     const {
-    query,
-    filters,
-    onRecipePress
-} = props
+        query,
+        filters,
+        onRecipePress
+    } = props
+
     const { colors } = useTheme()
 
     const results = useRecipeSearchStore(
@@ -73,132 +78,145 @@ function RecipeSearchResults(
     const retry = useRecipeSearchStore(
         state => state.retry
     )
-const filteredResults =
-    filterRecipes(results, filters)
+
+    const filteredResults =
+        filterRecipes(results, filters)
+
+    // Affichage d'une recette
+
     const renderItem: ListRenderItem<Recipe> =
         ({ item }) => {
 
             const category = categories.find(
-                category => category.id === item.category
+                category =>
+                    category.id === item.category
             )
 
             return (
-                <Pressable
-
-                    onPress={() =>
-                        onRecipePress(item.id)
-                    }
-
-                    accessibilityRole="button"
-
-                    accessibilityLabel={item.title}
-
-                    style={({ pressed }) => [
-
+                <View
+                    style={[
                         styles.card,
-
                         {
                             backgroundColor:
                                 colors.surface,
 
                             borderColor:
-                                colors.border,
-
-                            opacity:
-                                pressed ? 0.7 : 1
+                                colors.border
                         }
                     ]}
                 >
 
-                    <View
-                        style={[
-                            styles.image,
+                    <Pressable
+
+                        onPress={() =>
+                            onRecipePress(item.id)
+                        }
+
+                        accessibilityRole="button"
+
+                        accessibilityLabel={
+                            item.title
+                        }
+
+                        style={({ pressed }) => [
+
+                            styles.recipeContent,
+
                             {
-                                backgroundColor:
-                                    colors.background
+                                opacity:
+                                    pressed ? 0.7 : 1
                             }
                         ]}
                     >
 
-                        <Text style={styles.emoji}>
-
-                            {category?.emoji ?? "🍽️"}
-
-                        </Text>
-
-                    </View>
-
-                    <View style={styles.details}>
-
-                        <Text
+                        <View
                             style={[
-                                styles.recipeTitle,
+                                styles.image,
                                 {
-                                    color: colors.text
+                                    backgroundColor:
+                                        colors.background
                                 }
                             ]}
                         >
 
-                            {item.title}
+                            <Text style={styles.emoji}>
 
-                        </Text>
-
-                        <Text
-                            style={{
-                                color: colors.textSecondary
-                            }}
-                        >
-
-                            {category?.title ??
-                                item.category}
-
-                        </Text>
-
-                        <View style={styles.metadata}>
-
-                            <Text
-                                style={{
-                                    color: colors.textSecondary
-                                }}
-                            >
-
-                                ⏱ {item.durationMin} min
-
-                            </Text>
-
-                            <Text
-                                style={[
-                                    styles.difficulty,
-                                    {
-                                        color: colors.primary
-                                    }
-                                ]}
-                            >
-
-                                {item.difficulty}
+                                {category?.emoji ??
+                                    "🍽️"}
 
                             </Text>
 
                         </View>
 
-                    </View>
+                        <View style={styles.details}>
 
-                    <Text
-                        style={[
-                            styles.arrow,
-                            {
-                                color: colors.primary
-                            }
-                        ]}
-                    >
+                            <Text
+                                style={[
+                                    styles.recipeTitle,
+                                    {
+                                        color: colors.text
+                                    }
+                                ]}
+                            >
 
-                        ›
+                                {item.title}
 
-                    </Text>
+                            </Text>
 
-                </Pressable>
+                            <Text
+                                style={{
+                                    color:
+                                        colors.textSecondary
+                                }}
+                            >
+
+                                {category?.title ??
+                                    item.category}
+
+                            </Text>
+
+                            <View style={styles.metadata}>
+
+                                <Text
+                                    style={{
+                                        color:
+                                            colors.textSecondary
+                                    }}
+                                >
+
+                                    ⏱ {item.durationMin} min
+
+                                </Text>
+
+                                <Text
+                                    style={[
+                                        styles.difficulty,
+                                        {
+                                            color:
+                                                colors.primary
+                                        }
+                                    ]}
+                                >
+
+                                    {item.difficulty}
+
+                                </Text>
+
+                            </View>
+
+                        </View>
+
+                    </Pressable>
+
+                    <FavoriteButton
+                        recipeId={item.id}
+                    />
+
+                </View>
             )
         }
+
+    // État de chargement
 
     if (
         status === "loading" ||
@@ -210,9 +228,7 @@ const filteredResults =
             <View style={styles.stateContainer}>
 
                 <ActivityIndicator
-
                     size="large"
-
                     color={colors.primary}
                 />
 
@@ -225,6 +241,8 @@ const filteredResults =
             </View>
         )
     }
+
+    // État d'erreur
 
     if (status === "error") {
 
@@ -262,11 +280,14 @@ const filteredResults =
         )
     }
 
+    // Liste des résultats
+
     return (
         <FlatList
 
             style={styles.list}
-data={filteredResults}
+
+            data={filteredResults}
 
             keyExtractor={item => item.id}
 
@@ -303,8 +324,11 @@ data={filteredResults}
                         }}
                     >
 
-                        {results.length} recette(s)
-                        pour « {query} »
+                        {filteredResults.length} recette(s)
+
+                        {query.trim()
+                            ? ` pour « ${query.trim()} »`
+                            : " correspondant aux filtres"}
 
                     </Text>
 
@@ -341,8 +365,8 @@ data={filteredResults}
                         }}
                     >
 
-                        Essayez un autre titre
-                        ou un autre ingrédient.
+                        Essayez une autre recherche
+                        ou modifiez les filtres.
 
                     </Text>
 
@@ -397,6 +421,17 @@ const styles = StyleSheet.create({
         gap: spacing.md
     },
 
+    recipeContent: {
+
+        flex: 1,
+
+        flexDirection: "row",
+
+        alignItems: "center",
+
+        gap: spacing.md
+    },
+
     image: {
 
         width: 75,
@@ -443,13 +478,6 @@ const styles = StyleSheet.create({
     difficulty: {
 
         fontWeight: "600"
-    },
-
-    arrow: {
-
-        fontSize: 26,
-
-        lineHeight: 32
     },
 
     stateContainer: {

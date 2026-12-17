@@ -1,6 +1,6 @@
 
 import React, { useEffect } from "react"
-
+import FavoriteButton from "@/components/atomic-design/molecules/FavoriteButton"
 import {
     View,
     Pressable,
@@ -226,16 +226,25 @@ function RandomRecipe(props: RandomRecipeProps) {
                                     recipe.category}
                             </Text>
 
-                            <Text
-                                style={[
-                                    styles.recipeTitle,
-                                    {
-                                        color: colors.text
-                                    }
-                                ]}
-                            >
-                                {recipe.title}
-                            </Text>
+                      <View style={styles.recipeTitleRow}>
+
+    <Text
+        style={[
+            styles.recipeTitle,
+            {
+                color: colors.text,
+                flex: 1
+            }
+        ]}
+    >
+        {recipe.title}
+    </Text>
+
+    <FavoriteButton
+        recipeId={recipe.id}
+    />
+
+</View>
 
                             <View style={styles.metadata}>
 
@@ -261,7 +270,7 @@ function RandomRecipe(props: RandomRecipeProps) {
                                         {
                                             backgroundColor:
                                                 colors.background
-                                        }
+                                         }
                                     ]}
                                 >
 
@@ -412,12 +421,23 @@ const styles = StyleSheet.create({
         textTransform: "uppercase"
     },
 
-    recipeTitle: {
+   recipeTitleRow: {
 
-        fontSize: 22,
+    flexDirection: "row",
 
-        fontWeight: "700"
-    },
+    alignItems: "center",
+
+    justifyContent: "space-between",
+
+    gap: spacing.md
+},
+
+recipeTitle: {
+
+    fontSize: 22,
+
+    fontWeight: "700"
+},
 
     metadata: {
 
