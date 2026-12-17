@@ -1,4 +1,4 @@
-
+﻿
 import React from 'react';
 
 import {
@@ -7,7 +7,7 @@ import {
   StyleSheet,
 } from 'react-native';
 
-import Text from '@/components/atoms/Text';
+import Text from '@/components/atomic-design/atoms/Text';
 
 import { useTheme } from '@/theme/ThemeContext';
 import { spacing } from '@/theme/spacing';
@@ -38,7 +38,7 @@ export default function RatingStars({
             disabled={readonly || !onChange}
             onPress={() => onChange?.(star)}
             accessibilityRole="button"
-            accessibilityLabel={`${star} étoile(s) sur 5`}
+            accessibilityLabel={`${star} Ã©toile(s) sur 5`}
             accessibilityState={{
               selected: star <= rating,
               disabled: readonly || !onChange,
@@ -54,7 +54,7 @@ export default function RatingStars({
                     : colors.textSecondary,
               }}
             >
-              {star <= rating ? '★' : '☆'}
+              {star <= rating ? 'â˜…' : 'â˜†'}
             </Text>
           </Pressable>
         ))}
@@ -79,3 +79,4 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
 });
+

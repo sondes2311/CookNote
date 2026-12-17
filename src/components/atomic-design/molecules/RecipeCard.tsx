@@ -1,4 +1,4 @@
-
+﻿
 import React from 'react';
 
 import {
@@ -10,8 +10,8 @@ import {
 
 import type { ImageSourcePropType } from 'react-native';
 
-import Text from '@/components/atoms/Text';
-import Badge from '@/components/atoms/Badge';
+import Text from '@/components/atomic-design/atoms/Text';
+import Badge from '@/components/atomic-design/atoms/Badge';
 
 import { useTheme } from '@/theme/ThemeContext';
 import { spacing, borderRadius } from '@/theme/spacing';
@@ -89,7 +89,7 @@ export default function RecipeCard({
             ]}
           >
             <Text style={styles.placeholderIcon}>
-              🍽️
+              ðŸ½ï¸
             </Text>
           </View>
         )}
@@ -107,7 +107,7 @@ export default function RecipeCard({
           </Text>
 
           <Text variant="caption" muted>
-            ⏱ {duration} min
+            â± {duration} min
           </Text>
 
           <Badge
@@ -142,7 +142,7 @@ export default function RecipeCard({
                 : colors.textSecondary,
             }}
           >
-            {isFavorite ? '♥' : '♡'}
+            {isFavorite ? 'â™¥' : 'â™¡'}
           </Text>
         </Pressable>
       )}
@@ -189,3 +189,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 });
+

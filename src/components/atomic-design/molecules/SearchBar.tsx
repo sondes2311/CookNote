@@ -1,4 +1,4 @@
-
+﻿
 import React from 'react';
 
 import {
@@ -8,7 +8,7 @@ import {
   StyleSheet,
 } from 'react-native';
 
-import Text from '@/components/atoms/Text';
+import Text from '@/components/atomic-design/atoms/Text';
 import { useTheme } from '@/theme/ThemeContext';
 import { spacing, borderRadius } from '@/theme/spacing';
 import { typography } from '@/theme/typography';
@@ -36,7 +36,7 @@ export default function SearchBar({
         },
       ]}
     >
-      <Text style={styles.icon}>🔍</Text>
+      <Text style={styles.icon}>ðŸ”</Text>
 
       <TextInput
         style={[
@@ -65,7 +65,7 @@ export default function SearchBar({
               fontSize: 20,
             }}
           >
-            ✕
+            âœ•
           </Text>
         </Pressable>
       )}
@@ -94,3 +94,4 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
   },
 });
+

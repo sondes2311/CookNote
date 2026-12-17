@@ -1,4 +1,4 @@
-
+﻿
 import React, { useState } from 'react';
 
 import {
@@ -18,29 +18,29 @@ import {
 
 import { spacing } from '@/theme/spacing';
 
-import Button from '@/components/atoms/Button';
-import SearchBar from '@/components/molecules/SearchBar';
+import Button from '@/components/atomic-design/atoms/Button';
+import SearchBar from '@/components/atomic-design/molecules/SearchBar';
 
-import RecipeList from '@/components/organisms/RecipeList';
+import RecipeList from '@/components/atomic-design/organisms/RecipeList';
 
 import type {
   RecipeListItem,
-} from '@/components/organisms/RecipeList';
+} from '@/components/atomic-design/organisms/RecipeList';
 
-import AppLayout from '@/components/templates/AppLayout';
+import AppLayout from '@/components/atomic-design/templates/AppLayout';
 
 const testRecipes: RecipeListItem[] = [
   {
     id: '1',
-    title: 'Pâtes à la tomate',
+    title: 'PÃ¢tes Ã  la tomate',
     category: 'Plats principaux',
     duration: 25,
     difficulty: 'easy',
   },
   {
     id: '2',
-    title: 'Salade composée',
-    category: 'Entrées',
+    title: 'Salade composÃ©e',
+    category: 'EntrÃ©es',
     duration: 15,
     difficulty: 'easy',
   },
@@ -53,7 +53,7 @@ const testRecipes: RecipeListItem[] = [
   },
   {
     id: '4',
-    title: 'Gâteau au chocolat',
+    title: 'GÃ¢teau au chocolat',
     category: 'Desserts',
     duration: 60,
     difficulty: 'hard',
@@ -94,7 +94,7 @@ function DesignSystemScreen() {
 
   return (
     <AppLayout
-      title="🍳 CookNote"
+      title="ðŸ³ CookNote"
       subtitle="Que cuisine-t-on aujourd'hui ?"
       padded={false}
       scrollable={false}
@@ -111,8 +111,8 @@ function DesignSystemScreen() {
         <Button
           title={
             isDark
-              ? '☀️ Thème clair'
-              : '🌙 Thème sombre'
+              ? 'â˜€ï¸ ThÃ¨me clair'
+              : 'ðŸŒ™ ThÃ¨me sombre'
           }
           variant="secondary"
           onPress={toggleTheme}
@@ -121,7 +121,7 @@ function DesignSystemScreen() {
         <View style={styles.testRow}>
           <View style={styles.testButton}>
             <Button
-              title="Succès"
+              title="SuccÃ¨s"
               onPress={() =>
                 setTestState('success')
               }
@@ -171,7 +171,7 @@ function DesignSystemScreen() {
         loading={testState === 'loading'}
         error={
           testState === 'error'
-            ? 'Impossible de récupérer les recettes.'
+            ? 'Impossible de rÃ©cupÃ©rer les recettes.'
             : null
         }
         onFavoritePress={toggleFavorite}
@@ -211,3 +211,4 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 });
+

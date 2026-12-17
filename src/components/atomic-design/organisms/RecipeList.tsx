@@ -1,4 +1,4 @@
-
+﻿
 import React from 'react';
 
 import {
@@ -10,9 +10,9 @@ import {
 
 import type { ImageSourcePropType } from 'react-native';
 
-import RecipeCard from '@/components/molecules/RecipeCard';
-import Text from '@/components/atoms/Text';
-import Button from '@/components/atoms/Button';
+import RecipeCard from '@/components/atomic-design/molecules/RecipeCard';
+import Text from '@/components/atomic-design/atoms/Text';
+import Button from '@/components/atomic-design/atoms/Button';
 
 import { useTheme } from '@/theme/ThemeContext';
 import { spacing } from '@/theme/spacing';
@@ -45,11 +45,11 @@ export default function RecipeList({
   onRecipePress,
   onFavoritePress,
   onRetry,
-  emptyMessage = 'Aucune recette trouvée',
+  emptyMessage = 'Aucune recette trouvÃ©e',
 }: RecipeListProps) {
   const { colors } = useTheme();
 
-  // État de chargement
+  // Ã‰tat de chargement
   if (loading) {
     return (
       <View style={styles.stateContainer}>
@@ -65,12 +65,12 @@ export default function RecipeList({
     );
   }
 
-  // État d'erreur
+  // Ã‰tat d'erreur
   if (error) {
     return (
       <View style={styles.stateContainer}>
         <Text style={styles.stateIcon}>
-          ⚠️
+          âš ï¸
         </Text>
 
         <Text
@@ -86,7 +86,7 @@ export default function RecipeList({
 
         {onRetry && (
           <Button
-            title="Réessayer"
+            title="RÃ©essayer"
             onPress={onRetry}
           />
         )}
@@ -106,7 +106,7 @@ export default function RecipeList({
       ListEmptyComponent={
         <View style={styles.stateContainer}>
           <Text style={styles.stateIcon}>
-            🍽️
+            ðŸ½ï¸
           </Text>
 
           <Text
@@ -173,3 +173,4 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 });
+

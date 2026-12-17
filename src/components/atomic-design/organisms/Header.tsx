@@ -1,4 +1,4 @@
-
+﻿
 import React from 'react';
 
 import {
@@ -7,7 +7,7 @@ import {
   StyleSheet,
 } from 'react-native';
 
-import Text from '@/components/atoms/Text';
+import Text from '@/components/atomic-design/atoms/Text';
 
 import { useTheme } from '@/theme/ThemeContext';
 import { spacing, borderRadius } from '@/theme/spacing';
@@ -55,7 +55,7 @@ export default function Header({
               fontSize: 24,
             }}
           >
-            ‹
+            â€¹
           </Text>
         </Pressable>
       )}
@@ -93,7 +93,7 @@ export default function Header({
           ]}
         >
           <Text style={styles.profileIcon}>
-            👤
+            ðŸ‘¤
           </Text>
         </Pressable>
       )}
@@ -128,3 +128,4 @@ const styles = StyleSheet.create({
     fontSize: 22,
   },
 });
+

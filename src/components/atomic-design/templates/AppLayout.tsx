@@ -1,4 +1,4 @@
-
+﻿
 import React from 'react';
 
 import type { ReactNode } from 'react';
@@ -14,7 +14,7 @@ import {
 
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import Header from '@/components/organisms/Header';
+import Header from '@/components/atomic-design/organisms/Header';
 
 import { useTheme } from '@/theme/ThemeContext';
 import { spacing } from '@/theme/spacing';
@@ -125,3 +125,4 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
 });
+
