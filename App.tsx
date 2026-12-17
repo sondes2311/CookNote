@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 
 import {
   View,
-  ScrollView,
   StyleSheet,
   StatusBar,
   Alert,
@@ -21,28 +20,77 @@ import {
 
 import { spacing } from '@/theme/spacing';
 
-// Atomes
 import Button from '@/components/atoms/Button';
-import Text from '@/components/atoms/Text';
-import Input from '@/components/atoms/Input';
-import Badge from '@/components/atoms/Badge';
-
-// Molécules
 import SearchBar from '@/components/molecules/SearchBar';
-import RecipeCard from '@/components/molecules/RecipeCard';
-import RatingStars from '@/components/molecules/RatingStars';
+
+import Header from '@/components/organisms/Header';
+import RecipeList from '@/components/organisms/RecipeList';
+
+import type {
+  RecipeListItem,
+} from '@/components/organisms/RecipeList';
+
+const testRecipes: RecipeListItem[] = [
+  {
+    id: '1',
+    title: 'Pâtes à la tomate',
+    category: 'Plats principaux',
+    duration: 25,
+    difficulty: 'easy',
+  },
+  {
+    id: '2',
+    title: 'Salade composée',
+    category: 'Entrées',
+    duration: 15,
+    difficulty: 'easy',
+  },
+  {
+    id: '3',
+    title: 'Poulet au four',
+    category: 'Plats principaux',
+    duration: 45,
+    difficulty: 'medium',
+  },
+  {
+    id: '4',
+    title: 'Gâteau au chocolat',
+    category: 'Desserts',
+    duration: 60,
+    difficulty: 'hard',
+  },
+];
+
+type TestState =
+  | 'success'
+  | 'loading'
+  | 'error'
+  | 'empty';
 
 function DesignSystemScreen() {
   const { colors, isDark, toggleTheme } = useTheme();
 
-  // États des atomes
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-
-  // États des molécules
   const [search, setSearch] = useState('');
-  const [rating, setRating] = useState(3);
-  const [favorite, setFavorite] = useState(false);
+  const [favoriteIds, setFavoriteIds] =
+    useState<string[]>([]);
+
+  const [testState, setTestState] =
+    useState<TestState>('success');
+
+  const filteredRecipes = testRecipes.filter(
+    recipe =>
+      recipe.title
+        .toLowerCase()
+        .includes(search.trim().toLowerCase()),
+  );
+
+  function toggleFavorite(id: string) {
+    setFavoriteIds(previous =>
+      previous.includes(id)
+        ? previous.filter(item => item !== id)
+        : [...previous, id],
+    );
+  }
 
   return (
     <SafeAreaView
@@ -52,196 +100,23 @@ function DesignSystemScreen() {
       ]}
     >
       <StatusBar
-        barStyle={isDark ? 'light-content' : 'dark-content'}
+        barStyle={
+          isDark ? 'light-content' : 'dark-content'
+        }
       />
 
-      <ScrollView
-        contentContainerStyle={styles.content}
-        keyboardShouldPersistTaps="handled"
-      >
-        <Text
-          variant="title"
-          style={{ color: colors.primary }}
-        >
-          🍳 CookNote
-        </Text>
+      <Header
+        title="🍳 CookNote"
+        subtitle="Que cuisine-t-on aujourd'hui ?"
+        onProfilePress={() =>
+          Alert.alert('Profil', 'Page profil')
+        }
+      />
 
-        <Text variant="subtitle">
-          Design System
-        </Text>
-
-        <Text muted>
-          Test des composants réutilisables
-        </Text>
-
-        {/* ======================== */}
-        {/* B3 - TEST DES ATOMES     */}
-        {/* ======================== */}
-
-        <View style={styles.section}>
-          <Text variant="title">
-            Test des atomes
-          </Text>
-
-          <Input
-            label="Adresse email"
-            placeholder="exemple@email.com"
-            value={email}
-            onChangeText={setEmail}
-            keyboardType="email-address"
-            autoCapitalize="none"
-          />
-
-          <Input
-            label="Mot de passe"
-            placeholder="Votre mot de passe"
-            value={password}
-            onChangeText={setPassword}
-            password
-            autoCapitalize="none"
-            error={
-              password.length > 0 && password.length < 8
-                ? 'Minimum 8 caractères'
-                : undefined
-            }
-          />
-
-          <Button
-            title="Se connecter"
-            onPress={() =>
-              Alert.alert('Test', 'Bouton principal')
-            }
-          />
-
-          <Button
-            title="Créer un compte"
-            variant="secondary"
-            onPress={() =>
-              Alert.alert('Test', 'Bouton secondaire')
-            }
-          />
-
-          <Button
-            title="Supprimer"
-            variant="danger"
-            onPress={() =>
-              Alert.alert('Test', 'Bouton danger')
-            }
-          />
-
-          <Button
-            title="Chargement"
-            loading
-            onPress={() => {}}
-          />
-
-          <Text variant="subtitle">
-            Difficultés
-          </Text>
-
-          <View style={styles.badges}>
-            <Badge
-              label="Facile"
-              variant="success"
-            />
-
-            <Badge
-              label="Moyen"
-              variant="warning"
-            />
-
-            <Badge
-              label="Difficile"
-              variant="error"
-            />
-          </View>
-        </View>
-
-        {/* ======================== */}
-        {/* B4 - TEST DES MOLÉCULES  */}
-        {/* ======================== */}
-
-        <View
-          style={[
-            styles.separator,
-            { backgroundColor: colors.border },
-          ]}
-        />
-
-        <View style={styles.section}>
-          <Text variant="title">
-            Test des molécules
-          </Text>
-
-          {/* SearchBar */}
-
-          <Text variant="subtitle">
-            Recherche
-          </Text>
-
-          <SearchBar
-            value={search}
-            onChangeText={setSearch}
-          />
-
-          <Text muted>
-            Recherche : {search || 'Aucune recherche'}
-          </Text>
-
-          {/* RecipeCard */}
-
-          <Text variant="subtitle">
-            Carte de recette
-          </Text>
-
-          <RecipeCard
-            title="Pâtes à la tomate"
-            category="Plats principaux"
-            duration={25}
-            difficulty="easy"
-            isFavorite={favorite}
-            onFavoritePress={() =>
-              setFavorite(previous => !previous)
-            }
-            onPress={() =>
-              Alert.alert(
-                'Recette',
-                'Ouverture du détail de la recette',
-              )
-            }
-          />
-
-          <Text muted>
-            {favorite
-              ? 'Recette ajoutée aux favoris'
-              : 'Recette non ajoutée aux favoris'}
-          </Text>
-
-          {/* RatingStars */}
-
-          <Text variant="subtitle">
-            Notation de la recette
-          </Text>
-
-          <RatingStars
-            rating={rating}
-            onChange={setRating}
-          />
-
-          <Text muted>
-            Note sélectionnée : {rating}/5
-          </Text>
-        </View>
-
-        {/* ======================== */}
-        {/* CHANGEMENT DU THÈME      */}
-        {/* ======================== */}
-
-        <View
-          style={[
-            styles.separator,
-            { backgroundColor: colors.border },
-          ]}
+      <View style={styles.controls}>
+        <SearchBar
+          value={search}
+          onChangeText={setSearch}
         />
 
         <Button
@@ -254,7 +129,68 @@ function DesignSystemScreen() {
           onPress={toggleTheme}
         />
 
-      </ScrollView>
+        <View style={styles.testRow}>
+          <View style={styles.testButton}>
+            <Button
+              title="Succès"
+              onPress={() =>
+                setTestState('success')
+              }
+            />
+          </View>
+
+          <View style={styles.testButton}>
+            <Button
+              title="Chargement"
+              onPress={() =>
+                setTestState('loading')
+              }
+            />
+          </View>
+        </View>
+
+        <View style={styles.testRow}>
+          <View style={styles.testButton}>
+            <Button
+              title="Erreur"
+              variant="danger"
+              onPress={() =>
+                setTestState('error')
+              }
+            />
+          </View>
+
+          <View style={styles.testButton}>
+            <Button
+              title="Liste vide"
+              variant="secondary"
+              onPress={() =>
+                setTestState('empty')
+              }
+            />
+          </View>
+        </View>
+      </View>
+
+      <RecipeList
+        recipes={
+          testState === 'empty'
+            ? []
+            : filteredRecipes
+        }
+        favoriteIds={favoriteIds}
+        loading={testState === 'loading'}
+        error={
+          testState === 'error'
+            ? 'Impossible de récupérer les recettes.'
+            : null
+        }
+        onFavoritePress={toggleFavorite}
+        onRecipePress={id =>
+          Alert.alert('Recette', `Recette ${id}`)
+        }
+        onRetry={() => setTestState('success')}
+      />
     </SafeAreaView>
   );
 }
@@ -274,25 +210,17 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 
-  content: {
-    padding: spacing.xl,
-    gap: spacing.lg,
-    paddingBottom: spacing.xxxl,
-  },
-
-  section: {
+  controls: {
+    padding: spacing.lg,
     gap: spacing.md,
-    marginVertical: spacing.lg,
   },
 
-  badges: {
+  testRow: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
     gap: spacing.sm,
   },
 
-  separator: {
-    height: 1,
-    marginVertical: spacing.md,
+  testButton: {
+    flex: 1,
   },
 });
