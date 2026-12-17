@@ -16,7 +16,7 @@ type AuthStackParamList = {
     Register: undefined
 }
 
-// Navigation Découvrir
+// Stack Découvrir
 
 type DiscoverStackParamList = {
 
@@ -31,7 +31,7 @@ type DiscoverStackParamList = {
     }
 }
 
-// Navigation Mes recettes
+// Stack Mes recettes
 
 type MyRecipesStackParamList = {
 
@@ -46,7 +46,7 @@ type MyRecipesStackParamList = {
     }
 }
 
-// Navigation Carnet
+// Stack Carnet
 
 type JournalStackParamList = {
 
