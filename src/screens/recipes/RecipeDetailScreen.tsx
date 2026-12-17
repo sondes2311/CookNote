@@ -3,13 +3,13 @@ import React, {
     useEffect,
     useState
 } from "react"
-
 import {
     View,
     Pressable,
     ActivityIndicator,
     StyleSheet
 } from "react-native"
+import PreparationSteps from "@/components/atomic-design/organisms/PreparationSteps"
 
 import type {
     NativeStackScreenProps
@@ -325,14 +325,19 @@ function RecipeDetailScreen(
 
                         {/* Liste des ingrédients */}
 
-                        <IngredientList
+                      <IngredientList
 
-                            ingredients={
-                                scaledIngredients
-                            }
+    ingredients={
+        scaledIngredients
+    }
 
-                            servings={servings}
-                        />
+    servings={servings}
+/>
+
+<PreparationSteps
+
+    steps={currentRecipe.steps}
+/>
 
                     </>
 
