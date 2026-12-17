@@ -3,12 +3,32 @@ import type {
     Recipe,
     Category
 } from "@/types/Recipe"
+
+import { isRecipe } from "@/utils/guards"
+
 import {
     RecipeNotFoundError
 } from "@/repositories/RecipeNotFoundError"
-import { isRecipe } from "@/utils/guards"
+
+import {
+    SimulatedError
+} from "@/repositories/SimulatedError"
 
 import rawRecipes from "../../assets/data/recipes.json"
+
+// Configuration de la simulation
+
+let simulateErrors = false
+let requestCount = 0
+
+function setSimulateErrors(enabled: boolean): void {
+    simulateErrors = enabled
+    requestCount = 0
+}
+
+function getSimulateErrors(): boolean {
+    return simulateErrors
+}
 
 // Validation du catalogue JSON
 
@@ -36,7 +56,7 @@ function loadCatalog(): Recipe[] {
     return recipes
 }
 
-// Simulation d'un délai entre 300 et 800 ms
+// Délai simulé entre 300 et 800 ms
 
 function delay(): Promise<void> {
     const duration =
@@ -47,7 +67,25 @@ function delay(): Promise<void> {
     })
 }
 
-// Normalisation du texte pour la recherche
+// Simulation d'une erreur sur trois
+
+async function simulateRequest(): Promise<void> {
+    let shouldFail = false
+
+    if (simulateErrors) {
+        requestCount += 1
+
+        shouldFail = requestCount % 3 === 0
+    }
+
+    await delay()
+
+    if (shouldFail) {
+        throw new SimulatedError()
+    }
+}
+
+// Normalisation du texte
 
 function normalizeText(text: string): string {
     return text
@@ -60,7 +98,7 @@ function normalizeText(text: string): string {
 // Récupérer toutes les recettes
 
 async function getAll(): Promise<Recipe[]> {
-    await delay()
+    await simulateRequest()
 
     return loadCatalog()
 }
@@ -68,7 +106,7 @@ async function getAll(): Promise<Recipe[]> {
 // Récupérer une recette par identifiant
 
 async function getById(id: string): Promise<Recipe> {
-    await delay()
+    await simulateRequest()
 
     const recipe = loadCatalog().find(
         item => item.id === id
@@ -81,13 +119,12 @@ async function getById(id: string): Promise<Recipe> {
     return recipe
 }
 
-
 // Récupérer les recettes d'une catégorie
 
 async function getByCategory(
     category: Category
 ): Promise<Recipe[]> {
-    await delay()
+    await simulateRequest()
 
     return loadCatalog().filter(
         recipe => recipe.category === category
@@ -99,7 +136,7 @@ async function getByCategory(
 async function search(
     text: string
 ): Promise<Recipe[]> {
-    await delay()
+    await simulateRequest()
 
     const query = normalizeText(text)
 
@@ -122,7 +159,7 @@ async function search(
 // Récupérer une recette aléatoire
 
 async function getRandom(): Promise<Recipe> {
-    await delay()
+    await simulateRequest()
 
     const recipes = loadCatalog()
 
@@ -148,7 +185,9 @@ const recipeRepository = {
     getById,
     getByCategory,
     search,
-    getRandom
+    getRandom,
+    setSimulateErrors,
+    getSimulateErrors
 }
 
 export {
