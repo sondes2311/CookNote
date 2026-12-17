@@ -27,7 +27,7 @@ import {
 } from "@/theme/spacing"
 
 import Text from "@/components/atomic-design/atoms/Text"
-
+import FavoriteButton from "@/components/atomic-design/molecules/FavoriteButton"
 const difficultyLabels: Record<Difficulty, string> = {
 
     facile: "Facile",
@@ -103,18 +103,27 @@ function RecipeDetailHeader(
 
                 </Text>
 
-                <Text
-                    style={[
-                        styles.title,
-                        {
-                            color: colors.text
-                        }
-                    ]}
-                >
+               <View style={styles.titleRow}>
 
-                    {recipe.title}
+    <Text
+        style={[
+            styles.title,
+            {
+                color: colors.text,
+                flex: 1
+            }
+        ]}
+    >
 
-                </Text>
+        {recipe.title}
+
+    </Text>
+
+    <FavoriteButton
+        recipeId={recipe.id}
+    />
+
+</View>
 
                 <View style={styles.metadata}>
 
@@ -315,14 +324,25 @@ const styles = StyleSheet.create({
         letterSpacing: 1
     },
 
-    title: {
+    titleRow: {
 
-        fontSize: 28,
+    flexDirection: "row",
 
-        lineHeight: 36,
+    alignItems: "center",
 
-        fontWeight: "700"
-    },
+    justifyContent: "space-between",
+
+    gap: spacing.md
+},
+
+title: {
+
+    fontSize: 28,
+
+    lineHeight: 36,
+
+    fontWeight: "700"
+},
 
     metadata: {
 
