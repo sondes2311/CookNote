@@ -3,7 +3,9 @@ import type {
     Recipe,
     Category
 } from "@/types/Recipe"
-
+import {
+    RecipeNotFoundError
+} from "@/repositories/RecipeNotFoundError"
 import { isRecipe } from "@/utils/guards"
 
 import rawRecipes from "../../assets/data/recipes.json"
@@ -73,13 +75,12 @@ async function getById(id: string): Promise<Recipe> {
     )
 
     if (!recipe) {
-        throw new Error(
-            `Recette introuvable : ${id}`
-        )
+        throw new RecipeNotFoundError(id)
     }
 
     return recipe
 }
+
 
 // Récupérer les recettes d'une catégorie
 
