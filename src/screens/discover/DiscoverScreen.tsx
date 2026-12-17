@@ -3,6 +3,14 @@ import React from "react"
 
 import { View } from "react-native"
 
+import type {
+    NativeStackScreenProps
+} from "@react-navigation/native-stack"
+
+import type {
+    DiscoverStackParamList
+} from "@/types/Navigation"
+
 import AppLayout from "@/components/atomic-design/templates/AppLayout"
 
 import Text from "@/components/atomic-design/atoms/Text"
@@ -15,7 +23,14 @@ import { useTheme } from "@/theme/ThemeContext"
 
 import { spacing } from "@/theme/spacing"
 
-function DiscoverScreen() {
+type DiscoverScreenProps = NativeStackScreenProps<
+    DiscoverStackParamList,
+    "Discover"
+>
+
+function DiscoverScreen(props: DiscoverScreenProps) {
+
+    const { navigation } = props
 
     const session = useAuthStore(
         state => state.session
@@ -39,6 +54,33 @@ function DiscoverScreen() {
                 <Text>
                     Découvrez de nouvelles recettes.
                 </Text>
+
+                <Button
+                    title="Voir les plats principaux"
+                    onPress={() =>
+                        navigation.navigate("Category", {
+                            category: "plat"
+                        })
+                    }
+                />
+
+                <Button
+                    title="Voir les desserts"
+                    onPress={() =>
+                        navigation.navigate("Category", {
+                            category: "dessert"
+                        })
+                    }
+                />
+
+                <Button
+                    title="Voir une recette"
+                    onPress={() =>
+                        navigation.navigate("RecipeDetail", {
+                            recipeId: "r-001"
+                        })
+                    }
+                />
 
                 <Button
                     title={
