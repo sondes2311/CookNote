@@ -1,56 +1,37 @@
 
-export type Difficulty =
-  | 'easy'
-  | 'medium'
-  | 'hard';
+type Difficulty = "facile" | "moyen" | "difficile"
 
-export type RecipeCategory =
-  | 'starter'
-  | 'main'
-  | 'dessert'
-  | 'breakfast'
-  | 'snack';
+type Category =
+    | "entree"
+    | "plat"
+    | "dessert"
+    | "petit-dejeuner"
+    | "collation"
 
-export interface Ingredient {
-  id: string;
-  name: string;
-  quantity: number;
-  unit: string;
+type Ingredient = {
+    name: string
+    quantity: number
+    unit: string
 }
 
-export interface Recipe {
-  id: string;
-  title: string;
-  description: string;
-  category: RecipeCategory;
-  difficulty: Difficulty;
-  duration: number;
-  servings: number;
-  ingredients: Ingredient[];
-  steps: string[];
-  image: string;
-  isPersonal: boolean;
-  userId?: string;
-  createdAt?: string;
-  updatedAt?: string;
+type Recipe = {
+    id: string
+    title: string
+    category: Category
+    difficulty: Difficulty
+    durationMin: number
+    servings: number
+    image: string
+    ingredients: Ingredient[]
+    steps: string[]
 }
 
-export const CATEGORY_LABELS: Record<
-  RecipeCategory,
-  string
-> = {
-  starter: 'Entrées',
-  main: 'Plats principaux',
-  dessert: 'Desserts',
-  breakfast: 'Petits-déjeuners',
-  snack: 'Collations',
-};
+type RecipeInput = Omit<Recipe, "id">
 
-export const DIFFICULTY_LABELS: Record<
-  Difficulty,
-  string
-> = {
-  easy: 'Facile',
-  medium: 'Moyen',
-  hard: 'Difficile',
-};
+export type {
+    Difficulty,
+    Category,
+    Ingredient,
+    Recipe,
+    RecipeInput
+}
