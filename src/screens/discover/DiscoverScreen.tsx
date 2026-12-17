@@ -1,7 +1,10 @@
 
 import React from "react"
 
-import { View } from "react-native"
+import {
+    View,
+    StyleSheet
+} from "react-native"
 
 import type {
     CompositeScreenProps
@@ -21,13 +24,21 @@ import type {
     RootStackParamList
 } from "@/types/Navigation"
 
+import type {
+    Category
+} from "@/types/Recipe"
+
 import AppLayout from "@/components/atomic-design/templates/AppLayout"
+
+import CategoryGrid from "@/components/atomic-design/organisms/CategoryGrid"
 
 import Text from "@/components/atomic-design/atoms/Text"
 
 import Button from "@/components/atomic-design/atoms/Button"
 
 import { useAuthStore } from "@/store/useAuthStore"
+
+import { useTheme } from "@/theme/ThemeContext"
 
 import { spacing } from "@/theme/spacing"
 
@@ -56,66 +67,116 @@ function DiscoverScreen(props: DiscoverScreenProps) {
 
     const { navigation } = props
 
+    const { colors } = useTheme()
+
     const session = useAuthStore(
         state => state.session
     )
 
+    function handleCategoryPress(
+        category: Category
+    ) {
+
+        navigation.navigate("Category", {
+
+            category
+        })
+    }
+
     return (
         <AppLayout
-            title="Découvrir"
-            subtitle={`Bonjour ${session?.name ?? ""}`}
-            scrollable
+
+            title="CookNote"
+
+            subtitle={`Bonjour ${session?.name ?? ""} 👋`}
+
+            scrollable={false}
+
+            padded={false}
 
             onProfilePress={() =>
                 navigation.navigate("Profile")
             }
         >
 
-            <View style={{ gap: spacing.lg }}>
+            <View style={styles.container}>
 
-                <Text>
-                    Découvrez de nouvelles recettes.
-                </Text>
+                <View style={styles.heading}>
+
+                    <Text
+                        style={[
+                            styles.title,
+                            {
+                                color: colors.text
+                            }
+                        ]}
+                    >
+
+                        Que cuisine-t-on aujourd'hui ?
+
+                    </Text>
+
+                    <Text
+                        style={[
+                            styles.subtitle,
+                            {
+                                color: colors.textSecondary
+                            }
+                        ]}
+                    >
+
+                        Trouvez votre prochaine inspiration
+                        culinaire.
+
+                    </Text>
+
+                </View>
 
                 <Button
+
                     title="Scanner un QR Code"
+
+                    variant="secondary"
+
                     onPress={() =>
                         navigation.navigate("QRScanner")
                     }
                 />
 
-                <Button
-                    title="Voir les plats principaux"
-                    onPress={() =>
-                        navigation.navigate("Category", {
-                            category: "plat"
-                        })
-                    }
-                />
+                <View style={styles.sectionHeader}>
 
-                <Button
-                    title="Voir les desserts"
-                    onPress={() =>
-                        navigation.navigate("Category", {
-                            category: "dessert"
-                        })
-                    }
-                />
+                    <Text
+                        style={[
+                            styles.sectionTitle,
+                            {
+                                color: colors.text
+                            }
+                        ]}
+                    >
 
-                <Button
-                    title="Voir une recette"
-                    onPress={() =>
-                        navigation.navigate("RecipeDetail", {
-                            recipeId: "r-001"
-                        })
-                    }
-                />
+                        Explorer les catégories
 
-                <Button
-                    title="Mon profil"
-                    variant="secondary"
-                    onPress={() =>
-                        navigation.navigate("Profile")
+                    </Text>
+
+                    <Text
+                        style={[
+                            styles.sectionSubtitle,
+                            {
+                                color: colors.textSecondary
+                            }
+                        ]}
+                    >
+
+                        Choisissez selon vos envies
+
+                    </Text>
+
+                </View>
+
+                <CategoryGrid
+
+                    onCategoryPress={
+                        handleCategoryPress
                     }
                 />
 
@@ -124,5 +185,57 @@ function DiscoverScreen(props: DiscoverScreenProps) {
         </AppLayout>
     )
 }
+
+const styles = StyleSheet.create({
+
+    container: {
+
+        flex: 1,
+
+        paddingHorizontal: spacing.lg,
+
+        paddingTop: spacing.lg,
+
+        gap: spacing.lg
+    },
+
+    heading: {
+
+        gap: spacing.sm
+    },
+
+    title: {
+
+        fontSize: 26,
+
+        lineHeight: 34,
+
+        fontWeight: "700"
+    },
+
+    subtitle: {
+
+        fontSize: 14,
+
+        lineHeight: 21
+    },
+
+    sectionHeader: {
+
+        gap: spacing.xs
+    },
+
+    sectionTitle: {
+
+        fontSize: 20,
+
+        fontWeight: "700"
+    },
+
+    sectionSubtitle: {
+
+        fontSize: 13
+    }
+})
 
 export default DiscoverScreen
