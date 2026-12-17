@@ -1,0 +1,820 @@
+[
+  {
+    "id": "r-001",
+    "title": "Pâtes au thon",
+    "category": "plat",
+    "difficulty": "facile",
+    "durationMin": 20,
+    "servings": 2,
+    "image": "pates-thon.jpg",
+    "ingredients": [
+      {
+        "name": "Pâtes",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Thon",
+        "quantity": 1,
+        "unit": "boîte"
+      },
+      {
+        "name": "Tomates concassées",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Huile d’olive",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Ail",
+        "quantity": 1,
+        "unit": "gousse"
+      }
+    ],
+    "steps": [
+      "Faire cuire les pâtes selon les indications du paquet.",
+      "Faire revenir l’ail dans l’huile et ajouter les tomates.",
+      "Laisser mijoter 8 minutes puis ajouter le thon égoutté.",
+      "Mélanger avec les pâtes égouttées et servir."
+    ]
+  },
+  {
+    "id": "r-002",
+    "title": "Salade tunisienne",
+    "category": "entree",
+    "difficulty": "facile",
+    "durationMin": 15,
+    "servings": 2,
+    "image": "salade-tunisienne.jpg",
+    "ingredients": [
+      {
+        "name": "Tomates",
+        "quantity": 2,
+        "unit": "pièce"
+      },
+      {
+        "name": "Concombre",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 0.5,
+        "unit": "pièce"
+      },
+      {
+        "name": "Citron",
+        "quantity": 0.5,
+        "unit": "pièce"
+      },
+      {
+        "name": "Huile d’olive",
+        "quantity": 2,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Laver les légumes.",
+      "Couper les tomates, le concombre et l’oignon en petits dés.",
+      "Mélanger avec le jus de citron et l’huile d’olive.",
+      "Servir frais."
+    ]
+  },
+  {
+    "id": "r-003",
+    "title": "Salade de riz",
+    "category": "entree",
+    "difficulty": "facile",
+    "durationMin": 25,
+    "servings": 2,
+    "image": "salade-riz.jpg",
+    "ingredients": [
+      {
+        "name": "Riz",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Maïs",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Thon",
+        "quantity": 1,
+        "unit": "boîte"
+      },
+      {
+        "name": "Huile d’olive",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Citron",
+        "quantity": 0.5,
+        "unit": "pièce"
+      }
+    ],
+    "steps": [
+      "Cuire le riz selon le paquet et l’égoutter.",
+      "Refroidir rapidement le riz sous l’eau froide puis bien égoutter.",
+      "Ajouter le maïs, la tomate coupée et le thon égoutté.",
+      "Assaisonner avec l’huile et le citron, puis servir ou réfrigérer immédiatement."
+    ]
+  },
+  {
+    "id": "r-004",
+    "title": "Soupe de légumes",
+    "category": "entree",
+    "difficulty": "facile",
+    "durationMin": 35,
+    "servings": 2,
+    "image": "soupe-legumes.jpg",
+    "ingredients": [
+      {
+        "name": "Carottes",
+        "quantity": 2,
+        "unit": "pièce"
+      },
+      {
+        "name": "Pommes de terre",
+        "quantity": 2,
+        "unit": "pièce"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Eau",
+        "quantity": 600,
+        "unit": "ml"
+      },
+      {
+        "name": "Huile d’olive",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Éplucher et couper les légumes.",
+      "Faire revenir l’oignon dans l’huile.",
+      "Ajouter les légumes et l’eau, puis cuire 25 minutes.",
+      "Mixer la soupe et servir chaud."
+    ]
+  },
+  {
+    "id": "r-005",
+    "title": "Salade de carottes",
+    "category": "entree",
+    "difficulty": "facile",
+    "durationMin": 15,
+    "servings": 2,
+    "image": "salade-carottes.jpg",
+    "ingredients": [
+      {
+        "name": "Carottes",
+        "quantity": 3,
+        "unit": "pièce"
+      },
+      {
+        "name": "Citron",
+        "quantity": 0.5,
+        "unit": "pièce"
+      },
+      {
+        "name": "Huile d’olive",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Cumin",
+        "quantity": 0.5,
+        "unit": "c. à café"
+      }
+    ],
+    "steps": [
+      "Laver, éplucher et râper les carottes.",
+      "Mélanger le jus de citron, l’huile et le cumin.",
+      "Verser la vinaigrette sur les carottes et mélanger."
+    ]
+  },
+  {
+    "id": "r-006",
+    "title": "Ojja aux œufs",
+    "category": "plat",
+    "difficulty": "moyen",
+    "durationMin": 30,
+    "servings": 2,
+    "image": "ojja-oeufs.jpg",
+    "ingredients": [
+      {
+        "name": "Œufs",
+        "quantity": 4,
+        "unit": "pièce"
+      },
+      {
+        "name": "Tomates concassées",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Poivron",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Ail",
+        "quantity": 2,
+        "unit": "gousse"
+      },
+      {
+        "name": "Huile d’olive",
+        "quantity": 2,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Harissa",
+        "quantity": 1,
+        "unit": "c. à café"
+      }
+    ],
+    "steps": [
+      "Faire revenir l’ail et le poivron coupé dans l’huile.",
+      "Ajouter les tomates et la harissa, puis mijoter 15 minutes.",
+      "Casser les œufs dans la sauce.",
+      "Couvrir et cuire jusqu’à ce que les blancs et les jaunes soient pris."
+    ]
+  },
+  {
+    "id": "r-007",
+    "title": "Riz au poulet",
+    "category": "plat",
+    "difficulty": "moyen",
+    "durationMin": 40,
+    "servings": 2,
+    "image": "riz-poulet.jpg",
+    "ingredients": [
+      {
+        "name": "Riz",
+        "quantity": 160,
+        "unit": "g"
+      },
+      {
+        "name": "Blanc de poulet",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Carotte",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Huile d’olive",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Eau",
+        "quantity": 350,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Couper le poulet et les légumes en morceaux.",
+      "Faire revenir l’oignon et le poulet dans l’huile.",
+      "Ajouter la carotte, le riz et l’eau.",
+      "Couvrir et cuire doucement jusqu’à ce que le riz soit tendre et le poulet atteigne 74 °C à cœur."
+    ]
+  },
+  {
+    "id": "r-008",
+    "title": "Couscous aux légumes",
+    "category": "plat",
+    "difficulty": "moyen",
+    "durationMin": 45,
+    "servings": 2,
+    "image": "couscous-legumes.jpg",
+    "ingredients": [
+      {
+        "name": "Semoule de couscous",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Carottes",
+        "quantity": 2,
+        "unit": "pièce"
+      },
+      {
+        "name": "Courgette",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Pois chiches cuits",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Tomates concassées",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Eau",
+        "quantity": 500,
+        "unit": "ml"
+      },
+      {
+        "name": "Huile d’olive",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Couper les légumes.",
+      "Les faire revenir avec l’huile puis ajouter les tomates et une partie de l’eau.",
+      "Laisser mijoter 25 minutes et ajouter les pois chiches en fin de cuisson.",
+      "Préparer la semoule avec le reste d’eau selon le paquet et servir avec les légumes."
+    ]
+  },
+  {
+    "id": "r-009",
+    "title": "Gâteau au chocolat",
+    "category": "dessert",
+    "difficulty": "moyen",
+    "durationMin": 45,
+    "servings": 6,
+    "image": "gateau-chocolat.jpg",
+    "ingredients": [
+      {
+        "name": "Chocolat noir",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Sucre",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Farine",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Œufs",
+        "quantity": 3,
+        "unit": "pièce"
+      }
+    ],
+    "steps": [
+      "Préchauffer le four à 180 °C.",
+      "Faire fondre le chocolat et le beurre.",
+      "Fouetter les œufs et le sucre, puis incorporer le chocolat et la farine.",
+      "Verser dans un moule et cuire environ 25 minutes, jusqu’à ce que le centre soit pris."
+    ]
+  },
+  {
+    "id": "r-010",
+    "title": "Crêpes",
+    "category": "dessert",
+    "difficulty": "facile",
+    "durationMin": 30,
+    "servings": 4,
+    "image": "crepes.jpg",
+    "ingredients": [
+      {
+        "name": "Farine",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Lait",
+        "quantity": 400,
+        "unit": "ml"
+      },
+      {
+        "name": "Œufs",
+        "quantity": 2,
+        "unit": "pièce"
+      },
+      {
+        "name": "Sucre",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Huile",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Mélanger la farine et le sucre.",
+      "Ajouter les œufs et le lait progressivement en fouettant.",
+      "Huiler légèrement une poêle chaude.",
+      "Cuire chaque crêpe des deux côtés."
+    ]
+  },
+  {
+    "id": "r-011",
+    "title": "Riz au lait",
+    "category": "dessert",
+    "difficulty": "facile",
+    "durationMin": 35,
+    "servings": 2,
+    "image": "riz-lait.jpg",
+    "ingredients": [
+      {
+        "name": "Riz rond",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Lait",
+        "quantity": 500,
+        "unit": "ml"
+      },
+      {
+        "name": "Sucre",
+        "quantity": 35,
+        "unit": "g"
+      },
+      {
+        "name": "Vanille",
+        "quantity": 1,
+        "unit": "c. à café"
+      }
+    ],
+    "steps": [
+      "Chauffer le lait avec la vanille.",
+      "Ajouter le riz et cuire doucement en remuant régulièrement.",
+      "Ajouter le sucre en fin de cuisson.",
+      "Répartir dans des bols et servir tiède ou refroidir rapidement au réfrigérateur."
+    ]
+  },
+  {
+    "id": "r-012",
+    "title": "Salade de fruits",
+    "category": "dessert",
+    "difficulty": "facile",
+    "durationMin": 15,
+    "servings": 2,
+    "image": "salade-fruits.jpg",
+    "ingredients": [
+      {
+        "name": "Pomme",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Banane",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Orange",
+        "quantity": 2,
+        "unit": "pièce"
+      },
+      {
+        "name": "Citron",
+        "quantity": 0.5,
+        "unit": "pièce"
+      }
+    ],
+    "steps": [
+      "Laver les fruits et éplucher ceux qui le nécessitent.",
+      "Couper la pomme, la banane et une orange en morceaux.",
+      "Presser l’autre orange et le citron.",
+      "Mélanger et servir frais."
+    ]
+  },
+  {
+    "id": "r-013",
+    "title": "Pancakes",
+    "category": "petit-dejeuner",
+    "difficulty": "facile",
+    "durationMin": 25,
+    "servings": 2,
+    "image": "pancakes.jpg",
+    "ingredients": [
+      {
+        "name": "Farine",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Lait",
+        "quantity": 180,
+        "unit": "ml"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Levure chimique",
+        "quantity": 1,
+        "unit": "c. à café"
+      },
+      {
+        "name": "Sucre",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Huile",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Mélanger la farine, la levure et le sucre.",
+      "Ajouter l’œuf et le lait puis fouetter.",
+      "Chauffer une poêle légèrement huilée.",
+      "Former de petits pancakes et les cuire des deux côtés."
+    ]
+  },
+  {
+    "id": "r-014",
+    "title": "Omelette au fromage",
+    "category": "petit-dejeuner",
+    "difficulty": "facile",
+    "durationMin": 10,
+    "servings": 2,
+    "image": "omelette-fromage.jpg",
+    "ingredients": [
+      {
+        "name": "Œufs",
+        "quantity": 4,
+        "unit": "pièce"
+      },
+      {
+        "name": "Fromage râpé",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Huile",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Battre les œufs dans un bol.",
+      "Chauffer l’huile dans une poêle.",
+      "Verser les œufs et ajouter le fromage.",
+      "Replier l’omelette et cuire jusqu’à ce que les œufs soient pris."
+    ]
+  },
+  {
+    "id": "r-015",
+    "title": "Porridge à la banane",
+    "category": "petit-dejeuner",
+    "difficulty": "facile",
+    "durationMin": 12,
+    "servings": 2,
+    "image": "porridge-banane.jpg",
+    "ingredients": [
+      {
+        "name": "Flocons d’avoine",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Lait",
+        "quantity": 400,
+        "unit": "ml"
+      },
+      {
+        "name": "Banane",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Miel",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Chauffer le lait dans une casserole.",
+      "Ajouter les flocons et remuer 5 à 8 minutes.",
+      "Couper la banane en rondelles.",
+      "Servir le porridge avec la banane et le miel."
+    ]
+  },
+  {
+    "id": "r-016",
+    "title": "Pain perdu",
+    "category": "petit-dejeuner",
+    "difficulty": "facile",
+    "durationMin": 20,
+    "servings": 2,
+    "image": "pain-perdu.jpg",
+    "ingredients": [
+      {
+        "name": "Pain",
+        "quantity": 4,
+        "unit": "tranche"
+      },
+      {
+        "name": "Œufs",
+        "quantity": 2,
+        "unit": "pièce"
+      },
+      {
+        "name": "Lait",
+        "quantity": 150,
+        "unit": "ml"
+      },
+      {
+        "name": "Sucre",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 15,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Battre les œufs avec le lait et le sucre.",
+      "Tremper les tranches de pain dans le mélange.",
+      "Faire fondre le beurre dans une poêle.",
+      "Dorer les tranches des deux côtés jusqu’à cuisson complète des œufs."
+    ]
+  },
+  {
+    "id": "r-017",
+    "title": "Sandwich au thon",
+    "category": "collation",
+    "difficulty": "facile",
+    "durationMin": 10,
+    "servings": 2,
+    "image": "sandwich-thon.jpg",
+    "ingredients": [
+      {
+        "name": "Pain",
+        "quantity": 4,
+        "unit": "tranche"
+      },
+      {
+        "name": "Thon",
+        "quantity": 1,
+        "unit": "boîte"
+      },
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Laitue",
+        "quantity": 4,
+        "unit": "feuille"
+      },
+      {
+        "name": "Yaourt nature",
+        "quantity": 2,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Égoutter le thon et le mélanger avec le yaourt.",
+      "Laver la laitue et la tomate.",
+      "Garnir les tranches de pain avec la préparation et les légumes.",
+      "Refermer les sandwichs et servir."
+    ]
+  },
+  {
+    "id": "r-018",
+    "title": "Popcorn maison",
+    "category": "collation",
+    "difficulty": "facile",
+    "durationMin": 10,
+    "servings": 2,
+    "image": "popcorn.jpg",
+    "ingredients": [
+      {
+        "name": "Maïs à éclater",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Huile",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Sel",
+        "quantity": 1,
+        "unit": "pincée"
+      }
+    ],
+    "steps": [
+      "Chauffer l’huile dans une casserole avec couvercle.",
+      "Ajouter le maïs et couvrir.",
+      "Secouer doucement la casserole de temps en temps.",
+      "Retirer du feu quand les éclatements ralentissent et saler."
+    ]
+  },
+  {
+    "id": "r-019",
+    "title": "Smoothie à la banane",
+    "category": "collation",
+    "difficulty": "facile",
+    "durationMin": 5,
+    "servings": 2,
+    "image": "smoothie-banane.jpg",
+    "ingredients": [
+      {
+        "name": "Bananes",
+        "quantity": 2,
+        "unit": "pièce"
+      },
+      {
+        "name": "Lait",
+        "quantity": 250,
+        "unit": "ml"
+      },
+      {
+        "name": "Yaourt nature",
+        "quantity": 125,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Éplucher les bananes et les couper en morceaux.",
+      "Mettre les ingrédients dans un mixeur.",
+      "Mixer jusqu’à obtenir une texture lisse et servir frais."
+    ]
+  },
+  {
+    "id": "r-020",
+    "title": "Bruschetta à la tomate",
+    "category": "collation",
+    "difficulty": "facile",
+    "durationMin": 15,
+    "servings": 2,
+    "image": "bruschetta.jpg",
+    "ingredients": [
+      {
+        "name": "Pain",
+        "quantity": 4,
+        "unit": "tranche"
+      },
+      {
+        "name": "Tomates",
+        "quantity": 2,
+        "unit": "pièce"
+      },
+      {
+        "name": "Ail",
+        "quantity": 1,
+        "unit": "gousse"
+      },
+      {
+        "name": "Huile d’olive",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Basilic",
+        "quantity": 4,
+        "unit": "feuille"
+      }
+    ],
+    "steps": [
+      "Faire griller les tranches de pain.",
+      "Couper les tomates et mélanger avec l’huile et le basilic.",
+      "Frotter le pain grillé avec l’ail.",
+      "Répartir les tomates sur le pain et servir."
+    ]
+  }
+]

@@ -1,4 +1,4 @@
-﻿
+
 import React from 'react';
 
 import {
@@ -89,7 +89,7 @@ export default function RecipeCard({
             ]}
           >
             <Text style={styles.placeholderIcon}>
-              ðŸ½ï¸
+              🍽️
             </Text>
           </View>
         )}
@@ -107,7 +107,7 @@ export default function RecipeCard({
           </Text>
 
           <Text variant="caption" muted>
-            â± {duration} min
+            ⏱ {duration} min
           </Text>
 
           <Badge
@@ -142,7 +142,7 @@ export default function RecipeCard({
                 : colors.textSecondary,
             }}
           >
-            {isFavorite ? 'â™¥' : 'â™¡'}
+            {isFavorite ? '♥' : '♡'}
           </Text>
         </Pressable>
       )}
