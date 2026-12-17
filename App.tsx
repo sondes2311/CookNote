@@ -4,13 +4,11 @@ import React, { useState } from 'react';
 import {
   View,
   StyleSheet,
-  StatusBar,
   Alert,
 } from 'react-native';
 
 import {
   SafeAreaProvider,
-  SafeAreaView,
 } from 'react-native-safe-area-context';
 
 import {
@@ -23,12 +21,13 @@ import { spacing } from '@/theme/spacing';
 import Button from '@/components/atoms/Button';
 import SearchBar from '@/components/molecules/SearchBar';
 
-import Header from '@/components/organisms/Header';
 import RecipeList from '@/components/organisms/RecipeList';
 
 import type {
   RecipeListItem,
 } from '@/components/organisms/RecipeList';
+
+import AppLayout from '@/components/templates/AppLayout';
 
 const testRecipes: RecipeListItem[] = [
   {
@@ -68,9 +67,10 @@ type TestState =
   | 'empty';
 
 function DesignSystemScreen() {
-  const { colors, isDark, toggleTheme } = useTheme();
+  const { isDark, toggleTheme } = useTheme();
 
   const [search, setSearch] = useState('');
+
   const [favoriteIds, setFavoriteIds] =
     useState<string[]>([]);
 
@@ -93,26 +93,15 @@ function DesignSystemScreen() {
   }
 
   return (
-    <SafeAreaView
-      style={[
-        styles.container,
-        { backgroundColor: colors.background },
-      ]}
+    <AppLayout
+      title="🍳 CookNote"
+      subtitle="Que cuisine-t-on aujourd'hui ?"
+      padded={false}
+      scrollable={false}
+      onProfilePress={() =>
+        Alert.alert('Profil', 'Page profil')
+      }
     >
-      <StatusBar
-        barStyle={
-          isDark ? 'light-content' : 'dark-content'
-        }
-      />
-
-      <Header
-        title="🍳 CookNote"
-        subtitle="Que cuisine-t-on aujourd'hui ?"
-        onProfilePress={() =>
-          Alert.alert('Profil', 'Page profil')
-        }
-      />
-
       <View style={styles.controls}>
         <SearchBar
           value={search}
@@ -189,9 +178,11 @@ function DesignSystemScreen() {
         onRecipePress={id =>
           Alert.alert('Recette', `Recette ${id}`)
         }
-        onRetry={() => setTestState('success')}
+        onRetry={() =>
+          setTestState('success')
+        }
       />
-    </SafeAreaView>
+    </AppLayout>
   );
 }
 
@@ -206,10 +197,6 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-
   controls: {
     padding: spacing.lg,
     gap: spacing.md,
