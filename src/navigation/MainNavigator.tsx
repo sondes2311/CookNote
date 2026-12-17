@@ -17,13 +17,13 @@ import { useAuthStore } from "@/store/useAuthStore"
 
 import { useShoppingStore } from "@/store/useShoppingStore"
 
-import DiscoverScreen from "@/screens/discover/DiscoverScreen"
+import DiscoverNavigator from "@/navigation/DiscoverNavigator"
 
-import MyRecipesScreen from "@/screens/recipes/MyRecipesScreen"
+import MyRecipesNavigator from "@/navigation/MyRecipesNavigator"
+
+import JournalNavigator from "@/navigation/JournalNavigator"
 
 import ShoppingScreen from "@/screens/shopping/ShoppingScreen"
-
-import JournalScreen from "@/screens/journal/JournalScreen"
 
 const Tab =
     createBottomTabNavigator<MainTabParamList>()
@@ -63,7 +63,6 @@ function MainNavigator() {
 
     return (
         <Tab.Navigator
-
             initialRouteName="DiscoverTab"
 
             screenOptions={({ route }) => ({
@@ -86,7 +85,9 @@ function MainNavigator() {
                 },
 
                 tabBarLabelStyle: {
+
                     fontSize: 11,
+
                     fontWeight: "600"
                 },
 
@@ -106,7 +107,7 @@ function MainNavigator() {
 
             <Tab.Screen
                 name="DiscoverTab"
-                component={DiscoverScreen}
+                component={DiscoverNavigator}
                 options={{
                     title: "Découvrir"
                 }}
@@ -114,7 +115,7 @@ function MainNavigator() {
 
             <Tab.Screen
                 name="MyRecipesTab"
-                component={MyRecipesScreen}
+                component={MyRecipesNavigator}
                 options={{
                     title: "Mes recettes"
                 }}
@@ -135,7 +136,7 @@ function MainNavigator() {
 
             <Tab.Screen
                 name="JournalTab"
-                component={JournalScreen}
+                component={JournalNavigator}
                 options={{
                     title: "Carnet"
                 }}
