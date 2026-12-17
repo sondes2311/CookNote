@@ -10,7 +10,7 @@ import {
     StyleSheet
 } from "react-native"
 import PreparationSteps from "@/components/atomic-design/organisms/PreparationSteps"
-
+import AddToShoppingButton from "@/components/atomic-design/molecules/AddToShoppingButton"
 import type {
     NativeStackScreenProps
 } from "@react-navigation/native-stack"
@@ -330,6 +330,13 @@ function RecipeDetailScreen(
     ingredients={
         scaledIngredients
     }
+
+    servings={servings}
+/>
+
+<AddToShoppingButton
+
+    recipe={currentRecipe}
 
     servings={servings}
 />
