@@ -1,21 +1,55 @@
 
-import { createMMKV } from 'react-native-mmkv';
-import type { StateStorage } from 'zustand/middleware';
+import { createMMKV } from "react-native-mmkv"
 
-export const storage = createMMKV({
-  id: 'cooknote-storage',
-});
+import {
+    createJSONStorage
+} from "zustand/middleware"
 
-export const mmkvStorage: StateStorage = {
-  setItem: (name, value) => {
-    storage.set(name, value);
-  },
+import type {
+    StateStorage
+} from "zustand/middleware"
 
-  getItem: name => {
-    return storage.getString(name) ?? null;
-  },
+// Instance MMKV de CookNote
 
-  removeItem: name => {
-    storage.remove(name);
-  },
-};
+const storage = createMMKV({
+    id: "cooknote-storage"
+})
+
+// Adaptateur MMKV pour Zustand
+
+const mmkvStorage: StateStorage = {
+
+    setItem: (name, value) => {
+
+        storage.set(name, value)
+
+    },
+
+    getItem: (name) => {
+
+        return storage.getString(name) ?? null
+
+    },
+
+    removeItem: (name) => {
+
+        storage.remove(name)
+
+    }
+}
+
+// Stockage JSON générique pour persist
+
+function createPersistStorage<T>() {
+
+    return createJSONStorage<T>(
+        () => mmkvStorage
+    )
+
+}
+
+export {
+    storage,
+    mmkvStorage,
+    createPersistStorage
+}
