@@ -4,7 +4,6 @@ import React from "react"
 import {
     View,
     FlatList,
-    Pressable,
     ActivityIndicator,
     StyleSheet
 } from "react-native"
@@ -30,10 +29,6 @@ import {
 } from "@/utils/filterRecipes"
 
 import {
-    categories
-} from "@/constants/categories"
-
-import {
     useTheme
 } from "@/theme/ThemeContext"
 
@@ -45,7 +40,7 @@ import Text from "@/components/atomic-design/atoms/Text"
 
 import Button from "@/components/atomic-design/atoms/Button"
 
-import FavoriteButton from "@/components/atomic-design/molecules/FavoriteButton"
+import RecipeListCard from "@/components/atomic-design/molecules/RecipeListCard"
 
 function RecipeSearchResults(
     props: RecipeSearchResultsProps
@@ -85,136 +80,13 @@ function RecipeSearchResults(
     // Affichage d'une recette
 
     const renderItem: ListRenderItem<Recipe> =
-        ({ item }) => {
+        ({ item }) => (
 
-            const category = categories.find(
-                category =>
-                    category.id === item.category
-            )
-
-            return (
-                <View
-                    style={[
-                        styles.card,
-                        {
-                            backgroundColor:
-                                colors.surface,
-
-                            borderColor:
-                                colors.border
-                        }
-                    ]}
-                >
-
-                    <Pressable
-
-                        onPress={() =>
-                            onRecipePress(item.id)
-                        }
-
-                        accessibilityRole="button"
-
-                        accessibilityLabel={
-                            item.title
-                        }
-
-                        style={({ pressed }) => [
-
-                            styles.recipeContent,
-
-                            {
-                                opacity:
-                                    pressed ? 0.7 : 1
-                            }
-                        ]}
-                    >
-
-                        <View
-                            style={[
-                                styles.image,
-                                {
-                                    backgroundColor:
-                                        colors.background
-                                }
-                            ]}
-                        >
-
-                            <Text style={styles.emoji}>
-
-                                {category?.emoji ??
-                                    "🍽️"}
-
-                            </Text>
-
-                        </View>
-
-                        <View style={styles.details}>
-
-                            <Text
-                                style={[
-                                    styles.recipeTitle,
-                                    {
-                                        color: colors.text
-                                    }
-                                ]}
-                            >
-
-                                {item.title}
-
-                            </Text>
-
-                            <Text
-                                style={{
-                                    color:
-                                        colors.textSecondary
-                                }}
-                            >
-
-                                {category?.title ??
-                                    item.category}
-
-                            </Text>
-
-                            <View style={styles.metadata}>
-
-                                <Text
-                                    style={{
-                                        color:
-                                            colors.textSecondary
-                                    }}
-                                >
-
-                                    ⏱ {item.durationMin} min
-
-                                </Text>
-
-                                <Text
-                                    style={[
-                                        styles.difficulty,
-                                        {
-                                            color:
-                                                colors.primary
-                                        }
-                                    ]}
-                                >
-
-                                    {item.difficulty}
-
-                                </Text>
-
-                            </View>
-
-                        </View>
-
-                    </Pressable>
-
-                    <FavoriteButton
-                        recipeId={item.id}
-                    />
-
-                </View>
-            )
-        }
+            <RecipeListCard
+                recipe={item}
+                onRecipePress={onRecipePress}
+            />
+        )
 
     // État de chargement
 
@@ -233,9 +105,7 @@ function RecipeSearchResults(
                 />
 
                 <Text>
-
                     Recherche en cours...
-
                 </Text>
 
             </View>
@@ -250,9 +120,7 @@ function RecipeSearchResults(
             <View style={styles.stateContainer}>
 
                 <Text style={styles.stateIcon}>
-
                     ⚠️
-
                 </Text>
 
                 <Text
@@ -313,9 +181,7 @@ function RecipeSearchResults(
                             }
                         ]}
                     >
-
                         Résultats de recherche
-
                     </Text>
 
                     <Text
@@ -340,9 +206,7 @@ function RecipeSearchResults(
                 <View style={styles.stateContainer}>
 
                     <Text style={styles.stateIcon}>
-
                         🔍
-
                     </Text>
 
                     <Text
@@ -353,9 +217,7 @@ function RecipeSearchResults(
                             }
                         ]}
                     >
-
                         Aucune recette trouvée
-
                     </Text>
 
                     <Text
@@ -404,80 +266,6 @@ const styles = StyleSheet.create({
         fontSize: 19,
 
         fontWeight: "700"
-    },
-
-    card: {
-
-        flexDirection: "row",
-
-        alignItems: "center",
-
-        borderWidth: 1,
-
-        borderRadius: 16,
-
-        padding: spacing.md,
-
-        gap: spacing.md
-    },
-
-    recipeContent: {
-
-        flex: 1,
-
-        flexDirection: "row",
-
-        alignItems: "center",
-
-        gap: spacing.md
-    },
-
-    image: {
-
-        width: 75,
-
-        height: 80,
-
-        borderRadius: 12,
-
-        alignItems: "center",
-
-        justifyContent: "center"
-    },
-
-    emoji: {
-
-        fontSize: 36,
-
-        lineHeight: 48
-    },
-
-    details: {
-
-        flex: 1,
-
-        gap: spacing.xs
-    },
-
-    recipeTitle: {
-
-        fontSize: 16,
-
-        fontWeight: "700"
-    },
-
-    metadata: {
-
-        flexDirection: "row",
-
-        flexWrap: "wrap",
-
-        gap: spacing.sm
-    },
-
-    difficulty: {
-
-        fontWeight: "600"
     },
 
     stateContainer: {
