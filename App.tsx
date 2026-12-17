@@ -1,4 +1,4 @@
-﻿
+
 import React, { useState } from 'react';
 
 import {
@@ -32,15 +32,15 @@ import AppLayout from '@/components/atomic-design/templates/AppLayout';
 const testRecipes: RecipeListItem[] = [
   {
     id: '1',
-    title: 'PÃ¢tes Ã  la tomate',
+    title: 'Pâtes à la tomate',
     category: 'Plats principaux',
     duration: 25,
     difficulty: 'easy',
   },
   {
     id: '2',
-    title: 'Salade composÃ©e',
-    category: 'EntrÃ©es',
+    title: 'Salade composée',
+    category: 'Entrées',
     duration: 15,
     difficulty: 'easy',
   },
@@ -53,7 +53,7 @@ const testRecipes: RecipeListItem[] = [
   },
   {
     id: '4',
-    title: 'GÃ¢teau au chocolat',
+    title: 'Gâteau au chocolat',
     category: 'Desserts',
     duration: 60,
     difficulty: 'hard',
@@ -94,7 +94,7 @@ function DesignSystemScreen() {
 
   return (
     <AppLayout
-      title="ðŸ³ CookNote"
+      title="🍳 CookNote"
       subtitle="Que cuisine-t-on aujourd'hui ?"
       padded={false}
       scrollable={false}
@@ -111,8 +111,8 @@ function DesignSystemScreen() {
         <Button
           title={
             isDark
-              ? 'â˜€ï¸ ThÃ¨me clair'
-              : 'ðŸŒ™ ThÃ¨me sombre'
+              ? '☀️ Thème clair'
+              : '🌙 Thème sombre'
           }
           variant="secondary"
           onPress={toggleTheme}
@@ -121,7 +121,7 @@ function DesignSystemScreen() {
         <View style={styles.testRow}>
           <View style={styles.testButton}>
             <Button
-              title="SuccÃ¨s"
+              title="Succès"
               onPress={() =>
                 setTestState('success')
               }
@@ -171,7 +171,7 @@ function DesignSystemScreen() {
         loading={testState === 'loading'}
         error={
           testState === 'error'
-            ? 'Impossible de rÃ©cupÃ©rer les recettes.'
+            ? 'Impossible de récupérer les recettes.'
             : null
         }
         onFavoritePress={toggleFavorite}

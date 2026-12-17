@@ -1,4 +1,4 @@
-﻿
+
 import React from 'react';
 
 import {
@@ -45,11 +45,11 @@ export default function RecipeList({
   onRecipePress,
   onFavoritePress,
   onRetry,
-  emptyMessage = 'Aucune recette trouvÃ©e',
+  emptyMessage = 'Aucune recette trouvée',
 }: RecipeListProps) {
   const { colors } = useTheme();
 
-  // Ã‰tat de chargement
+  // État de chargement
   if (loading) {
     return (
       <View style={styles.stateContainer}>
@@ -65,12 +65,12 @@ export default function RecipeList({
     );
   }
 
-  // Ã‰tat d'erreur
+  // État d'erreur
   if (error) {
     return (
       <View style={styles.stateContainer}>
         <Text style={styles.stateIcon}>
-          âš ï¸
+          ⚠️
         </Text>
 
         <Text
@@ -86,7 +86,7 @@ export default function RecipeList({
 
         {onRetry && (
           <Button
-            title="RÃ©essayer"
+            title="Réessayer"
             onPress={onRetry}
           />
         )}
@@ -106,7 +106,7 @@ export default function RecipeList({
       ListEmptyComponent={
         <View style={styles.stateContainer}>
           <Text style={styles.stateIcon}>
-            ðŸ½ï¸
+            🍽️
           </Text>
 
           <Text

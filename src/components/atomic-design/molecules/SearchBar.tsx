@@ -1,4 +1,4 @@
-﻿
+
 import React from 'react';
 
 import {
@@ -36,7 +36,7 @@ export default function SearchBar({
         },
       ]}
     >
-      <Text style={styles.icon}>ðŸ”</Text>
+      <Text style={styles.icon}>🔍</Text>
 
       <TextInput
         style={[
@@ -65,7 +65,7 @@ export default function SearchBar({
               fontSize: 20,
             }}
           >
-            âœ•
+            ✕
           </Text>
         </Pressable>
       )}

@@ -1,4 +1,4 @@
-﻿
+
 import React from 'react';
 
 import {
@@ -55,7 +55,7 @@ export default function Header({
               fontSize: 24,
             }}
           >
-            â€¹
+            ‹
           </Text>
         </Pressable>
       )}
@@ -93,7 +93,7 @@ export default function Header({
           ]}
         >
           <Text style={styles.profileIcon}>
-            ðŸ‘¤
+            👤
           </Text>
         </Pressable>
       )}

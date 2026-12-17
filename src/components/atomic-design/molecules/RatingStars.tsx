@@ -1,4 +1,4 @@
-﻿
+
 import React from 'react';
 
 import {
@@ -38,7 +38,7 @@ export default function RatingStars({
             disabled={readonly || !onChange}
             onPress={() => onChange?.(star)}
             accessibilityRole="button"
-            accessibilityLabel={`${star} Ã©toile(s) sur 5`}
+            accessibilityLabel={`${star} étoile(s) sur 5`}
             accessibilityState={{
               selected: star <= rating,
               disabled: readonly || !onChange,
@@ -54,7 +54,7 @@ export default function RatingStars({
                     : colors.textSecondary,
               }}
             >
-              {star <= rating ? 'â˜…' : 'â˜†'}
+              {star <= rating ? '★' : '☆'}
             </Text>
           </Pressable>
         ))}
