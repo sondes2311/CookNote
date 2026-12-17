@@ -1,6 +1,6 @@
 
 import React, { useState } from "react"
-
+import RootNavigator from "@/navigation/RootNavigator"
 import {
     View,
     StyleSheet,
@@ -293,8 +293,7 @@ function App() {
 
             <ThemeProvider>
 
-                <DesignSystemScreen />
-
+<RootNavigator />
             </ThemeProvider>
 
         </SafeAreaProvider>
