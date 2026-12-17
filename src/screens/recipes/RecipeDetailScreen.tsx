@@ -35,6 +35,8 @@ import AppLayout from "@/components/atomic-design/templates/AppLayout"
 
 import RecipeDetailHeader from "@/components/atomic-design/organisms/RecipeDetailHeader"
 
+import IngredientList from "@/components/atomic-design/organisms/IngredientList"
+
 import Text from "@/components/atomic-design/atoms/Text"
 
 import Button from "@/components/atomic-design/atoms/Button"
@@ -140,14 +142,12 @@ function RecipeDetailScreen(
                             }
                         ]}
                     >
-
                         ← Retour
-
                     </Text>
 
                 </Pressable>
 
-                {/* Chargement */}
+                {/* État de chargement */}
 
                 {status === "loading" ||
                 status === "idle" ? (
@@ -170,6 +170,8 @@ function RecipeDetailScreen(
                     </View>
 
                 ) : status === "error" ? (
+
+                    /* État d'erreur */
 
                     <View style={styles.stateContainer}>
 
@@ -218,12 +220,27 @@ function RecipeDetailScreen(
                 ) : recipe &&
                     recipe.id === recipeId ? (
 
-                    <RecipeDetailHeader
+                    /* Affichage de la recette */
 
-                        recipe={recipe}
-                    />
+                    <>
+
+                        <RecipeDetailHeader
+
+                            recipe={recipe}
+                        />
+
+                        <IngredientList
+
+                            ingredients={recipe.ingredients}
+
+                            servings={recipe.servings}
+                        />
+
+                    </>
 
                 ) : (
+
+                    /* Recette introuvable */
 
                     <View style={styles.stateContainer}>
 
