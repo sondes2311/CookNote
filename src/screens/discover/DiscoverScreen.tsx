@@ -32,6 +32,8 @@ import AppLayout from "@/components/atomic-design/templates/AppLayout"
 
 import CategoryGrid from "@/components/atomic-design/organisms/CategoryGrid"
 
+import RandomRecipe from "@/components/atomic-design/organisms/RandomRecipe"
+
 import Text from "@/components/atomic-design/atoms/Text"
 
 import Button from "@/components/atomic-design/atoms/Button"
@@ -83,6 +85,94 @@ function DiscoverScreen(props: DiscoverScreenProps) {
         })
     }
 
+    function handleRecipePress(
+        recipeId: string
+    ) {
+
+        navigation.navigate("RecipeDetail", {
+
+            recipeId
+        })
+    }
+
+    const header = (
+
+        <View style={styles.header}>
+
+            <View style={styles.heading}>
+
+                <Text
+                    style={[
+                        styles.title,
+                        {
+                            color: colors.text
+                        }
+                    ]}
+                >
+                    Que cuisine-t-on aujourd'hui ?
+                </Text>
+
+                <Text
+                    style={[
+                        styles.subtitle,
+                        {
+                            color: colors.textSecondary
+                        }
+                    ]}
+                >
+                    Trouvez votre prochaine inspiration
+                    culinaire.
+                </Text>
+
+            </View>
+
+            <Button
+
+                title="Scanner un QR Code"
+
+                variant="secondary"
+
+                onPress={() =>
+                    navigation.navigate("QRScanner")
+                }
+            />
+
+            <RandomRecipe
+
+                onRecipePress={
+                    handleRecipePress
+                }
+            />
+
+            <View style={styles.sectionHeader}>
+
+                <Text
+                    style={[
+                        styles.sectionTitle,
+                        {
+                            color: colors.text
+                        }
+                    ]}
+                >
+                    Explorer les catégories
+                </Text>
+
+                <Text
+                    style={[
+                        styles.sectionSubtitle,
+                        {
+                            color: colors.textSecondary
+                        }
+                    ]}
+                >
+                    Choisissez selon vos envies
+                </Text>
+
+            </View>
+
+        </View>
+    )
+
     return (
         <AppLayout
 
@@ -99,88 +189,14 @@ function DiscoverScreen(props: DiscoverScreenProps) {
             }
         >
 
-            <View style={styles.container}>
+            <CategoryGrid
 
-                <View style={styles.heading}>
+                header={header}
 
-                    <Text
-                        style={[
-                            styles.title,
-                            {
-                                color: colors.text
-                            }
-                        ]}
-                    >
-
-                        Que cuisine-t-on aujourd'hui ?
-
-                    </Text>
-
-                    <Text
-                        style={[
-                            styles.subtitle,
-                            {
-                                color: colors.textSecondary
-                            }
-                        ]}
-                    >
-
-                        Trouvez votre prochaine inspiration
-                        culinaire.
-
-                    </Text>
-
-                </View>
-
-                <Button
-
-                    title="Scanner un QR Code"
-
-                    variant="secondary"
-
-                    onPress={() =>
-                        navigation.navigate("QRScanner")
-                    }
-                />
-
-                <View style={styles.sectionHeader}>
-
-                    <Text
-                        style={[
-                            styles.sectionTitle,
-                            {
-                                color: colors.text
-                            }
-                        ]}
-                    >
-
-                        Explorer les catégories
-
-                    </Text>
-
-                    <Text
-                        style={[
-                            styles.sectionSubtitle,
-                            {
-                                color: colors.textSecondary
-                            }
-                        ]}
-                    >
-
-                        Choisissez selon vos envies
-
-                    </Text>
-
-                </View>
-
-                <CategoryGrid
-
-                    onCategoryPress={
-                        handleCategoryPress
-                    }
-                />
-
-            </View>
+                onCategoryPress={
+                    handleCategoryPress
+                }
+            />
 
         </AppLayout>
     )
@@ -188,15 +204,9 @@ function DiscoverScreen(props: DiscoverScreenProps) {
 
 const styles = StyleSheet.create({
 
-    container: {
+    header: {
 
-        flex: 1,
-
-        paddingHorizontal: spacing.lg,
-
-        paddingTop: spacing.lg,
-
-        gap: spacing.lg
+        gap: spacing.xl
     },
 
     heading: {

@@ -1,4 +1,6 @@
 
+import type { ReactElement } from "react"
+
 import type { Category } from "@/types/Recipe"
 
 type CategoryItem = {
@@ -24,6 +26,8 @@ type CategoryCardProps = {
 type CategoryGridProps = {
 
     onCategoryPress: (category: Category) => void
+
+    header?: ReactElement
 }
 
 export type {

@@ -13,9 +13,7 @@ import type {
 
 import CategoryCard from "@/components/atomic-design/molecules/CategoryCard"
 
-import {
-    categories
-} from "@/constants/categories"
+import { categories } from "@/constants/categories"
 
 import type {
     CategoryItem,
@@ -26,7 +24,10 @@ import { spacing } from "@/theme/spacing"
 
 function CategoryGrid(props: CategoryGridProps) {
 
-    const { onCategoryPress } = props
+    const {
+        onCategoryPress,
+        header
+    } = props
 
     const renderItem: ListRenderItem<CategoryItem> =
         ({ item }) => {
@@ -46,6 +47,8 @@ function CategoryGrid(props: CategoryGridProps) {
     return (
         <FlatList
 
+            style={styles.list}
+
             data={categories}
 
             numColumns={2}
@@ -54,9 +57,17 @@ function CategoryGrid(props: CategoryGridProps) {
 
             renderItem={renderItem}
 
+            ListHeaderComponent={header}
+
+            ListHeaderComponentStyle={
+                styles.header
+            }
+
             columnWrapperStyle={styles.row}
 
             contentContainerStyle={styles.content}
+
+            keyboardShouldPersistTaps="handled"
 
             showsVerticalScrollIndicator={false}
         />
@@ -65,11 +76,25 @@ function CategoryGrid(props: CategoryGridProps) {
 
 const styles = StyleSheet.create({
 
+    list: {
+
+        flex: 1
+    },
+
     content: {
 
-        gap: spacing.md,
+        paddingHorizontal: spacing.lg,
 
-        paddingBottom: spacing.xl
+        paddingTop: spacing.lg,
+
+        paddingBottom: spacing.xl,
+
+        gap: spacing.md
+    },
+
+    header: {
+
+        marginBottom: spacing.sm
     },
 
     row: {
@@ -79,9 +104,11 @@ const styles = StyleSheet.create({
 
     item: {
 
-        flex: 1,
+        flexBasis: 0,
 
-        maxWidth: "50%"
+        flexGrow: 1,
+
+        maxWidth: "48%"
     }
 })
 
