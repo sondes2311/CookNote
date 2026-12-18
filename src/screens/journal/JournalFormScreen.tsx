@@ -6,16 +6,27 @@ import React, {
 import {
     View,
     Pressable,
-    StyleSheet,
-    Alert
+    StyleSheet
 } from "react-native"
+import { useDialog } from "@/context/DialogContext"
+import { useIsFocused } from "@react-navigation/native"
+
+import type {
+    CompositeScreenProps
+} from "@react-navigation/native"
 
 import type {
     NativeStackScreenProps
 } from "@react-navigation/native-stack"
 
 import type {
-    JournalStackParamList
+    BottomTabScreenProps
+} from "@react-navigation/bottom-tabs"
+
+import type {
+    JournalStackParamList,
+    MainTabParamList,
+    RootStackParamList
 } from "@/types/Navigation"
 
 import type {
@@ -25,10 +36,6 @@ import type {
 import type {
     Recipe
 } from "@/types/Recipe"
-
-import {
-    recipeRepository
-} from "@/repositories/recipeRepository"
 
 import {
     useJournalStore
@@ -62,13 +69,24 @@ import RatingStars from "@/components/atomic-design/molecules/RatingStars"
 
 import PhotoPicker from "@/components/atomic-design/molecules/PhotoPicker"
 
-type JournalFormScreenProps = NativeStackScreenProps<
-    JournalStackParamList,
-    "JournalForm"
+type JournalFormScreenProps = CompositeScreenProps<
+    NativeStackScreenProps<
+        JournalStackParamList,
+        "JournalForm"
+    >,
+    CompositeScreenProps<
+        BottomTabScreenProps<
+            MainTabParamList,
+            "JournalTab"
+        >,
+        NativeStackScreenProps<
+            RootStackParamList,
+            "Main"
+        >
+    >
 >
 
 const EMPTY_RECIPES: Recipe[] = []
-
 function getToday(): string {
 
     const today = new Date()
@@ -96,6 +114,29 @@ function JournalFormScreen(
     } = props
 
     const { colors } = useTheme()
+
+    const isFocused = useIsFocused()
+
+    const pendingJournalRecipe = useRecipesStore(
+        state => state.pendingJournalRecipe
+    )
+
+    const setPendingJournalRecipe = useRecipesStore(
+        state => state.setPendingJournalRecipe
+    )
+
+    const [scannedRecipe, setScannedRecipe] =
+        useState<Recipe | null>(null)
+
+    const getCatalogForSelection = useRecipesStore(
+        state => state.getCatalogForSelection
+    )
+
+    const {
+        showSuccess,
+        showError,
+        showWarning
+    } = useDialog()
 
     const entryId = route.params?.entryId
 
@@ -195,7 +236,7 @@ function JournalFormScreen(
             try {
 
                 const result =
-                    await recipeRepository.getAll()
+                    await getCatalogForSelection()
 
                 if (active) {
 
@@ -220,14 +261,45 @@ function JournalFormScreen(
             }
         }
 
-        void load()
+        load()
 
         return () => {
 
             active = false
         }
 
-    }, [retry])
+    }, [retry, getCatalogForSelection])
+
+    // Récupérer la recette scannée au retour dans le formulaire
+
+    useEffect(() => {
+
+        if (!isFocused || !pendingJournalRecipe) {
+            return
+        }
+
+        setScannedRecipe(pendingJournalRecipe)
+
+        setSelectedId(pendingJournalRecipe.id)
+
+        setSearch("")
+
+        setPendingJournalRecipe(null)
+
+    }, [
+        isFocused,
+        pendingJournalRecipe,
+        setPendingJournalRecipe
+    ])
+
+    function handleScanRecipe() {
+
+        setPendingJournalRecipe(null)
+
+        navigation.navigate("QRScanner", {
+            mode: "journal"
+        })
+    }
 
     const allRecipes = [
 
@@ -235,6 +307,16 @@ function JournalFormScreen(
 
         ...personalRecipes
     ]
+
+    // Conserver le résultat du scan même si le catalogue n'est pas chargé
+
+    if (
+        scannedRecipe &&
+        !allRecipes.some(recipe => recipe.id === scannedRecipe.id)
+    ) {
+
+        allRecipes.push(scannedRecipe)
+    }
 
     const selectedRecipe =
         allRecipes.find(
@@ -280,24 +362,23 @@ function JournalFormScreen(
 
         if (!selectedId || !selectedTitle) {
 
-            Alert.alert(
+           showWarning(
 
-                "Recette obligatoire",
+    "Recette obligatoire",
 
-                "Veuillez sélectionner une recette."
-            )
-
+    "Veuillez sélectionner une recette."
+)
             return
         }
 
         if (!photoUri.trim()) {
 
-            Alert.alert(
+           showWarning(
 
-                "Photo obligatoire",
+    "Photo obligatoire",
 
-                "Veuillez ajouter une photo."
-            )
+    "Veuillez ajouter une photo."
+)
 
             return
         }
@@ -314,12 +395,12 @@ function JournalFormScreen(
                 !== date
         ) {
 
-            Alert.alert(
+          showWarning(
 
-                "Date invalide",
+    "Date invalide",
 
-                "Utilisez le format AAAA-MM-JJ."
-            )
+    "Utilisez le format AAAA-MM-JJ."
+)
 
             return
         }
@@ -358,38 +439,36 @@ function JournalFormScreen(
                 addEntry(input)
             }
 
-            Alert.alert(
+         showSuccess(
 
-                "Succès",
+    "Succès",
 
-                isEditing
+    isEditing
 
-                    ? "Réalisation modifiée."
+        ? "Réalisation modifiée."
 
-                    : "Réalisation ajoutée au carnet.",
+        : "Réalisation ajoutée au carnet.",
 
-                [
-                    {
-                        text: "OK",
+    [
+        {
+            text: "Continuer",
 
-                        onPress: () =>
-                            navigation.goBack()
-                    }
-                ]
-            )
-
+            onPress: () =>
+                navigation.goBack()
+        }
+    ]
+)
         } catch (error: unknown) {
 
-            Alert.alert(
+showError(
+    "Erreur",
 
-                "Erreur",
+    error instanceof Error
 
-                error instanceof Error
+        ? error.message
 
-                    ? error.message
-
-                    : "Impossible d'enregistrer."
-            )
+        : "Impossible d'enregistrer."
+)
         }
     }
 
@@ -443,6 +522,15 @@ function JournalFormScreen(
                         Choisir une recette
 
                     </Text>
+
+                    <Button
+
+                        title="Scanner un QR Code"
+
+                        variant="secondary"
+
+                        onPress={handleScanRecipe}
+                    />
 
                     <Input
 

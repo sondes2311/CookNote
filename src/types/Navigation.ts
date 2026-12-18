@@ -95,8 +95,11 @@ type RootStackParamList = {
 
     Profile: undefined
 
-    QRScanner: undefined
-}
+QRScanner: {
+
+    mode: "discover" | "journal"
+
+} | undefined}
 
 export type {
     AuthStackParamList,

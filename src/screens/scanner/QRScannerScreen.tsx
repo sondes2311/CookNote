@@ -17,9 +17,13 @@ import {
 } from "@react-navigation/native"
 
 import {
-    CodeScanner
-} from "react-native-vision-camera-barcode-scanner"
+    Camera,
+    useCameraDevice
+} from "react-native-vision-camera"
 
+import {
+    useBarcodeScannerOutput
+} from "react-native-vision-camera-barcode-scanner"
 import type {
     NativeStackScreenProps
 } from "@react-navigation/native-stack"
@@ -35,10 +39,6 @@ import {
 import {
     parseRecipeQRCode
 } from "@/utils/parseRecipeQRCode"
-
-import {
-    recipeRepository
-} from "@/repositories/recipeRepository"
 
 import {
     RecipeNotFoundError
@@ -67,13 +67,27 @@ type QRScannerScreenProps = NativeStackScreenProps<
     "QRScanner"
 >
 
+
 function QRScannerScreen(
     props: QRScannerScreenProps
 ) {
+    const resolveRecipeById = useRecipesStore(
 
-    const { navigation } = props
+        state => state.resolveRecipeById
+
+    )
+    const { navigation, route } = props
+
+    const setPendingJournalRecipe = useRecipesStore(
+        state => state.setPendingJournalRecipe
+    )
 
     const { colors } = useTheme()
+    const backDevice = useCameraDevice("back")
+
+    const frontDevice = useCameraDevice("front")
+
+    const device = backDevice ?? frontDevice
 
     const isFocused = useIsFocused()
 
@@ -169,23 +183,19 @@ function QRScannerScreen(
 
         try {
 
-            const personalRecipe =
-                useRecipesStore
-                    .getState()
-                    .getPersonalRecipes()
-                    .find(
-                        recipe => recipe.id === recipeId
-                    )
-
             const recipe =
-
-                personalRecipe ??
-
-                await recipeRepository.getById(
-                    recipeId
-                )
+                await resolveRecipeById(recipeId)
 
             if (!activeRef.current) {
+
+                return
+            }
+
+            if (route.params?.mode === "journal") {
+
+                setPendingJournalRecipe(recipe)
+
+                navigation.goBack()
 
                 return
             }
@@ -244,6 +254,49 @@ function QRScannerScreen(
         setLoading(false)
     }
 
+    const scannerOutput = useBarcodeScannerOutput({
+
+        barcodeFormats: ["qr-code"],
+
+        onBarcodeScanned: barcodes => {
+
+            const value = barcodes.find(
+                barcode => barcode.rawValue
+            )?.rawValue
+
+            if (value) {
+                handleScan(value)
+            }
+        },
+
+        onError: exception => {
+
+            console.error("Erreur scanner :", exception)
+
+            if (
+                !scanLocked.current &&
+                activeRef.current
+            ) {
+
+                scanLocked.current = true
+
+                setError("Erreur du scanner.")
+            }
+        }
+    })
+
+    useEffect(() => {
+
+        if (hasPermission) {
+
+            console.log("CookNote caméra :", {
+                back: Boolean(backDevice),
+                front: Boolean(frontDevice)
+            })
+        }
+
+    }, [hasPermission, backDevice, frontDevice])
+
     return (
 
         <AppLayout
@@ -276,12 +329,8 @@ function QRScannerScreen(
                         </Text>
 
                         <Text
-                            style={{
-                                textAlign: "center",
-
-                                color:
-                                    colors.textSecondary
-                            }}
+                            style={[styles.centeredText, { color:
+                                    colors.textSecondary }]}
                         >
 
                             Autorisez CookNote à utiliser
@@ -295,7 +344,7 @@ function QRScannerScreen(
                             title="Autoriser la caméra"
 
                             onPress={() =>
-                                void handlePermission()
+                                handlePermission()
                             }
                         />
 
@@ -320,7 +369,7 @@ function QRScannerScreen(
                                     variant="secondary"
 
                                     onPress={() =>
-                                        void Linking.openSettings()
+                                        Linking.openSettings()
                                     }
                                 />
 
@@ -344,54 +393,33 @@ function QRScannerScreen(
                             ]}
                         >
 
-                            <CodeScanner
+                            {device ? (
 
-                                style={styles.camera}
-
-                                isActive={
-                                    isFocused &&
-
-                                    appState === "active" &&
-
-                                    !loading &&
-
-                                    error === null
-                                }
-
-                                barcodeFormats={[
-                                    "qr-code"
-                                ]}
-
-                                onBarcodeScanned={barcodes => {
-
-                                    const value =
-                                        barcodes.find(
-                                            barcode =>
-                                                barcode.rawValue
-                                        )?.rawValue
-
-                                    if (value) {
-
-                                        void handleScan(value)
+                                <Camera
+                                    style={styles.camera}
+                                    device={device}
+                                    outputs={[scannerOutput]}
+                                    isActive={
+                                        isFocused &&
+                                        appState === "active" &&
+                                        !loading &&
+                                        error === null
                                     }
-                                }}
+                                />
 
-                                onError={() => {
+                            ) : (
 
-                                    if (
-                                        !scanLocked.current &&
-                                        activeRef.current
-                                    ) {
+                                <View style={styles.noCamera}>
 
-                                        scanLocked.current = true
+                                    <Text
+                                        style={[styles.centeredText, { color: colors.textSecondary }]}
+                                    >
+                                        Aucune caméra disponible pour le moment.
+                                    </Text>
 
-                                        setError(
-                                            "Erreur du scanner."
-                                        )
-                                    }
-                                }}
-                            />
+                                </View>
 
+                            )}
                         </View>
 
                         {loading ? (
@@ -426,11 +454,7 @@ function QRScannerScreen(
                             >
 
                                 <Text
-                                    style={{
-                                        color: colors.error,
-
-                                        textAlign: "center"
-                                    }}
+                                    style={[styles.centeredText, { color: colors.error }]}
                                 >
 
                                     {error}
@@ -446,12 +470,10 @@ function QRScannerScreen(
 
                             </View>
 
-                        ) : (
+                        ) : device ? (
 
                             <Text
-                                style={{
-                                    textAlign: "center"
-                                }}
+                                style={styles.centeredText}
                             >
 
                                 Placez le QR Code de la recette
@@ -459,7 +481,7 @@ function QRScannerScreen(
 
                             </Text>
 
-                        )}
+                        ) : null}
 
                     </>
 
@@ -483,6 +505,8 @@ function QRScannerScreen(
 }
 
 const styles = StyleSheet.create({
+    centeredText: { textAlign: "center" },
+
 
     container: {
 
@@ -516,6 +540,13 @@ const styles = StyleSheet.create({
     camera: {
 
         flex: 1
+    },
+
+    noCamera: {
+        flex: 1,
+        alignItems: "center",
+        justifyContent: "center",
+        padding: spacing.lg
     },
 
     icon: {
