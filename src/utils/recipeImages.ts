@@ -125,7 +125,20 @@ const recipeImages: Record<
         require("../../assets/images/barres-cereales.jpg"),
 
     "wrap-poulet.jpg":
-        require("../../assets/images/wrap-poulet.jpg"),
+        require("../../assets/images/wrap-poulet.jpg"),"couscous-agneau.jpg":
+    require("../../assets/images/couscous-agneau.jpg"),
+
+"baklawa.jpg":
+    require("../../assets/images/baklawa.jpg"),
+
+"makroudh.jpg":
+    require("../../assets/images/makroudh.jpg"),
+
+"croissants.jpg":
+    require("../../assets/images/croissants.jpg"),
+
+"raviolis.jpg":
+    require("../../assets/images/raviolis.jpg"),
 }
 
 function getRecipeImage(
