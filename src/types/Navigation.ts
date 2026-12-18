@@ -52,9 +52,10 @@ type JournalStackParamList = {
 
     Journal: undefined
 
-    JournalForm: {
-        recipeId?: string
-    } | undefined
+   JournalForm: {
+    recipeId?: string
+    entryId?: string
+} | undefined
 
     JournalDetail: {
         entryId: string

@@ -230,8 +230,8 @@ function ShoppingScreen() {
 
                             </View>
 
-                        ) : null
-                    }
+                     ) : undefined
+}
 
                     renderSectionHeader={({
                         section
@@ -330,7 +330,7 @@ function ShoppingScreen() {
 
                             </View>
 
-                        ) : null
+                                          ) : undefined
                     }
                 />
 
