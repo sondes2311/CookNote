@@ -1,4 +1,3 @@
-
 import React, {
     useState,
     useCallback
@@ -56,6 +55,8 @@ import {
 } from "@/theme/spacing"
 
 import AppLayout from "@/components/atomic-design/templates/AppLayout"
+
+import RecipeTransferActions from "@/components/atomic-design/organisms/RecipeTransferActions"
 
 import RecipeSegment from "@/components/atomic-design/molecules/RecipeSegment"
 
@@ -426,6 +427,12 @@ function MyRecipesScreen(
 
                         onChange={setSegment}
                     />
+
+                    {segment === "personal" && (
+                        <RecipeTransferActions
+                            hasRecipes={personalRecipes.length > 0}
+                        />
+                    )}
 
                 </View>
 
