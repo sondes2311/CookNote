@@ -1,4 +1,3 @@
-
 import { create } from "zustand"
 
 import { persist } from "zustand/middleware"
@@ -148,60 +147,58 @@ const useShoppingStore = create<ShoppingStore>()(
                 }))
             },
 
-            // Cocher ou décocher un ingrédient
+            // Actions individuelles et groupées, limitées au compte connecté
 
-            toggleItem: (itemId) => {
+            toggleItem: itemId => get().toggleItems([itemId]),
+
+            toggleItems: itemIds => {
 
                 const userId = getCurrentUserId()
 
-                if (!userId) {
+                if (!userId || itemIds.length === 0) {
                     return
                 }
 
-                set(state => ({
+                const ids = new Set(itemIds)
 
-                    items: {
+                set(state => {
 
-                        ...state.items,
+                    const items = state.items[userId] ?? []
 
-                        [userId]: (
-                            state.items[userId] ?? []
-                        ).map(item =>
+                    const checked = items.some(item =>
+                        ids.has(item.id) && !item.checked
+                    )
 
-                            item.id === itemId
-                                ? {
-                                    ...item,
-                                    checked: !item.checked
-                                }
-                                : item
-                        )
+                    return {
+                        items: {
+                            ...state.items,
+                            [userId]: items.map(item =>
+                                ids.has(item.id)
+                                    ? { ...item, checked }
+                                    : item
+                            )
+                        }
                     }
-                }))
+                })
             },
 
-            // Supprimer un ingrédient
+            removeItem: itemId => get().removeItems([itemId]),
 
-            removeItem: (itemId) => {
+            removeItems: itemIds => {
 
                 const userId = getCurrentUserId()
 
-                if (!userId) {
+                if (!userId || itemIds.length === 0) {
                     return
                 }
 
+                const ids = new Set(itemIds)
+
                 set(state => ({
-
                     items: {
-
                         ...state.items,
-
-                        [userId]: (
-                            state.items[userId] ?? []
-                        ).filter(
-
-                            item => item.id !== itemId
-
-                        )
+                        [userId]: (state.items[userId] ?? [])
+                            .filter(item => !ids.has(item.id))
                     }
                 }))
             },

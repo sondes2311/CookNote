@@ -1,5 +1,6 @@
 import React, {
-    useMemo
+    useMemo,
+    useState
 } from "react"
 
 import {
@@ -24,6 +25,10 @@ import {
 } from "@/store/useShoppingStore"
 
 import {
+    mergeShoppingItems
+} from "@/utils/mergeShoppingItems"
+
+import {
     useTheme
 } from "@/theme/ThemeContext"
 
@@ -42,7 +47,9 @@ import Button from "@/components/atomic-design/atoms/Button"
 const EMPTY_ITEMS: ShoppingItem[] = []
 
 function ShoppingScreen() {
-const { showDialog } = useDialog()
+    const { showDialog } = useDialog()
+
+    const [mergedView, setMergedView] = useState(false)
     const { colors } = useTheme()
 
     const userId = useAuthStore(
@@ -57,12 +64,12 @@ const { showDialog } = useDialog()
             : EMPTY_ITEMS
     )
 
-    const toggleItem = useShoppingStore(
-        state => state.toggleItem
+    const toggleItems = useShoppingStore(
+        state => state.toggleItems
     )
 
-    const removeItem = useShoppingStore(
-        state => state.removeItem
+    const removeItems = useShoppingStore(
+        state => state.removeItems
     )
 
     const removeChecked = useShoppingStore(
@@ -73,10 +80,33 @@ const { showDialog } = useDialog()
         state => state.clearShoppingList
     )
 
-    const sections = useMemo(
-        () => groupShoppingItems(items),
+    const mergedItems = useMemo(
+        () => mergeShoppingItems(items),
         [items]
     )
+
+    const sections = useMemo(
+        () => groupShoppingItems(mergedView ? mergedItems : items),
+        [items, mergedItems, mergedView]
+    )
+
+    function getSourceIds(itemId: string): string[] {
+
+        if (!mergedView) {
+            return [itemId]
+        }
+
+        return mergedItems.find(item => item.id === itemId)
+            ?.sourceIds ?? []
+    }
+
+    function handleToggleItem(itemId: string) {
+        toggleItems(getSourceIds(itemId))
+    }
+
+    function handleRemoveItem(itemId: string) {
+        removeItems(getSourceIds(itemId))
+    }
 
     const total = items.length
 
@@ -237,9 +267,23 @@ const { showDialog } = useDialog()
 
                                 </View>
 
+                                {mergedView && (
+                                    <Text variant="caption" muted>
+                                        Progression calculée sur les articles par recette.
+                                    </Text>
+                                )}
+
+                                <Button
+                                    title={mergedView
+                                        ? "Afficher par recette"
+                                        : "Fusionner par ingrédient"}
+                                    variant="secondary"
+                                    onPress={() => setMergedView(value => !value)}
+                                />
+
                             </View>
 
-                     ) : undefined
+                        ) : undefined
 }
 
                     renderSectionHeader={({
@@ -267,9 +311,9 @@ const { showDialog } = useDialog()
 
                             item={item}
 
-                            onToggle={toggleItem}
+                            onToggle={handleToggleItem}
 
-                            onRemove={removeItem}
+                            onRemove={handleRemoveItem}
                         />
 
                     )}
