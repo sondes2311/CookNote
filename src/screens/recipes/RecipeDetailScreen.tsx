@@ -14,7 +14,7 @@ import AddToShoppingButton from "@/components/atomic-design/molecules/AddToShopp
 import type {
     NativeStackScreenProps
 } from "@react-navigation/native-stack"
-
+import RecipeQRCode from "@/components/atomic-design/molecules/RecipeQRCode"
 import type {
     DiscoverStackParamList,
     MyRecipesStackParamList
@@ -296,7 +296,12 @@ function RecipeDetailScreen(
                     <>
 
                         {/* Informations de la recette */}
+<RecipeQRCode
 
+    recipeId={currentRecipe.id}
+
+    recipeTitle={currentRecipe.title}
+/>
                         <RecipeDetailHeader
 
                             recipe={currentRecipe}

@@ -80,10 +80,15 @@ const { showDialog } = useDialog()
 
     const total = items.length
 
-    const checkedCount = items.filter(
-        item => item.checked
-    ).length
+   const checkedCount = useShoppingStore(
+    state => userId
 
+        ? (state.items[userId] ?? [])
+            .filter(item => item.checked)
+            .length
+
+        : 0
+)
     const remaining = total - checkedCount
 
     const progress = total > 0

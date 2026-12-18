@@ -103,9 +103,15 @@ const { showDialog } = useDialog()
     }))
 )
 
-    const averageRating =
-        calculateAverageRating(entries ?? [])
+ const averageRating = useJournalStore(
+    state => userId
 
+        ? calculateAverageRating(
+            state.entries[userId] ?? []
+        )
+
+        : 0
+)
    function handleLogout() {
 
     showDialog(

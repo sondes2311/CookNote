@@ -13,8 +13,7 @@ import type {
 } from "@/types/PhotoPicker"
 
 import {
-    selectAndSavePhoto,
-    captureAndSavePhoto
+    selectAndSavePhoto
 } from "@/utils/photoStorage"
 
 import {
@@ -28,6 +27,8 @@ import {
 import Text from "@/components/atomic-design/atoms/Text"
 
 import Button from "@/components/atomic-design/atoms/Button"
+
+import PhotoCamera from "@/components/atomic-design/organisms/PhotoCamera"
 
 function PhotoPicker(
     props: PhotoPickerProps
@@ -45,29 +46,22 @@ const { showError } = useDialog()
 
     const { colors } = useTheme()
 
-    const [loading, setLoading] =
-        useState<"gallery" | "camera" | null>(
-            null
-        )
+    const [loading, setLoading] = useState(false)
 
-    async function handleSelect(
-        source: "gallery" | "camera"
-    ) {
+    const [cameraOpen, setCameraOpen] = useState(false)
 
-        if (loading !== null) {
+    async function handleSelect() {
+
+        if (loading || cameraOpen) {
 
             return
         }
 
-        setLoading(source)
+        setLoading(true)
 
         try {
 
-            const uri = source === "camera"
-
-                ? await captureAndSavePhoto()
-
-                : await selectAndSavePhoto()
+            const uri = await selectAndSavePhoto()
 
             if (uri) {
 
@@ -76,21 +70,26 @@ const { showError } = useDialog()
 
         } catch (error: unknown) {
 
-        showError(
+            showError(
 
-    "Erreur photo",
+                "Erreur photo",
 
-    error instanceof Error
-
-        ? error.message
-
-        : "Impossible de récupérer la photo."
-)
+                error instanceof Error
+                    ? error.message
+                    : "Impossible de récupérer la photo."
+            )
 
         } finally {
 
-            setLoading(null)
+            setLoading(false)
         }
+    }
+
+    function handleCapture(uri: string) {
+
+        onChange(uri)
+
+        setCameraOpen(false)
     }
 
     return (
@@ -145,11 +144,9 @@ const { showError } = useDialog()
 
                 title="📷 Prendre une photo"
 
-                loading={loading === "camera"}
+                disabled={loading || cameraOpen}
 
-                onPress={() =>
-                    handleSelect("camera")
-                }
+                onPress={() => setCameraOpen(true)}
             />
 
             <Button
@@ -165,12 +162,23 @@ const { showError } = useDialog()
 
                 variant="secondary"
 
-                loading={loading === "gallery"}
+                loading={loading}
 
-                onPress={() =>
-                    handleSelect("gallery")
-                }
+                disabled={cameraOpen}
+
+                onPress={handleSelect}
             />
+
+            {cameraOpen && (
+
+                <PhotoCamera
+
+                    onCapture={handleCapture}
+
+                    onClose={() => setCameraOpen(false)}
+                />
+
+            )}
 
         </View>
     )
