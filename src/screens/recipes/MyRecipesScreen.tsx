@@ -3,11 +3,10 @@ import React, {
     useState,
     useCallback
 } from "react"
-
+import { useDialog } from "@/context/DialogContext"
 import {
     View,
     FlatList,
-    Alert,
     ActivityIndicator,
     StyleSheet
 } from "react-native"
@@ -72,7 +71,6 @@ type MyRecipesScreenProps = NativeStackScreenProps<
     MyRecipesStackParamList,
     "MyRecipes"
 >
-
 const emptyRecipes: Recipe[] = []
 
 const emptyFavorites: string[] = []
@@ -84,7 +82,7 @@ function MyRecipesScreen(
     const { navigation } = props
 
     const { colors } = useTheme()
-
+    const { showDialog, showError } = useDialog()
     // Segment sélectionné
 
     const [segment, setSegment] =
@@ -120,7 +118,7 @@ function MyRecipesScreen(
         state => userId
 
             ? state.personalRecipes[userId]
-                ?? emptyRecipes
+            ?? emptyRecipes
 
             : emptyRecipes
     )
@@ -135,7 +133,7 @@ function MyRecipesScreen(
         state => userId
 
             ? state.favorites[userId]
-                ?? emptyFavorites
+            ?? emptyFavorites
 
             : emptyFavorites
     )
@@ -150,7 +148,11 @@ function MyRecipesScreen(
 
         useCallback(() => {
 
-            void loadRecipes()
+            if (!userId) {
+                return
+            }
+
+            loadRecipes()
 
         }, [loadRecipes, userId])
     )
@@ -208,6 +210,7 @@ function MyRecipesScreen(
     function handleDelete(recipeId: string) {
 
         const recipe = personalRecipes.find(
+
             item => item.id === recipeId
         )
 
@@ -216,18 +219,13 @@ function MyRecipesScreen(
             return
         }
 
-        Alert.alert(
+        showDialog(
 
             "Supprimer la recette",
 
             `Voulez-vous vraiment supprimer « ${recipe.title} » ?`,
 
             [
-                {
-                    text: "Annuler",
-
-                    style: "cancel"
-                },
 
                 {
                     text: "Supprimer",
@@ -243,8 +241,10 @@ function MyRecipesScreen(
 
                             if (!deleted) {
 
-                                Alert.alert(
+                                showError(
+
                                     "Erreur",
+
                                     "La recette n'a pas pu être supprimée."
                                 )
 
@@ -253,22 +253,30 @@ function MyRecipesScreen(
 
                             removeFavorite(recipeId)
 
-                        } catch (error: unknown) {
+                        } catch (caughtError: unknown) {
 
-                            Alert.alert(
+                            showError(
 
                                 "Erreur",
 
-                                error instanceof Error
+                                caughtError instanceof Error
 
-                                    ? error.message
+                                    ? caughtError.message
 
                                     : "Impossible de supprimer la recette."
                             )
                         }
                     }
+                },
+
+                {
+                    text: "Annuler",
+
+                    style: "cancel"
                 }
-            ]
+            ],
+
+            "danger"
         )
     }
 
@@ -453,10 +461,7 @@ function MyRecipesScreen(
                             ⚠️
                         </Text>
 
-                        <Text style={{
-                            color: colors.error,
-                            textAlign: "center"
-                        }}>
+                        <Text style={[styles.centeredText, { color: colors.error }]}>
                             {error ??
                                 "Impossible de charger les recettes."}
                         </Text>
@@ -466,7 +471,7 @@ function MyRecipesScreen(
                             title="Réessayer"
 
                             onPress={() => {
-                                void loadRecipes()
+                                loadRecipes()
                             }}
                         />
 
@@ -520,13 +525,7 @@ function MyRecipesScreen(
                                 </Text>
 
                                 <Text
-                                    style={{
-                                        color: colors.textSecondary,
-
-                                        textAlign: "center",
-
-                                        lineHeight: 22
-                                    }}
+                                    style={[styles.centeredText, styles.descriptionLineHeight, { color: colors.textSecondary }]}
                                 >
 
                                     {segment === "favorites"
@@ -561,6 +560,9 @@ function MyRecipesScreen(
 }
 
 const styles = StyleSheet.create({
+    centeredText: { textAlign: "center" },
+    descriptionLineHeight: { lineHeight: 22 },
+
 
     container: {
 

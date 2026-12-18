@@ -5,10 +5,11 @@ import React, {
 import {
     View,
     SectionList,
-    StyleSheet,
-    Alert
+    StyleSheet
 } from "react-native"
-
+import {
+    useDialog
+} from "@/context/DialogContext"
 import type {
     ShoppingItem
 } from "@/types/ShoppingItem"
@@ -41,7 +42,7 @@ import Button from "@/components/atomic-design/atoms/Button"
 const EMPTY_ITEMS: ShoppingItem[] = []
 
 function ShoppingScreen() {
-
+const { showDialog } = useDialog()
     const { colors } = useTheme()
 
     const userId = useAuthStore(
@@ -93,57 +94,60 @@ function ShoppingScreen() {
 
     function handleRemoveChecked() {
 
-        Alert.alert(
+    showDialog(
 
-            "Articles achetés",
+        "Articles achetés",
 
-            "Supprimer tous les articles cochés ?",
+        "Voulez-vous supprimer tous les articles cochés ?",
 
-            [
+        [
 
-                {
-                    text: "Annuler",
+            {
+                text: "Supprimer",
 
-                    style: "cancel"
-                },
+                style: "destructive",
 
-                {
-                    text: "Supprimer",
+                onPress: removeChecked
+            },
 
-                    style: "destructive",
+            {
+                text: "Annuler",
 
-                    onPress: removeChecked
-                }
-            ]
-        )
-    }
+                style: "cancel"
+            }
+        ],
 
-    function handleClear() {
+        "danger"
+    )
+}
+  function handleClear() {
 
-        Alert.alert(
+    showDialog(
 
-            "Vider la liste",
+        "Vider la liste de courses",
 
-            "Voulez-vous supprimer toutes vos courses ?",
+        "Tous les articles de votre liste seront supprimés.",
 
-            [
+        [
 
-                {
-                    text: "Annuler",
+            {
+                text: "Vider la liste",
 
-                    style: "cancel"
-                },
+                style: "destructive",
 
-                {
-                    text: "Vider",
+                onPress: clearShoppingList
+            },
 
-                    style: "destructive",
+            {
+                text: "Annuler",
 
-                    onPress: clearShoppingList
-                }
-            ]
-        )
-    }
+                style: "cancel"
+            }
+        ],
+
+        "danger"
+    )
+}
 
     return (
 
@@ -282,12 +286,8 @@ function ShoppingScreen() {
                             </Text>
 
                             <Text
-                                style={{
-                                    color:
-                                        colors.textSecondary,
-
-                                    textAlign: "center"
-                                }}
+                                style={[styles.centeredText, { color:
+                                        colors.textSecondary }]}
                             >
 
                                 Ajoutez les ingrédients
@@ -341,6 +341,8 @@ function ShoppingScreen() {
 }
 
 const styles = StyleSheet.create({
+    centeredText: { textAlign: "center" },
+
 
     container: {
 

@@ -73,24 +73,16 @@ function ShoppingItemRow(
                         styles.checkbox,
                         {
                             borderColor:
-                                colors.primary,
-
-                            backgroundColor:
-                                item.checked
-                                    ? colors.primary
-                                    : "transparent"
-                        }
+                                colors.primary
+                        },
+                        item.checked ? { backgroundColor: colors.primary } : styles.transparentCheckbox
                     ]}
                 >
 
                     {item.checked && (
 
                         <Text
-                            style={{
-                                color: "#FFFFFF",
-
-                                fontWeight: "700"
-                            }}
+                            style={[styles.whiteText, styles.boldText]}
                         >
                             ✓
                         </Text>
@@ -109,15 +101,9 @@ function ShoppingItemRow(
 
                                     ? colors.textSecondary
 
-                                    : colors.text,
-
-                                textDecorationLine:
-                                    item.checked
-
-                                        ? "line-through"
-
-                                        : "none"
-                            }
+                                    : colors.text
+                            },
+                            item.checked ? styles.checkedName : styles.uncheckedName
                         ]}
                     >
 
@@ -156,11 +142,7 @@ function ShoppingItemRow(
             >
 
                 <Text
-                    style={{
-                        color: colors.error,
-
-                        fontSize: 22
-                    }}
+                    style={[styles.removeIcon, { color: colors.error }]}
                 >
 
                     ✕
@@ -174,6 +156,14 @@ function ShoppingItemRow(
 }
 
 const styles = StyleSheet.create({
+    transparentCheckbox: { backgroundColor: "transparent" },
+    checkedName: { textDecorationLine: "line-through" },
+    uncheckedName: { textDecorationLine: "none" },
+
+    whiteText: { color: "#FFFFFF" },
+    boldText: { fontWeight: "700" },
+    removeIcon: { fontSize: 22 },
+
 
     container: {
 

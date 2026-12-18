@@ -104,7 +104,7 @@ const { colors } = useTheme()
 
         useCallback(() => {
 
-            void loadByCategory(category)
+            loadByCategory(category)
 
         }, [
             category,
@@ -122,7 +122,7 @@ const { colors } = useTheme()
 
     function handleRetry() {
 
-        void loadByCategory(category)
+        loadByCategory(category)
     }
 
     function handleRecipePress(
@@ -280,11 +280,7 @@ const header = (
                             </Text>
 
                             <Text
-                                style={{
-                                    color: colors.error,
-
-                                    textAlign: "center"
-                                }}
+                                style={[styles.centeredText, { color: colors.error }]}
                             >
 
                                 {error ??
@@ -381,11 +377,7 @@ const header = (
                                 </Text>
 
                                 <Text
-                                    style={{
-                                        color: colors.textSecondary,
-
-                                        textAlign: "center"
-                                    }}
+                                    style={[styles.centeredText, { color: colors.textSecondary }]}
                                 >
 
                                     Cette catégorie ne contient
@@ -415,6 +407,8 @@ const header = (
 }
 
 const styles = StyleSheet.create({
+    centeredText: { textAlign: "center" },
+
 
     container: {
 

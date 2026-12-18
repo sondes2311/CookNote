@@ -1,9 +1,8 @@
 
 import React from "react"
-
+import { useDialog } from "@/context/DialogContext"
 import {
     View,
-    Alert,
     StyleSheet
 } from "react-native"
 
@@ -39,7 +38,7 @@ function AddToShoppingButton(
         recipe,
         servings
     } = props
-
+const { showSuccess, showError } = useDialog()
     const { colors } = useTheme()
 
     const userId = useAuthStore(
@@ -75,32 +74,30 @@ function AddToShoppingButton(
                 recipe,
                 servings
             )
+showSuccess(
 
-            Alert.alert(
+    "Ajout réussi",
 
-                "Ajout réussi",
+    `${recipe.ingredients.length} ingrédient(s) pour ${servings} personne(s) ont été ajoutés à votre liste de courses.`,
 
-                `${recipe.ingredients.length} ingrédient(s) pour ${servings} personne(s) ont été ajoutés à votre liste de courses.`,
-
-                [
-                    {
-                        text: "OK"
-                    }
-                ]
-            )
+    [
+        {
+            text: "OK"
+        }
+    ]
+)
 
         } catch (error: unknown) {
+showError(
 
-            Alert.alert(
+    "Erreur",
 
-                "Erreur",
+    error instanceof Error
 
-                error instanceof Error
+        ? error.message
 
-                    ? error.message
-
-                    : "Impossible d'ajouter les ingrédients."
-            )
+        : "Impossible d'ajouter les ingrédients."
+)
         }
     }
 

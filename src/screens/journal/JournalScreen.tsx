@@ -247,12 +247,8 @@ function JournalScreen(
                             </Text>
 
                             <Text
-                                style={{
-                                    color:
-                                        colors.textSecondary,
-
-                                    textAlign: "center"
-                                }}
+                                style={[styles.centeredText, { color:
+                                        colors.textSecondary }]}
                             >
 
                                 Ajoutez votre première
@@ -271,6 +267,8 @@ function JournalScreen(
 }
 
 const styles = StyleSheet.create({
+    centeredText: { textAlign: "center" },
+
 
     container: {
 

@@ -143,11 +143,7 @@ function RecipeDetailHeader(
                     <Text
                         style={[
                             styles.title,
-                            {
-                                color: colors.text,
-
-                                flex: 1
-                            }
+                            styles.flexFill, { color: colors.text }
                         ]}
                     >
 
@@ -329,6 +325,8 @@ function RecipeDetailHeader(
 }
 
 const styles = StyleSheet.create({
+    flexFill: { flex: 1 },
+
 
     container: {
 

@@ -1,9 +1,8 @@
 import React, {
     useState
 } from "react"
-
+import { useDialog } from "@/context/DialogContext"
 import {
-    Alert,
     View
 } from "react-native"
 
@@ -59,7 +58,17 @@ function RecipeFormScreen(
     } = props
 
     const recipeId = route.params?.recipeId
+const {
 
+    showDialog,
+
+    showSuccess,
+
+    showWarning,
+
+    showError
+
+} = useDialog()
     const isEditing = recipeId !== undefined
 
     const userId = useAuthStore(
@@ -110,12 +119,12 @@ function RecipeFormScreen(
             )
         ) {
 
-            Alert.alert(
+            showWarning(
 
-                "Valeurs invalides",
+    "Valeurs invalides",
 
-                "Vérifiez la durée, les portions et les quantités."
-            )
+    "Vérifiez la durée, les portions et les quantités."
+)
 
             return
         }
@@ -123,16 +132,15 @@ function RecipeFormScreen(
         const errors = validateRecipe(input)
 
         if (Object.keys(errors).length > 0) {
+showWarning(
 
-            Alert.alert(
+    "Formulaire invalide",
 
-                "Formulaire invalide",
-
-                Object.values(errors)
-                    .flat()
-                    .map(value => String(value))
-                    .join("\n")
-            )
+    Object.values(errors)
+        .flat()
+        .map(value => String(value))
+        .join("\n")
+)
 
             return
         }
@@ -158,65 +166,70 @@ function RecipeFormScreen(
                 addRecipe(input)
             }
 
-            Alert.alert(
+          showSuccess(
 
-                "Succès",
+    "Succès",
 
-                isEditing
-                    ? "Recette modifiée avec succès."
-                    : "Recette créée avec succès.",
+    isEditing
 
-                [
-                    {
-                        text: "OK",
+        ? "Recette modifiée avec succès."
 
-                        onPress: () =>
-                            navigation.goBack()
-                    }
-                ]
-            )
+        : "Recette créée avec succès.",
+
+    [
+        {
+            text: "Continuer",
+
+            onPress: () =>
+                navigation.goBack()
+        }
+    ]
+)
 
         } catch (error: unknown) {
 
-            Alert.alert(
+            showError(
 
-                "Erreur",
+    "Erreur",
 
-                error instanceof Error
+    error instanceof Error
 
-                    ? error.message
+        ? error.message
 
-                    : "Impossible d'enregistrer la recette."
-            )
+        : "Impossible d'enregistrer la recette."
+)
         }
     }
 
-    function handleCancel() {
+   function handleCancel() {
 
-        Alert.alert(
+    showDialog(
 
-            "Annuler",
+        "Quitter le formulaire ?",
 
-            "Voulez-vous quitter sans enregistrer ?",
+        "Les modifications non enregistrées seront perdues.",
 
-            [
-                {
-                    text: "Continuer",
+        [
 
-                    style: "cancel"
-                },
+            {
+                text: "Quitter",
 
-                {
-                    text: "Quitter",
+                style: "destructive",
 
-                    style: "destructive",
+                onPress: () =>
+                    navigation.goBack()
+            },
 
-                    onPress: () =>
-                        navigation.goBack()
-                }
-            ]
-        )
-    }
+            {
+                text: "Continuer la modification",
+
+                style: "cancel"
+            }
+        ],
+
+        "warning"
+    )
+}
 
     return (
 

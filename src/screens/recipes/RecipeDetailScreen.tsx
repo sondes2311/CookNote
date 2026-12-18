@@ -123,7 +123,7 @@ function RecipeDetailScreen(
 
         setSelection(null)
 
-        void loadRecipeById(recipeId)
+        loadRecipeById(recipeId)
 
     }, [
         recipeId,
@@ -175,7 +175,7 @@ function RecipeDetailScreen(
 
     function handleRetry() {
 
-        void loadRecipeById(recipeId)
+        loadRecipeById(recipeId)
     }
 
     // Navigation
@@ -274,11 +274,7 @@ function RecipeDetailScreen(
                         </Text>
 
                         <Text
-                            style={{
-                                color: colors.error,
-
-                                textAlign: "center"
-                            }}
+                            style={[styles.centeredText, { color: colors.error }]}
                         >
 
                             {error ??
@@ -374,11 +370,7 @@ function RecipeDetailScreen(
                         </Text>
 
                         <Text
-                            style={{
-                                color: colors.textSecondary,
-
-                                textAlign: "center"
-                            }}
+                            style={[styles.centeredText, { color: colors.textSecondary }]}
                         >
 
                             Cette recette n'est pas
@@ -406,6 +398,8 @@ function RecipeDetailScreen(
 }
 
 const styles = StyleSheet.create({
+    centeredText: { textAlign: "center" },
+
 
     container: {
 

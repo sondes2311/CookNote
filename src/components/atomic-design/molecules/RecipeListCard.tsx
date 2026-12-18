@@ -33,6 +33,8 @@ import {
 
 import Text from "@/components/atomic-design/atoms/Text"
 
+import Badge from "@/components/atomic-design/atoms/Badge"
+
 import FavoriteButton from "@/components/atomic-design/molecules/FavoriteButton"
 
 const difficultyLabels: Record<Difficulty, string> = {
@@ -42,6 +44,18 @@ const difficultyLabels: Record<Difficulty, string> = {
     moyen: "Moyen",
 
     difficile: "Difficile"
+}
+
+const difficultyVariants: Record<
+    Difficulty,
+    "success" | "warning" | "error"
+> = {
+
+    facile: "success",
+
+    moyen: "warning",
+
+    difficile: "error"
 }
 
 function RecipeListCard(
@@ -71,7 +85,6 @@ function RecipeListCard(
             style={[
                 styles.card,
                 {
-
                     backgroundColor:
                         colors.surface,
 
@@ -182,31 +195,33 @@ function RecipeListCard(
                     <View style={styles.metadata}>
 
                         <Text
-                            style={{
-                                color:
-                                    colors.textSecondary
-                            }}
+                            style={[
+                                styles.duration,
+                                {
+                                    color:
+                                        colors.textSecondary
+                                }
+                            ]}
                         >
 
                             ⏱ {recipe.durationMin} min
 
                         </Text>
 
-                        <Text
-                            style={[
-                                styles.difficulty,
-                                {
-                                    color:
-                                        colors.primary
-                                }
-                            ]}
-                        >
+                        <Badge
 
-                            {difficultyLabels[
-                                recipe.difficulty
-                            ]}
+                            label={
+                                difficultyLabels[
+                                    recipe.difficulty
+                                ]
+                            }
 
-                        </Text>
+                            variant={
+                                difficultyVariants[
+                                    recipe.difficulty
+                                ]
+                            }
+                        />
 
                     </View>
 
@@ -307,14 +322,14 @@ const styles = StyleSheet.create({
 
         flexWrap: "wrap",
 
+        alignItems: "center",
+
         gap: spacing.sm
     },
 
-    difficulty: {
+    duration: {
 
-        fontSize: 12,
-
-        fontWeight: "600"
+        fontSize: 12
     }
 })
 

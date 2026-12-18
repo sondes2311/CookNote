@@ -5,10 +5,9 @@ import React, {
 import {
     View,
     Image,
-    StyleSheet,
-    Alert
+    StyleSheet
 } from "react-native"
-
+import { useDialog } from "@/context/DialogContext"
 import type {
     PhotoPickerProps
 } from "@/types/PhotoPicker"
@@ -33,7 +32,7 @@ import Button from "@/components/atomic-design/atoms/Button"
 function PhotoPicker(
     props: PhotoPickerProps
 ) {
-
+const { showError } = useDialog()
     const {
 
         title = "Photo de la réalisation",
@@ -77,16 +76,16 @@ function PhotoPicker(
 
         } catch (error: unknown) {
 
-            Alert.alert(
+        showError(
 
-                "Erreur photo",
+    "Erreur photo",
 
-                error instanceof Error
+    error instanceof Error
 
-                    ? error.message
+        ? error.message
 
-                    : "Impossible de récupérer la photo."
-            )
+        : "Impossible de récupérer la photo."
+)
 
         } finally {
 
@@ -149,7 +148,7 @@ function PhotoPicker(
                 loading={loading === "camera"}
 
                 onPress={() =>
-                    void handleSelect("camera")
+                    handleSelect("camera")
                 }
             />
 
@@ -169,7 +168,7 @@ function PhotoPicker(
                 loading={loading === "gallery"}
 
                 onPress={() =>
-                    void handleSelect("gallery")
+                    handleSelect("gallery")
                 }
             />
 

@@ -42,13 +42,13 @@ function useHydration() {
                     setIsHydrated(true)
                 }
 
-            } catch (error: unknown) {
+            } catch (exception: unknown) {
 
                 if (isMounted) {
 
                     setError(
-                        error instanceof Error
-                            ? error.message
+                        exception instanceof Error
+                            ? exception.message
                             : "Erreur de chargement."
                     )
                 }
@@ -62,7 +62,7 @@ function useHydration() {
             }
         }
 
-        void initialize()
+        initialize()
 
         return () => {
 
@@ -73,9 +73,9 @@ function useHydration() {
 
     const retry = useCallback(() => {
 
-        setAttempt(previous => previous + 1)
+    setAttempt(previous => previous + 1)
 
-    }, [])
+}, [])
 
     return {
 

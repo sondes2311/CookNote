@@ -3,10 +3,9 @@ import React from "react"
 import {
     View,
     Image,
-    StyleSheet,
-    Alert
+    StyleSheet
 } from "react-native"
-
+import { useDialog } from "@/context/DialogContext"
 import type {
     NativeStackScreenProps
 } from "@react-navigation/native-stack"
@@ -50,7 +49,7 @@ function JournalDetailScreen(
         navigation,
         route
     } = props
-
+const { showDialog, showError } = useDialog()
     const { entryId } = route.params
 
     const { colors } = useTheme()
@@ -87,7 +86,7 @@ function JournalDetailScreen(
 
     function handleDelete() {
 
-        Alert.alert(
+        showDialog(
 
             "Supprimer la réalisation",
 
@@ -117,10 +116,12 @@ function JournalDetailScreen(
 
                         } else {
 
-                            Alert.alert(
-                                "Erreur",
-                                "Réalisation introuvable."
-                            )
+                          showError(
+
+    "Erreur",
+
+    "Réalisation introuvable."
+)
                         }
                     }
                 }

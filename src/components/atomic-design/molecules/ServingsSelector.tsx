@@ -1,4 +1,3 @@
-
 import React from "react"
 
 import {
@@ -64,7 +63,6 @@ function ServingsSelector(
                 styles.container,
                 {
                     backgroundColor: colors.surface,
-
                     borderColor: colors.border
                 }
             ]}
@@ -102,10 +100,9 @@ function ServingsSelector(
                     style={[
                         styles.button,
                         {
-                            backgroundColor: colors.primary,
-
-                            opacity: canDecrease ? 1 : 0.35
-                        }
+                            backgroundColor: colors.primary
+                        },
+                        !canDecrease && styles.disabledButton
                     ]}
                 >
 
@@ -173,10 +170,9 @@ function ServingsSelector(
                     style={[
                         styles.button,
                         {
-                            backgroundColor: colors.primary,
-
-                            opacity: canIncrease ? 1 : 0.35
-                        }
+                            backgroundColor: colors.primary
+                        },
+                        !canIncrease && styles.disabledButton
                     ]}
                 >
 
@@ -281,6 +277,11 @@ const styles = StyleSheet.create({
         alignItems: "center",
 
         justifyContent: "center"
+    },
+
+    disabledButton: {
+
+        opacity: 0.35
     },
 
     buttonText: {

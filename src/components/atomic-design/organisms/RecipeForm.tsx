@@ -169,11 +169,7 @@ function RecipeForm(
                         >
 
                             <Text
-                                style={{
-                                    color: selected
-                                        ? "#FFFFFF"
-                                        : colors.text
-                                }}
+                                style={selected ? styles.selectedOptionText : { color: colors.text }}
                             >
                                 {option.label}
                             </Text>
@@ -231,11 +227,7 @@ function RecipeForm(
                         >
 
                             <Text
-                                style={{
-                                    color: selected
-                                        ? "#FFFFFF"
-                                        : colors.text
-                                }}
+                                style={selected ? styles.selectedOptionText : { color: colors.text }}
                             >
                                 {option.label}
                             </Text>
@@ -332,6 +324,8 @@ function RecipeForm(
 }
 
 const styles = StyleSheet.create({
+    selectedOptionText: { color: "#FFFFFF" },
+
 
     container: {
 

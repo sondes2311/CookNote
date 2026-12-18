@@ -506,10 +506,7 @@ function RegisterScreen(props: RegisterScreenProps) {
                 >
 
                     <Text
-                        style={{
-                            color: colors.error,
-                            fontSize: 14
-                        }}
+                        style={[styles.errorMessageSize, { color: colors.error }]}
                     >
                         {error}
                     </Text>
@@ -532,6 +529,8 @@ function RegisterScreen(props: RegisterScreenProps) {
 }
 
 const styles = StyleSheet.create({
+    errorMessageSize: { fontSize: 14 },
+
 
     field: {
         gap: spacing.sm

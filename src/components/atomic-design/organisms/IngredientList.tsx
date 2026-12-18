@@ -108,10 +108,7 @@ function IngredientList(
                 <View style={styles.emptyContainer}>
 
                     <Text
-                        style={{
-                            color: colors.textSecondary,
-                            textAlign: "center"
-                        }}
+                        style={[styles.centeredText, { color: colors.textSecondary }]}
                     >
                         Aucun ingrédient disponible.
                     </Text>
@@ -189,6 +186,8 @@ function IngredientList(
 }
 
 const styles = StyleSheet.create({
+    centeredText: { textAlign: "center" },
+
 
     container: {
 

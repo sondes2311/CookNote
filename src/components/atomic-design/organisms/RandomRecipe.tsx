@@ -65,7 +65,7 @@ function RandomRecipe(props: RandomRecipeProps) {
 
     useEffect(() => {
 
-        void loadRandomRecipe()
+        loadRandomRecipe()
 
     }, [loadRandomRecipe])
 
@@ -100,7 +100,7 @@ const imageSource = recipe
                 <Pressable
 
                     onPress={() => {
-                        void loadRandomRecipe()
+                        loadRandomRecipe()
                     }}
 
                     disabled={isLoading}
@@ -112,9 +112,9 @@ const imageSource = recipe
                     style={[
                         styles.refreshButton,
                         {
-                            backgroundColor: colors.surface,
-                            opacity: isLoading ? 0.5 : 1
-                        }
+                            backgroundColor: colors.surface
+                        },
+                        isLoading ? styles.loadingOpacity : styles.normalOpacity
                     ]}
                 >
 
@@ -169,10 +169,7 @@ const imageSource = recipe
                         </Text>
 
                         <Text
-                            style={{
-                                color: colors.error,
-                                textAlign: "center"
-                            }}
+                            style={[styles.centeredText, { color: colors.error }]}
                         >
                             {error ??
                                 "Impossible de charger la recette."}
@@ -185,7 +182,7 @@ const imageSource = recipe
                             variant="secondary"
 
                             onPress={() => {
-                                void loadRandomRecipe()
+                                loadRandomRecipe()
                             }}
                         />
 
@@ -256,10 +253,7 @@ const imageSource = recipe
     <Text
         style={[
             styles.recipeTitle,
-            {
-                color: colors.text,
-                flex: 1
-            }
+            styles.flexFill, { color: colors.text }
         ]}
     >
         {recipe.title}
@@ -348,7 +342,7 @@ const imageSource = recipe
                             variant="secondary"
 
                             onPress={() => {
-                                void loadRandomRecipe()
+                                loadRandomRecipe()
                             }}
                         />
 
@@ -363,6 +357,12 @@ const imageSource = recipe
 }
 
 const styles = StyleSheet.create({
+    loadingOpacity: { opacity: 0.5 },
+    normalOpacity: { opacity: 1 },
+
+    centeredText: { textAlign: "center" },
+    flexFill: { flex: 1 },
+
 
     container: {
 

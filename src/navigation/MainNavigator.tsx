@@ -42,6 +42,30 @@ const tabIcons: Record<
     JournalTab: "▤"
 }
 
+type TabIconProps = {
+    color: string
+    size: number
+}
+
+function createTabIconRenderer(icon: string) {
+
+    return function TabIcon({ color, size }: TabIconProps) {
+
+        return (
+            <Text style={{ color, fontSize: size }}>
+                {icon}
+            </Text>
+        )
+    }
+}
+
+const tabIconRenderers = {
+    DiscoverTab: createTabIconRenderer(tabIcons.DiscoverTab),
+    MyRecipesTab: createTabIconRenderer(tabIcons.MyRecipesTab),
+    ShoppingTab: createTabIconRenderer(tabIcons.ShoppingTab),
+    JournalTab: createTabIconRenderer(tabIcons.JournalTab)
+}
+
 function MainNavigator() {
 
     const { colors } = useTheme()
@@ -91,17 +115,7 @@ function MainNavigator() {
                     fontWeight: "600"
                 },
 
-                tabBarIcon: ({ color, size }) => (
-
-                    <Text
-                        style={{
-                            color,
-                            fontSize: size
-                        }}
-                    >
-                        {tabIcons[route.name]}
-                    </Text>
-                )
+                tabBarIcon: tabIconRenderers[route.name]
             })}
         >
 
