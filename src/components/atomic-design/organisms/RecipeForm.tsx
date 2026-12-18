@@ -1,5 +1,5 @@
 import React from "react"
-
+import PhotoPicker from "@/components/atomic-design/molecules/PhotoPicker"
 import {
     View,
     Pressable,
@@ -91,7 +91,23 @@ function RecipeForm(
             <Text variant="subtitle">
                 Informations générales
             </Text>
+<PhotoPicker
 
+    title="Photo de la recette"
+
+    photoUri={
+        form.image.startsWith("file://")
+            ? form.image
+            : ""
+    }
+
+    onChange={image =>
+        onChange({
+            ...form,
+            image
+        })
+    }
+/>
             <Input
 
                 label="Nom de la recette"

@@ -5,12 +5,15 @@ import React, {
 
 import {
     View,
+    Image,
     FlatList,
     ActivityIndicator,
     Pressable,
     StyleSheet
 } from "react-native"
-
+import {
+    getCategoryImage
+} from "@/utils/recipeImages"
 import {
     useFocusEffect
 } from "@react-navigation/native"
@@ -68,15 +71,11 @@ function CategoryScreen(props: CategoryScreenProps) {
     } = props
 
     const { category } = route.params
-
-    const {
-        colors,
-        isDark
-    } = useTheme()
-
+const { colors } = useTheme()
     const categoryInfo = categories.find(
         item => item.id === category
     )
+    const categoryImage = getCategoryImage(category)
 
     const recipes = useRecipesStore(
         state => state.recipes
@@ -148,95 +147,80 @@ function CategoryScreen(props: CategoryScreenProps) {
                 }
             />
         )
+const header = (
 
-    const header = (
+    <View style={styles.header}>
 
-        <View style={styles.header}>
+        <Pressable
+            onPress={() => navigation.goBack()}
+            accessibilityRole="button"
+            accessibilityLabel="Retour"
+            style={styles.backButton}
+        >
 
-            <Pressable
-
-                onPress={() =>
-                    navigation.goBack()
-                }
-
-                accessibilityRole="button"
-
-                accessibilityLabel="Retour"
-
-                style={styles.backButton}
-            >
-
-                <Text
-                    style={[
-                        styles.backText,
-                        {
-                            color: colors.primary
-                        }
-                    ]}
-                >
-
-                    ← Retour
-
-                </Text>
-
-            </Pressable>
-
-            <View
+            <Text
                 style={[
-                    styles.banner,
-                    {
-                        backgroundColor: categoryInfo
-
-                            ? (
-                                isDark
-
-                                    ? categoryInfo.darkColor
-
-                                    : categoryInfo.lightColor
-                            )
-
-                            : colors.surface
-                    }
+                    styles.backText,
+                    { color: colors.primary }
                 ]}
             >
+                ← Retour
+            </Text>
+
+        </Pressable>
+
+        <View
+            style={[
+                styles.banner,
+                {
+                    backgroundColor: colors.surface,
+                    borderColor: colors.border
+                }
+            ]}
+        >
+
+            {categoryImage ? (
+
+                <Image
+                    source={categoryImage}
+                    style={styles.bannerImage}
+                    resizeMode="cover"
+                />
+
+            ) : (
 
                 <Text style={styles.emoji}>
-
                     {categoryInfo?.emoji ?? "🍽️"}
-
                 </Text>
+
+            )}
+
+            <View style={styles.bannerContent}>
 
                 <Text
                     style={[
                         styles.bannerTitle,
-                        {
-                            color: colors.text
-                        }
+                        { color: colors.text }
                     ]}
                 >
-
                     {categoryInfo?.title ?? category}
-
                 </Text>
 
                 <Text
                     style={[
                         styles.bannerSubtitle,
-                        {
-                            color: colors.textSecondary
-                        }
+                        { color: colors.textSecondary }
                     ]}
                 >
-
-                    Découvrez de nouvelles inspirations
-                    culinaires.
-
+                    Découvrez de nouvelles inspirations culinaires.
                 </Text>
 
             </View>
 
         </View>
-    )
+
+    </View>
+)
 
     return (
         <AppLayout
@@ -463,20 +447,24 @@ const styles = StyleSheet.create({
         fontWeight: "600"
     },
 
-    banner: {
+banner: {
+    borderRadius: 20,
+    borderWidth: 1,
+    overflow: "hidden",
+    alignItems: "center"
+},
 
-        minHeight: 180,
+bannerImage: {
+    width: "100%",
+    height: 210
+},
 
-        borderRadius: 20,
-
-        alignItems: "center",
-
-        justifyContent: "center",
-
-        padding: spacing.xl,
-
-        gap: spacing.md
-    },
+bannerContent: {
+    width: "100%",
+    padding: spacing.lg,
+    gap: spacing.sm,
+    alignItems: "center"
+},
 
     emoji: {
 

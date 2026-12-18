@@ -1,5 +1,7 @@
 type PhotoPickerProps = {
 
+    title?: string
+
     photoUri: string
 
     onChange: (

@@ -3,6 +3,8 @@ import React, { useEffect } from "react"
 import FavoriteButton from "@/components/atomic-design/molecules/FavoriteButton"
 import {
     View,
+        Image,
+
     Pressable,
     ActivityIndicator,
     StyleSheet
@@ -11,7 +13,9 @@ import {
 import type {
     Difficulty
 } from "@/types/Recipe"
-
+import {
+    getRecipeImage
+} from "@/utils/recipeImages"
 import type {
     RandomRecipeProps
 } from "@/types/RandomRecipe"
@@ -68,7 +72,11 @@ function RandomRecipe(props: RandomRecipeProps) {
     const category = categories.find(
         item => item.id === recipe?.category
     )
+const imageSource = recipe
 
+    ? getRecipeImage(recipe.image)
+
+    : undefined
     const isLoading = status === "loading"
 
     return (
@@ -206,9 +214,26 @@ function RandomRecipe(props: RandomRecipeProps) {
                             ]}
                         >
 
-                            <Text style={styles.foodEmoji}>
-                                {category?.emoji ?? "🍽️"}
-                            </Text>
+                           {imageSource ? (
+
+    <Image
+
+        source={imageSource}
+
+        style={styles.recipeImage}
+
+        resizeMode="cover"
+    />
+
+) : (
+
+    <Text style={styles.foodEmoji}>
+
+        {category?.emoji ?? "🍽️"}
+
+    </Text>
+
+)}
 
                         </Pressable>
 
@@ -389,15 +414,22 @@ const styles = StyleSheet.create({
         overflow: "hidden"
     },
 
-    imagePlaceholder: {
+  imagePlaceholder: {
 
-        height: 170,
+    height: 220,
 
-        alignItems: "center",
+    overflow: "hidden",
 
-        justifyContent: "center"
-    },
+    alignItems: "center",
 
+    justifyContent: "center"
+},
+recipeImage: {
+
+    width: "100%",
+
+    height: "100%"
+},
     foodEmoji: {
 
         fontSize: 76,

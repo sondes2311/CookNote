@@ -1,8 +1,8 @@
-
 import React from "react"
 
 import {
     View,
+    Image,
     Pressable,
     StyleSheet
 } from "react-native"
@@ -18,6 +18,10 @@ import type {
 import {
     categories
 } from "@/constants/categories"
+
+import {
+    getRecipeImage
+} from "@/utils/recipeImages"
 
 import {
     useTheme
@@ -40,7 +44,9 @@ const difficultyLabels: Record<Difficulty, string> = {
     difficile: "Difficile"
 }
 
-function RecipeListCard(props: RecipeListCardProps) {
+function RecipeListCard(
+    props: RecipeListCardProps
+) {
 
     const {
         recipe,
@@ -56,14 +62,21 @@ function RecipeListCard(props: RecipeListCardProps) {
         item => item.id === recipe.category
     )
 
+    const imageSource =
+        getRecipeImage(recipe.image)
+
     return (
+
         <View
             style={[
                 styles.card,
                 {
-                    backgroundColor: colors.surface,
 
-                    borderColor: colors.border
+                    backgroundColor:
+                        colors.surface,
+
+                    borderColor:
+                        colors.border
                 }
             ]}
         >
@@ -88,6 +101,8 @@ function RecipeListCard(props: RecipeListCardProps) {
                 ]}
             >
 
+                {/* Image de la recette */}
+
                 <View
                     style={[
                         styles.image,
@@ -96,7 +111,9 @@ function RecipeListCard(props: RecipeListCardProps) {
 
                                 ? (
                                     isDark
+
                                         ? category.darkColor
+
                                         : category.lightColor
                                 )
 
@@ -105,13 +122,30 @@ function RecipeListCard(props: RecipeListCardProps) {
                     ]}
                 >
 
-                    <Text style={styles.emoji}>
+                    {imageSource ? (
 
-                        {category?.emoji ?? "🍽️"}
+                        <Image
 
-                    </Text>
+                            source={imageSource}
+
+                            style={styles.recipePhoto}
+
+                            resizeMode="cover"
+                        />
+
+                    ) : (
+
+                        <Text style={styles.emoji}>
+
+                            {category?.emoji ?? "🍽️"}
+
+                        </Text>
+
+                    )}
 
                 </View>
+
+                {/* Informations de la recette */}
 
                 <View style={styles.details}>
 
@@ -132,7 +166,8 @@ function RecipeListCard(props: RecipeListCardProps) {
                         style={[
                             styles.category,
                             {
-                                color: colors.textSecondary
+                                color:
+                                    colors.textSecondary
                             }
                         ]}
                     >
@@ -142,11 +177,14 @@ function RecipeListCard(props: RecipeListCardProps) {
 
                     </Text>
 
+                    {/* Durée et difficulté */}
+
                     <View style={styles.metadata}>
 
                         <Text
                             style={{
-                                color: colors.textSecondary
+                                color:
+                                    colors.textSecondary
                             }}
                         >
 
@@ -158,7 +196,8 @@ function RecipeListCard(props: RecipeListCardProps) {
                             style={[
                                 styles.difficulty,
                                 {
-                                    color: colors.primary
+                                    color:
+                                        colors.primary
                                 }
                             ]}
                         >
@@ -175,7 +214,10 @@ function RecipeListCard(props: RecipeListCardProps) {
 
             </Pressable>
 
+            {/* Gestion des favoris */}
+
             <FavoriteButton
+
                 recipeId={recipe.id}
             />
 
@@ -219,9 +261,18 @@ const styles = StyleSheet.create({
 
         borderRadius: 12,
 
+        overflow: "hidden",
+
         alignItems: "center",
 
         justifyContent: "center"
+    },
+
+    recipePhoto: {
+
+        width: "100%",
+
+        height: "100%"
     },
 
     emoji: {

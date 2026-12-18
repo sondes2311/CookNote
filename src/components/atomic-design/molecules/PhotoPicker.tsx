@@ -14,11 +14,8 @@ import type {
 } from "@/types/PhotoPicker"
 
 import {
-
     selectAndSavePhoto,
-
     captureAndSavePhoto
-
 } from "@/utils/photoStorage"
 
 import {
@@ -38,8 +35,13 @@ function PhotoPicker(
 ) {
 
     const {
+
+        title = "Photo de la réalisation",
+
         photoUri,
+
         onChange
+
     } = props
 
     const { colors } = useTheme()
@@ -98,7 +100,7 @@ function PhotoPicker(
 
             <Text variant="subtitle">
 
-                Photo de la réalisation
+                {title}
 
             </Text>
 
@@ -154,6 +156,7 @@ function PhotoPicker(
             <Button
 
                 title={
+
                     photoUri
 
                         ? "Changer la photo"
