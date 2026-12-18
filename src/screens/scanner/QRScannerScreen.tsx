@@ -1,10 +1,24 @@
-
-import React from "react"
+import React, {
+    useEffect,
+    useRef,
+    useState
+} from "react"
 
 import {
     View,
-    StyleSheet
+    StyleSheet,
+    ActivityIndicator,
+    AppState,
+    Linking
 } from "react-native"
+
+import {
+    useIsFocused
+} from "@react-navigation/native"
+
+import {
+    CodeScanner
+} from "react-native-vision-camera-barcode-scanner"
 
 import type {
     NativeStackScreenProps
@@ -14,9 +28,33 @@ import type {
     RootStackParamList
 } from "@/types/Navigation"
 
-import { useTheme } from "@/theme/ThemeContext"
+import {
+    requestCameraPermission
+} from "@/utils/cameraPermission"
 
-import { spacing } from "@/theme/spacing"
+import {
+    parseRecipeQRCode
+} from "@/utils/parseRecipeQRCode"
+
+import {
+    recipeRepository
+} from "@/repositories/recipeRepository"
+
+import {
+    RecipeNotFoundError
+} from "@/repositories/RecipeNotFoundError"
+
+import {
+    useRecipesStore
+} from "@/store/useRecipesStore"
+
+import {
+    useTheme
+} from "@/theme/ThemeContext"
+
+import {
+    spacing
+} from "@/theme/spacing"
 
 import AppLayout from "@/components/atomic-design/templates/AppLayout"
 
@@ -29,46 +67,413 @@ type QRScannerScreenProps = NativeStackScreenProps<
     "QRScanner"
 >
 
-function QRScannerScreen(props: QRScannerScreenProps) {
+function QRScannerScreen(
+    props: QRScannerScreenProps
+) {
 
     const { navigation } = props
 
     const { colors } = useTheme()
 
+    const isFocused = useIsFocused()
+
+    const [appState, setAppState] =
+        useState(AppState.currentState)
+
+    const [hasPermission, setHasPermission] =
+        useState(false)
+
+    const [permissionDenied, setPermissionDenied] =
+        useState(false)
+
+    const [loading, setLoading] =
+        useState(false)
+
+    const [error, setError] =
+        useState<string | null>(null)
+
+    const scanLocked = useRef(false)
+
+    const activeRef = useRef(false)
+
+    useEffect(() => {
+
+        const subscription =
+            AppState.addEventListener(
+
+                "change",
+
+                setAppState
+            )
+
+        return () => {
+
+            subscription.remove()
+        }
+
+    }, [])
+
+    useEffect(() => {
+
+        activeRef.current = isFocused
+
+        return () => {
+
+            activeRef.current = false
+        }
+
+    }, [isFocused])
+
+    async function handlePermission() {
+
+        try {
+
+            const granted =
+                await requestCameraPermission()
+
+            setHasPermission(granted)
+
+            setPermissionDenied(!granted)
+
+        } catch {
+
+            setPermissionDenied(true)
+        }
+    }
+
+    async function handleScan(value: string) {
+
+        if (
+            scanLocked.current ||
+            !activeRef.current
+        ) {
+
+            return
+        }
+
+        scanLocked.current = true
+
+        const recipeId =
+            parseRecipeQRCode(value)
+
+        if (!recipeId) {
+
+            setError(
+                "Ce QR Code n'est pas valide."
+            )
+
+            return
+        }
+
+        setLoading(true)
+
+        try {
+
+            const personalRecipe =
+                useRecipesStore
+                    .getState()
+                    .getPersonalRecipes()
+                    .find(
+                        recipe => recipe.id === recipeId
+                    )
+
+            const recipe =
+
+                personalRecipe ??
+
+                await recipeRepository.getById(
+                    recipeId
+                )
+
+            if (!activeRef.current) {
+
+                return
+            }
+
+            navigation.popTo(
+
+                "Main",
+
+                {
+
+                    screen: "DiscoverTab",
+
+                    params: {
+
+                        screen: "RecipeDetail",
+
+                        params: {
+
+                            recipeId: recipe.id
+                        }
+                    }
+                }
+            )
+
+        } catch (exception: unknown) {
+
+            if (!activeRef.current) {
+
+                return
+            }
+
+            setError(
+
+                exception instanceof RecipeNotFoundError
+
+                    ? "Cette recette n'existe pas."
+
+                    : "Impossible de charger la recette."
+            )
+
+        } finally {
+
+            if (activeRef.current) {
+
+                setLoading(false)
+            }
+        }
+    }
+
+    function handleRetry() {
+
+        scanLocked.current = false
+
+        setError(null)
+
+        setLoading(false)
+    }
+
     return (
+
         <AppLayout
+
             title="Scanner un QR Code"
+
             subtitle="Retrouvez rapidement une recette"
-            scrollable
+
+            scrollable={false}
+
+            padded
         >
 
             <View style={styles.container}>
 
-                <View
-                    style={[
-                        styles.scannerFrame,
-                        {
-                            borderColor: colors.primary,
-                            backgroundColor: colors.surface
-                        }
-                    ]}
-                >
+                {!hasPermission ? (
 
-                    <Text>
-                        Zone de scan QR Code
-                    </Text>
+                    <View style={styles.stateContainer}>
 
-                </View>
+                        <Text style={styles.icon}>
 
-                <Text>
-                    Placez le QR Code de la recette
-                    dans le cadre.
-                </Text>
+                            📷
+
+                        </Text>
+
+                        <Text variant="subtitle">
+
+                            Autorisation caméra
+
+                        </Text>
+
+                        <Text
+                            style={{
+                                textAlign: "center",
+
+                                color:
+                                    colors.textSecondary
+                            }}
+                        >
+
+                            Autorisez CookNote à utiliser
+                            votre caméra pour scanner
+                            une recette.
+
+                        </Text>
+
+                        <Button
+
+                            title="Autoriser la caméra"
+
+                            onPress={() =>
+                                void handlePermission()
+                            }
+                        />
+
+                        {permissionDenied && (
+
+                            <View style={styles.stateContainer}>
+
+                                <Text
+                                    style={{
+                                        color: colors.error
+                                    }}
+                                >
+
+                                    Autorisation refusée.
+
+                                </Text>
+
+                                <Button
+
+                                    title="Ouvrir les paramètres"
+
+                                    variant="secondary"
+
+                                    onPress={() =>
+                                        void Linking.openSettings()
+                                    }
+                                />
+
+                            </View>
+
+                        )}
+
+                    </View>
+
+                ) : (
+
+                    <>
+
+                        <View
+                            style={[
+                                styles.scannerFrame,
+                                {
+                                    borderColor:
+                                        colors.primary
+                                }
+                            ]}
+                        >
+
+                            <CodeScanner
+
+                                style={styles.camera}
+
+                                isActive={
+                                    isFocused &&
+
+                                    appState === "active" &&
+
+                                    !loading &&
+
+                                    error === null
+                                }
+
+                                barcodeFormats={[
+                                    "qr-code"
+                                ]}
+
+                                onBarcodeScanned={barcodes => {
+
+                                    const value =
+                                        barcodes.find(
+                                            barcode =>
+                                                barcode.rawValue
+                                        )?.rawValue
+
+                                    if (value) {
+
+                                        void handleScan(value)
+                                    }
+                                }}
+
+                                onError={() => {
+
+                                    if (
+                                        !scanLocked.current &&
+                                        activeRef.current
+                                    ) {
+
+                                        scanLocked.current = true
+
+                                        setError(
+                                            "Erreur du scanner."
+                                        )
+                                    }
+                                }}
+                            />
+
+                        </View>
+
+                        {loading ? (
+
+                            <View
+                                style={
+                                    styles.stateContainer
+                                }
+                            >
+
+                                <ActivityIndicator
+
+                                    size="large"
+
+                                    color={colors.primary}
+                                />
+
+                                <Text>
+
+                                    Recherche de la recette...
+
+                                </Text>
+
+                            </View>
+
+                        ) : error ? (
+
+                            <View
+                                style={
+                                    styles.stateContainer
+                                }
+                            >
+
+                                <Text
+                                    style={{
+                                        color: colors.error,
+
+                                        textAlign: "center"
+                                    }}
+                                >
+
+                                    {error}
+
+                                </Text>
+
+                                <Button
+
+                                    title="Scanner à nouveau"
+
+                                    onPress={handleRetry}
+                                />
+
+                            </View>
+
+                        ) : (
+
+                            <Text
+                                style={{
+                                    textAlign: "center"
+                                }}
+                            >
+
+                                Placez le QR Code de la recette
+                                dans le cadre.
+
+                            </Text>
+
+                        )}
+
+                    </>
+
+                )}
 
                 <Button
+
                     title="Fermer le scanner"
+
                     variant="secondary"
-                    onPress={() => navigation.goBack()}
+
+                    onPress={() =>
+                        navigation.goBack()
+                    }
                 />
 
             </View>
@@ -80,18 +485,44 @@ function QRScannerScreen(props: QRScannerScreenProps) {
 const styles = StyleSheet.create({
 
     container: {
-        gap: spacing.xl,
+
+        flex: 1,
+
+        gap: spacing.lg,
+
+        justifyContent: "center"
+    },
+
+    stateContainer: {
+
+        gap: spacing.md,
+
         alignItems: "center"
     },
 
     scannerFrame: {
-        width: "85%",
-        maxWidth: 280,
-        aspectRatio: 1,
+
+        width: "100%",
+
+        height: 300,
+
         borderWidth: 3,
+
         borderRadius: 24,
-        alignItems: "center",
-        justifyContent: "center"
+
+        overflow: "hidden"
+    },
+
+    camera: {
+
+        flex: 1
+    },
+
+    icon: {
+
+        fontSize: 65,
+
+        lineHeight: 80
     }
 })
 

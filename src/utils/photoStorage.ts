@@ -1,27 +1,25 @@
 import RNFS from "react-native-fs"
 
 import {
-    launchImageLibrary
+    launchImageLibrary,
+    launchCamera
+} from "react-native-image-picker"
+import {
+    requestCameraPermission
+} from "@/utils/cameraPermission"
+import type {
+    ImagePickerResponse
 } from "react-native-image-picker"
 
 import {
     generateId
 } from "@/utils/password"
 
-async function selectAndSavePhoto(): Promise<string | null> {
+// Sauvegarder la photo localement
 
-    const result = await launchImageLibrary({
-
-        mediaType: "photo",
-
-        selectionLimit: 1,
-
-        quality: 0.8,
-
-        maxWidth: 1200,
-
-        maxHeight: 1200
-    })
+async function savePhoto(
+    result: ImagePickerResponse
+): Promise<string | null> {
 
     if (result.didCancel) {
 
@@ -33,7 +31,7 @@ async function selectAndSavePhoto(): Promise<string | null> {
         throw new Error(
 
             result.errorMessage ??
-            "Impossible de sélectionner la photo."
+            "Impossible de récupérer la photo."
         )
     }
 
@@ -42,7 +40,7 @@ async function selectAndSavePhoto(): Promise<string | null> {
     if (!asset?.uri) {
 
         throw new Error(
-            "Aucune photo sélectionnée."
+            "Aucune photo disponible."
         )
     }
 
@@ -79,6 +77,61 @@ async function selectAndSavePhoto(): Promise<string | null> {
     return `file://${destination}`
 }
 
+// Choisir depuis la galerie
+
+async function selectAndSavePhoto():
+    Promise<string | null> {
+
+    const result = await launchImageLibrary({
+
+        mediaType: "photo",
+
+        selectionLimit: 1,
+
+        quality: 0.8,
+
+        maxWidth: 1200,
+
+        maxHeight: 1200
+    })
+
+    return savePhoto(result)
+}
+
+// Prendre une photo avec la caméra
+async function captureAndSavePhoto():
+    Promise<string | null> {
+
+    const granted =
+        await requestCameraPermission()
+
+    if (!granted) {
+
+        throw new Error(
+            "Autorisation caméra refusée."
+        )
+    }
+
+    const result = await launchCamera({
+
+        mediaType: "photo",
+
+        cameraType: "back",
+
+        quality: 0.8,
+
+        maxWidth: 1200,
+
+        maxHeight: 1200,
+
+        saveToPhotos: false
+    })
+
+    return savePhoto(result)
+}
 export {
-    selectAndSavePhoto
+
+    selectAndSavePhoto,
+
+    captureAndSavePhoto
 }

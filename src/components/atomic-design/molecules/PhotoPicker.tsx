@@ -14,7 +14,11 @@ import type {
 } from "@/types/PhotoPicker"
 
 import {
-    selectAndSavePhoto
+
+    selectAndSavePhoto,
+
+    captureAndSavePhoto
+
 } from "@/utils/photoStorage"
 
 import {
@@ -41,20 +45,28 @@ function PhotoPicker(
     const { colors } = useTheme()
 
     const [loading, setLoading] =
-        useState(false)
+        useState<"gallery" | "camera" | null>(
+            null
+        )
 
-    async function handleSelect() {
+    async function handleSelect(
+        source: "gallery" | "camera"
+    ) {
 
-        if (loading) {
+        if (loading !== null) {
+
             return
         }
 
-        setLoading(true)
+        setLoading(source)
 
         try {
 
-            const uri =
-                await selectAndSavePhoto()
+            const uri = source === "camera"
+
+                ? await captureAndSavePhoto()
+
+                : await selectAndSavePhoto()
 
             if (uri) {
 
@@ -71,12 +83,12 @@ function PhotoPicker(
 
                     ? error.message
 
-                    : "Impossible de charger la photo."
+                    : "Impossible de récupérer la photo."
             )
 
         } finally {
 
-            setLoading(false)
+            setLoading(null)
         }
     }
 
@@ -130,6 +142,17 @@ function PhotoPicker(
 
             <Button
 
+                title="📷 Prendre une photo"
+
+                loading={loading === "camera"}
+
+                onPress={() =>
+                    void handleSelect("camera")
+                }
+            />
+
+            <Button
+
                 title={
                     photoUri
 
@@ -140,10 +163,10 @@ function PhotoPicker(
 
                 variant="secondary"
 
-                loading={loading}
+                loading={loading === "gallery"}
 
                 onPress={() =>
-                    void handleSelect()
+                    void handleSelect("gallery")
                 }
             />
 
