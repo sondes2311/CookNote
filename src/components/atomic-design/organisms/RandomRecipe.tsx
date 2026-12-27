@@ -1,24 +1,19 @@
 
 import React, { useEffect } from "react"
-import FavoriteButton from "@/components/atomic-design/molecules/FavoriteButton"
+
 import {
     View,
-        Image,
-
+    Image,
     Pressable,
     ActivityIndicator,
     StyleSheet
 } from "react-native"
 
-import type {
-    Difficulty
-} from "@/types/Recipe"
-import {
-    getRecipeImage
-} from "@/utils/recipeImages"
-import type {
-    RandomRecipeProps
-} from "@/types/RandomRecipe"
+import type { Difficulty } from "@/types/Recipe"
+
+import { getRecipeImage } from "@/utils/recipeImages"
+
+import type { RandomRecipeProps } from "@/types/RandomRecipe"
 
 import { useRecipesStore } from "@/store/useRecipesStore"
 
@@ -32,12 +27,11 @@ import Text from "@/components/atomic-design/atoms/Text"
 
 import Button from "@/components/atomic-design/atoms/Button"
 
+import FavoriteButton from "@/components/atomic-design/molecules/FavoriteButton"
+
 const difficultyLabels: Record<Difficulty, string> = {
-
     facile: "Facile",
-
     moyen: "Moyen",
-
     difficile: "Difficile"
 }
 
@@ -47,305 +41,211 @@ function RandomRecipe(props: RandomRecipeProps) {
 
     const { colors } = useTheme()
 
-    const recipe = useRecipesStore(
-        state => state.randomRecipe
-    )
-
-    const status = useRecipesStore(
-        state => state.status
-    )
-
-    const error = useRecipesStore(
-        state => state.error
-    )
-
-    const loadRandomRecipe = useRecipesStore(
-        state => state.loadRandomRecipe
-    )
+    const recipe = useRecipesStore(state => state.randomRecipe)
+    const status = useRecipesStore(state => state.status)
+    const error = useRecipesStore(state => state.error)
+    const loadRandomRecipe = useRecipesStore(state => state.loadRandomRecipe)
 
     useEffect(() => {
-
         loadRandomRecipe()
-
     }, [loadRandomRecipe])
 
-    const category = categories.find(
-        item => item.id === recipe?.category
-    )
-const imageSource = recipe
-
-    ? getRecipeImage(recipe.image)
-
-    : undefined
+    const category = categories.find(item => item.id === recipe?.category)
+    const imageSource = recipe ? getRecipeImage(recipe.image) : undefined
     const isLoading = status === "loading"
 
     return (
         <View style={styles.container}>
 
-            {/* Titre de la section */}
+            {/* Titre section */}
 
-            <View style={styles.header}>
+            <Text
+                style={[
+                    styles.sectionTitle,
+                    { color: colors.text }
+                ]}
+            >
+                Recette du jour
+            </Text>
 
-                <Text
-                    style={[
-                        styles.sectionTitle,
-                        {
-                            color: colors.text
-                        }
-                    ]}
-                >
-                    Inspiration du jour
-                </Text>
-
-                <Pressable
-
-                    onPress={() => {
-                        loadRandomRecipe()
-                    }}
-
-                    disabled={isLoading}
-
-                    accessibilityRole="button"
-
-                    accessibilityLabel="Choisir une autre recette"
-
-                    style={[
-                        styles.refreshButton,
-                        {
-                            backgroundColor: colors.surface
-                        },
-                        isLoading ? styles.loadingOpacity : styles.normalOpacity
-                    ]}
-                >
-
-                    <Text
-                        style={[
-                            styles.refreshIcon,
-                            {
-                                color: colors.primary
-                            }
-                        ]}
-                    >
-                        ↻
-                    </Text>
-
-                </Pressable>
-
-            </View>
-
-            {/* Carte principale */}
+            {/* Carte */}
 
             <View
                 style={[
                     styles.card,
-                    {
-                        backgroundColor: colors.surface,
-                        borderColor: colors.border
-                    }
+                    { borderColor: colors.border }
                 ]}
             >
 
                 {isLoading ? (
 
-                    <View style={styles.stateContainer}>
-
-                        <ActivityIndicator
-                            size="large"
-                            color={colors.primary}
-                        />
-
-                        <Text>
-                            Recherche d'une recette...
-                        </Text>
-
+                    <View
+                        style={[
+                            styles.stateContainer,
+                            { backgroundColor: colors.surface }
+                        ]}
+                    >
+                        <ActivityIndicator size="large" color={colors.primary} />
+                        <Text>Recherche d'une recette...</Text>
                     </View>
 
                 ) : status === "error" ? (
 
-                    <View style={styles.stateContainer}>
-
-                        <Text style={styles.stateIcon}>
-                            ⚠️
+                    <View
+                        style={[
+                            styles.stateContainer,
+                            { backgroundColor: colors.surface }
+                        ]}
+                    >
+                        <Text style={styles.stateIcon}>⚠️</Text>
+                        <Text style={[styles.centeredText, { color: colors.error }]}>
+                            {error ?? "Impossible de charger la recette."}
                         </Text>
-
-                        <Text
-                            style={[styles.centeredText, { color: colors.error }]}
-                        >
-                            {error ??
-                                "Impossible de charger la recette."}
-                        </Text>
-
                         <Button
-
                             title="Réessayer"
-
                             variant="secondary"
-
-                            onPress={() => {
-                                loadRandomRecipe()
-                            }}
+                            onPress={loadRandomRecipe}
                         />
-
                     </View>
 
                 ) : recipe ? (
 
                     <>
-
-                        {/* Illustration locale provisoire */}
+                        {/* Image + tout en overlay */}
 
                         <Pressable
-
-                            onPress={() =>
-                                onRecipePress(recipe.id)
-                            }
-
+                            onPress={() => onRecipePress(recipe.id)}
                             accessibilityRole="button"
-
                             style={[
-                                styles.imagePlaceholder,
-                                {
-                                    backgroundColor:
-                                        colors.background
-                                }
+                                styles.imageContainer,
+                                { backgroundColor: colors.background }
                             ]}
                         >
+                            {/* Image */}
 
-                           {imageSource ? (
-
-    <Image
-
-        source={imageSource}
-
-        style={styles.recipeImage}
-
-        resizeMode="cover"
-    />
-
-) : (
-
-    <Text style={styles.foodEmoji}>
-
-        {category?.emoji ?? "🍽️"}
-
-    </Text>
-
-)}
-
-                        </Pressable>
-
-                        <View style={styles.content}>
-
-                            <Text
-                                style={[
-                                    styles.category,
-                                    {
-                                        color: colors.primary
-                                    }
-                                ]}
-                            >
-                                {category?.title ??
-                                    recipe.category}
-                            </Text>
-
-                      <View style={styles.recipeTitleRow}>
-
-    <Text
-        style={[
-            styles.recipeTitle,
-            styles.flexFill, { color: colors.text }
-        ]}
-    >
-        {recipe.title}
-    </Text>
-
-    <FavoriteButton
-        recipeId={recipe.id}
-    />
-
-</View>
-
-                            <View style={styles.metadata}>
-
-                                <Text
-                                    style={{
-                                        color: colors.textSecondary
-                                    }}
-                                >
-                                    ⏱ {recipe.durationMin} min
+                            {imageSource ? (
+                                <Image
+                                    source={imageSource}
+                                    style={styles.image}
+                                    resizeMode="cover"
+                                />
+                            ) : (
+                                <Text style={styles.foodEmoji}>
+                                    {category?.emoji ?? "🍽️"}
                                 </Text>
+                            )}
 
-                                <Text
-                                    style={{
-                                        color: colors.textSecondary
-                                    }}
-                                >
-                                    👥 {recipe.servings} pers.
-                                </Text>
+                            {/* Dégradé sombre en bas */}
 
+                            <View style={styles.overlay} />
+
+                            {/* Favori haut droite */}
+
+                            <View style={styles.favoritePosition}>
                                 <View
                                     style={[
-                                        styles.difficultyBadge,
-                                        {
-                                            backgroundColor:
-                                                colors.background
-                                         }
+                                        styles.favoriteCircle,
+                                        styles.lightOverlay
                                     ]}
                                 >
+                                    <FavoriteButton recipeId={recipe.id} />
+                                </View>
+                            </View>
 
-                                    <Text
+                            {/* Badges + titre en bas */}
+
+                            <View style={styles.bottomOverlay}>
+
+                                {/* Badges */}
+
+                                <View style={styles.badgeRow}>
+                                    <View
                                         style={[
-                                            styles.difficulty,
-                                            {
-                                                color: colors.primary
-                                            }
+                                            styles.badge,
+                                         styles.badgeBackground
                                         ]}
                                     >
-                                        {difficultyLabels[
-                                            recipe.difficulty
-                                        ]}
-                                    </Text>
+                                        <Text style={styles.badgeText}>
+                                            {difficultyLabels[recipe.difficulty]}
+                                        </Text>
+                                    </View>
 
+                                    <View
+                                        style={[
+                                            styles.badge,
+                                            { backgroundColor: "rgba(255,255,255,0.90)" }
+                                        ]}
+                                    >
+                                        <Text style={styles.badgeText}>
+                                            ◷ {recipe.durationMin} min
+                                        </Text>
+                                    </View>
+
+                                    <View
+                                        style={[
+                                            styles.badge,
+                                            { backgroundColor: "rgba(255,255,255,0.90)" }
+                                        ]}
+                                    >
+                                        <Text style={styles.badgeText}>
+                                            👥 {recipe.servings} pers.
+                                        </Text>
+                                    </View>
                                 </View>
+
+                                {/* Titre */}
+
+                                <Text style={styles.recipeTitle}>
+                                    {recipe.title}
+                                </Text>
 
                             </View>
 
-                            <Button
+                        </Pressable>
 
-                                title="Découvrir la recette"
+                        {/* Bouton Tirer une autre */}
 
-                                onPress={() =>
-                                    onRecipePress(recipe.id)
+                        <Pressable
+                            onPress={loadRandomRecipe}
+                            disabled={isLoading}
+                            accessibilityRole="button"
+                            style={({ pressed }) => [
+                                styles.tirerButton,
+                                {
+                                    backgroundColor: colors.surface,
+                                    borderColor: colors.border,
+                                    opacity: pressed ? 0.7 : 1
                                 }
-                            />
-
-                        </View>
+                            ]}
+                        >
+                            <Text style={styles.tirerIcon}>↻</Text>
+                            <Text
+                                style={[
+                                    styles.tirerText,
+                                    { color: colors.text }
+                                ]}
+                            >
+                                Tirer une autre recette
+                            </Text>
+                        </Pressable>
 
                     </>
 
                 ) : (
 
-                    <View style={styles.stateContainer}>
-
-                        <Text style={styles.stateIcon}>
-                            🍽️
-                        </Text>
-
-                        <Text>
-                            Aucune recette disponible.
-                        </Text>
-
+                    <View
+                        style={[
+                            styles.stateContainer,
+                            { backgroundColor: colors.surface }
+                        ]}
+                    >
+                        <Text style={styles.stateIcon}>🍽️</Text>
+                        <Text>Aucune recette disponible.</Text>
                         <Button
-
                             title="Actualiser"
-
                             variant="secondary"
-
-                            onPress={() => {
-                                loadRandomRecipe()
-                            }}
+                            onPress={loadRandomRecipe}
                         />
-
                     </View>
 
                 )}
@@ -357,165 +257,147 @@ const imageSource = recipe
 }
 
 const styles = StyleSheet.create({
-    loadingOpacity: { opacity: 0.5 },
-    normalOpacity: { opacity: 1 },
+lightOverlay: {
+    backgroundColor: "rgba(255,255,255,0.92)"
+},
 
+badgeBackground: {
+    backgroundColor: "rgba(255,255,255,0.90)"
+},
     centeredText: { textAlign: "center" },
-    flexFill: { flex: 1 },
-
 
     container: {
-
-        gap: spacing.md
-    },
-
-    header: {
-
-        flexDirection: "row",
-
-        alignItems: "center",
-
-        justifyContent: "space-between"
+        gap: spacing.sm
     },
 
     sectionTitle: {
-
-        fontSize: 20,
-
-        fontWeight: "700"
-    },
-
-    refreshButton: {
-
-        width: 42,
-
-        height: 42,
-
-        borderRadius: 14,
-
-        alignItems: "center",
-
-        justifyContent: "center"
-    },
-
-    refreshIcon: {
-
-        fontSize: 28,
-
-        lineHeight: 34
+        fontSize: 17,
+        fontWeight: "700",
+        letterSpacing: -0.2
     },
 
     card: {
-
-        borderWidth: 1,
-
+        borderWidth: StyleSheet.hairlineWidth,
         borderRadius: 20,
-
         overflow: "hidden"
     },
 
-  imagePlaceholder: {
+    // Image
 
-    height: 220,
-
-    overflow: "hidden",
-
-    alignItems: "center",
-
-    justifyContent: "center"
-},
-recipeImage: {
-
-    width: "100%",
-
-    height: "100%"
-},
-    foodEmoji: {
-
-        fontSize: 76,
-
-        lineHeight: 96
-    },
-
-    content: {
-
-        padding: spacing.lg,
-
-        gap: spacing.md
-    },
-
-    category: {
-
-        fontSize: 12,
-
-        fontWeight: "600",
-
-        textTransform: "uppercase"
-    },
-
-   recipeTitleRow: {
-
-    flexDirection: "row",
-
-    alignItems: "center",
-
-    justifyContent: "space-between",
-
-    gap: spacing.md
-},
-
-recipeTitle: {
-
-    fontSize: 22,
-
-    fontWeight: "700"
-},
-
-    metadata: {
-
-        flexDirection: "row",
-
+    imageContainer: {
+        height: 220,
+        overflow: "hidden",
         alignItems: "center",
-
-        flexWrap: "wrap",
-
-        gap: spacing.md
+        justifyContent: "center"
     },
 
-    difficultyBadge: {
+    image: {
+        position: "absolute",
+        width: "100%",
+        height: "100%"
+    },
 
-        borderRadius: 20,
+    foodEmoji: {
+        fontSize: 72,
+        lineHeight: 90
+    },
 
+    // Dégradé bas
+
+    overlay: {
+        position: "absolute",
+        bottom: 0,
+        left: 0,
+        right: 0,
+        height: 130,
+        backgroundColor: "rgba(0,0,0,0.42)"
+    },
+
+    // Favori haut droite
+
+    favoritePosition: {
+        position: "absolute",
+        top: spacing.md,
+        right: spacing.md
+    },
+
+    favoriteCircle: {
+        width: 44,
+        height: 44,
+        borderRadius: 999,
+        alignItems: "center",
+        justifyContent: "center"
+    },
+
+    // Bas de l'image
+
+    bottomOverlay: {
+        position: "absolute",
+        bottom: spacing.lg,
+        left: spacing.lg,
+        right: spacing.lg,
+        gap: spacing.sm
+    },
+
+    badgeRow: {
+        flexDirection: "row",
+        gap: spacing.sm
+    },
+
+    badge: {
+        borderRadius: 999,
         paddingHorizontal: spacing.md,
-
-        paddingVertical: spacing.xs
+        paddingVertical: 5
     },
 
-    difficulty: {
-
+    badgeText: {
         fontSize: 12,
+        fontWeight: "600",
+        color: "#1A1A1A"
+    },
 
+    recipeTitle: {
+        fontSize: 20,
+        fontWeight: "700",
+        color: "#FFFFFF",
+        letterSpacing: -0.2
+    },
+
+    // Bouton Tirer
+
+    tirerButton: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: spacing.sm,
+        paddingVertical: spacing.md,
+        borderTopWidth: StyleSheet.hairlineWidth
+    },
+
+    tirerIcon: {
+        fontSize: 16,
+        color: "#555"
+    },
+
+    tirerText: {
+        fontSize: 14,
         fontWeight: "600"
     },
 
+    // États
+
     stateContainer: {
-
-        minHeight: 200,
-
+        minHeight: 160,
+        borderRadius: 20,
         alignItems: "center",
-
         justifyContent: "center",
-
         padding: spacing.xl,
-
-        gap: spacing.lg
+        gap: spacing.md
     },
 
     stateIcon: {
-
-        fontSize: 40,
-
-        lineHeight: 50
+        fontSize: 36,
+        lineHeight: 46
     }
 })
 
