@@ -37,7 +37,7 @@ function PreparationSteps(
                     styles.title,
                     { color: colors.text }
                 ]}>
-                    Étapes de préparation
+                    Préparation
                 </Text>
 
                 <Text style={{
@@ -70,14 +70,10 @@ function PreparationSteps(
                             }
                         ]}
                     >
-
                         <View style={[
                             styles.numberContainer,
-                            {
-                                backgroundColor: colors.primary
-                            }
+                            { backgroundColor: colors.primary }
                         ]}>
-
                             <Text style={[
                                 styles.number,
                                 {
@@ -88,26 +84,14 @@ function PreparationSteps(
                             ]}>
                                 {index + 1}
                             </Text>
-
                         </View>
 
-                        <View style={styles.content}>
-
-                            <Text style={[
-                                styles.stepTitle,
-                                { color: colors.primary }
-                            ]}>
-                                Étape {index + 1}
-                            </Text>
-
-                            <Text style={[
-                                styles.description,
-                                { color: colors.text }
-                            ]}>
-                                {step}
-                            </Text>
-
-                        </View>
+                        <Text style={[
+                            styles.description,
+                            { color: colors.text }
+                        ]}>
+                            {step}
+                        </Text>
 
                     </View>
 
@@ -122,7 +106,7 @@ function PreparationSteps(
 const styles = StyleSheet.create({
 
     container: {
-        gap: spacing.lg
+        gap: spacing.sm
     },
 
     header: {
@@ -130,49 +114,44 @@ const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "space-between",
         flexWrap: "wrap",
-        gap: spacing.sm
+        gap: spacing.sm,
+        marginBottom: spacing.xs
     },
 
     title: {
-        fontSize: 22,
+        fontSize: 20,
         fontWeight: "700"
     },
 
     card: {
         flexDirection: "row",
-        alignItems: "flex-start",
+        alignItems: "center",
+        backgroundColor: "transparent",
         borderWidth: 1,
-        borderRadius: 16,
-        padding: spacing.lg,
+        borderRadius: 14,
+        paddingVertical: spacing.md,
+        paddingHorizontal: spacing.lg,
         gap: spacing.md
     },
 
     numberContainer: {
-        width: 38,
-        height: 38,
-        borderRadius: 19,
+        width: 32,
+        height: 32,
+        borderRadius: 999,
         alignItems: "center",
-        justifyContent: "center"
+        justifyContent: "center",
+        flexShrink: 0
     },
 
     number: {
-        fontSize: 17,
-        fontWeight: "700"
-    },
-
-    content: {
-        flex: 1,
-        gap: spacing.sm
-    },
-
-    stepTitle: {
-        fontSize: 15,
+        fontSize: 14,
         fontWeight: "700"
     },
 
     description: {
-        fontSize: 15,
-        lineHeight: 24
+        flex: 1,
+        fontSize: 14,
+        lineHeight: 22
     }
 })
 

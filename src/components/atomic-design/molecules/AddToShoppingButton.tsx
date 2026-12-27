@@ -102,84 +102,49 @@ showError(
     }
 
     return (
-        <View
-            style={[
-                styles.container,
-                {
-                    backgroundColor: colors.surface,
+        <View style={styles.container}>
 
-                    borderColor: colors.border
-                }
-            ]}
-        >
-
-            <Text
-                style={[
-                    styles.title,
-                    {
-                        color: colors.text
-                    }
-                ]}
-            >
-                🛒 Liste de courses
-            </Text>
-
-            <Text
-                style={[
-                    styles.description,
-                    {
-                        color: colors.textSecondary
-                    }
-                ]}
-            >
-                Ajoutez les ingrédients nécessaires
-                pour préparer cette recette.
-            </Text>
+            {/* En-tête fond vert teinté */}
 
             <View
                 style={[
-                    styles.summary,
-                    {
-                        backgroundColor:
-                            colors.background
-                    }
+                    styles.header,
+                    { backgroundColor: colors.primary + "15" }
                 ]}
             >
-
-                <Text
+                <View
                     style={[
-                        styles.summaryText,
-                        {
-                            color: colors.primary
-                        }
+                        styles.iconBox,
+                        { backgroundColor: colors.primary + "25" }
                     ]}
                 >
-                    {recipe.ingredients.length}
-                    {" ingrédient(s)"}
-                </Text>
+                    <Text style={styles.icon}>🛒</Text>
+                </View>
 
-                <Text
-                    style={[
-                        styles.summaryText,
-                        {
-                            color: colors.primary
-                        }
-                    ]}
-                >
-                    {servings}
-                    {servings === 1
-                        ? " personne"
-                        : " personnes"}
-                </Text>
+                <View style={styles.headerText}>
+                    <Text
+                        style={[
+                            styles.title,
+                            { color: colors.text }
+                        ]}
+                    >
+                        Liste de courses
+                    </Text>
 
+                    <Text
+                        style={[
+                            styles.subtitle,
+                            { color: colors.textSecondary }
+                        ]}
+                    >
+                        {recipe.ingredients.length} ingrédient(s) · {servings} {servings === 1 ? "personne" : "personnes"}
+                    </Text>
+                </View>
             </View>
 
             <Button
-
                 title="Ajouter à la liste de courses"
-
                 disabled={!canAdd}
-
                 onPress={handleAddToShopping}
             />
 
@@ -190,52 +155,43 @@ showError(
 const styles = StyleSheet.create({
 
     container: {
-
-        borderWidth: 1,
-
-        borderRadius: 16,
-
-        padding: spacing.lg,
-
-        gap: spacing.md
-    },
-
-    title: {
-
-        fontSize: 19,
-
-        fontWeight: "700"
-    },
-
-    description: {
-
-        fontSize: 14,
-
-        lineHeight: 22
-    },
-
-    summary: {
-
-        flexDirection: "row",
-
-        justifyContent: "space-between",
-
-        alignItems: "center",
-
-        flexWrap: "wrap",
-
-        borderRadius: 12,
-
-        padding: spacing.md,
-
         gap: spacing.sm
     },
 
-    summaryText: {
+    header: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: spacing.md,
+        borderRadius: 14,
+        padding: spacing.md
+    },
 
-        fontSize: 14,
+    iconBox: {
+        width: 42,
+        height: 42,
+        borderRadius: 10,
+        alignItems: "center",
+        justifyContent: "center"
+    },
 
-        fontWeight: "600"
+    icon: {
+        fontSize: 20,
+        lineHeight: 26
+    },
+
+    headerText: {
+        flex: 1,
+        gap: 2
+    },
+
+    title: {
+        fontSize: 15,
+        fontWeight: "700"
+    },
+
+    subtitle: {
+        fontSize: 12,
+        lineHeight: 16
     }
 })
 

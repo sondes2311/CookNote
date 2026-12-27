@@ -30,8 +30,7 @@ function ServingsSelector(
         onServingsChange
     } = props
 
-    const { colors, isDark } = useTheme()
-
+const { colors } = useTheme()
     const canDecrease = servings > 1
 
     const canIncrease = servings < 8
@@ -39,7 +38,6 @@ function ServingsSelector(
     function handleDecrease() {
 
         if (canDecrease) {
-
             onServingsChange(servings - 1)
         }
     }
@@ -47,7 +45,6 @@ function ServingsSelector(
     function handleIncrease() {
 
         if (canIncrease) {
-
             onServingsChange(servings + 1)
         }
     }
@@ -67,166 +64,96 @@ function ServingsSelector(
                 }
             ]}
         >
+            {/* Label */}
 
             <Text
                 style={[
-                    styles.title,
-                    {
-                        color: colors.text
-                    }
+                    styles.label,
+                    { color: colors.textSecondary }
                 ]}
             >
-                Nombre de portions
+                Portions
             </Text>
 
-            <View style={styles.selector}>
+            {/* Contrôle inline */}
 
-                {/* Bouton moins */}
+            <View style={styles.control}>
 
                 <Pressable
-
                     onPress={handleDecrease}
-
                     disabled={!canDecrease}
-
                     accessibilityRole="button"
-
                     accessibilityLabel="Diminuer les portions"
-
-                    accessibilityState={{
-                        disabled: !canDecrease
-                    }}
-
                     style={[
-                        styles.button,
+                        styles.btn,
                         {
-                            backgroundColor: colors.primary
+                            backgroundColor: colors.background,
+                            borderColor: colors.border
                         },
                         !canDecrease && styles.disabledButton
                     ]}
                 >
-
                     <Text
                         style={[
-                            styles.buttonText,
-                            {
-                                color: isDark
-                                    ? colors.background
-                                    : colors.white
-                            }
+                            styles.btnText,
+                            { color: colors.text }
                         ]}
                     >
                         −
                     </Text>
-
                 </Pressable>
 
-                {/* Nombre de portions */}
-
-                <View style={styles.counter}>
-
-                    <Text
-                        style={[
-                            styles.value,
-                            {
-                                color: colors.primary
-                            }
-                        ]}
-                    >
-                        {servings}
-                    </Text>
-
-                    <Text
-                        style={[
-                            styles.label,
-                            {
-                                color: colors.textSecondary
-                            }
-                        ]}
-                    >
-                        {servings === 1
-                            ? "personne"
-                            : "personnes"}
-                    </Text>
-
-                </View>
-
-                {/* Bouton plus */}
+                <Text
+                    style={[
+                        styles.value,
+                        { color: colors.text }
+                    ]}
+                >
+                    {servings}
+                </Text>
 
                 <Pressable
-
                     onPress={handleIncrease}
-
                     disabled={!canIncrease}
-
                     accessibilityRole="button"
-
                     accessibilityLabel="Augmenter les portions"
-
-                    accessibilityState={{
-                        disabled: !canIncrease
-                    }}
-
                     style={[
-                        styles.button,
+                        styles.btn,
                         {
-                            backgroundColor: colors.primary
+                            backgroundColor: colors.background,
+                            borderColor: colors.border
                         },
                         !canIncrease && styles.disabledButton
                     ]}
                 >
-
                     <Text
                         style={[
-                            styles.buttonText,
-                            {
-                                color: isDark
-                                    ? colors.background
-                                    : colors.white
-                            }
+                            styles.btnText,
+                            { color: colors.text }
                         ]}
                     >
                         +
                     </Text>
-
                 </Pressable>
 
             </View>
 
-            <Text
-                style={[
-                    styles.description,
-                    {
-                        color: colors.textSecondary
-                    }
-                ]}
-            >
-                Les quantités des ingrédients
-                s'adaptent automatiquement.
-            </Text>
+            {/* Reset si modifié */}
 
             {servings !== originalServings && (
 
                 <Pressable
-
                     onPress={handleReset}
-
                     accessibilityRole="button"
-
-                    style={styles.resetButton}
                 >
-
                     <Text
                         style={[
                             styles.resetText,
-                            {
-                                color: colors.primary
-                            }
+                            { color: colors.primary }
                         ]}
                     >
                         ↻ Réinitialiser
                     </Text>
-
                 </Pressable>
 
             )}
@@ -238,102 +165,55 @@ function ServingsSelector(
 const styles = StyleSheet.create({
 
     container: {
-
-        borderWidth: 1,
-
-        borderRadius: 16,
-
-        padding: spacing.lg,
-
-        gap: spacing.lg
-    },
-
-    title: {
-
-        fontSize: 18,
-
-        fontWeight: "700"
-    },
-
-    selector: {
-
         flexDirection: "row",
-
         alignItems: "center",
-
-        justifyContent: "space-between",
-
-        paddingHorizontal: spacing.lg
+        borderWidth: StyleSheet.hairlineWidth,
+        borderRadius: 14,
+        paddingVertical: spacing.md,
+        paddingHorizontal: spacing.lg,
+        gap: spacing.md
     },
 
-    button: {
+    label: {
+        flex: 1,
+        fontSize: 14,
+        fontWeight: "600"
+    },
 
-        width: 48,
-
-        height: 48,
-
-        borderRadius: 14,
-
+    control: {
+        flexDirection: "row",
         alignItems: "center",
+        gap: spacing.md
+    },
 
+    btn: {
+        width: 34,
+        height: 34,
+        borderRadius: 999,
+        borderWidth: 1,
+        alignItems: "center",
         justifyContent: "center"
     },
 
     disabledButton: {
-
         opacity: 0.35
     },
 
-    buttonText: {
-
-        fontSize: 28,
-
-        lineHeight: 36,
-
-        fontWeight: "600"
-    },
-
-    counter: {
-
-        alignItems: "center",
-
-        gap: spacing.xs
+    btnText: {
+        fontSize: 20,
+        lineHeight: 26,
+        fontWeight: "500"
     },
 
     value: {
-
-        fontSize: 32,
-
-        lineHeight: 40,
-
-        fontWeight: "700"
-    },
-
-    label: {
-
-        fontSize: 13
-    },
-
-    description: {
-
-        fontSize: 13,
-
-        lineHeight: 20,
-
+        fontSize: 18,
+        fontWeight: "700",
+        minWidth: 28,
         textAlign: "center"
     },
 
-    resetButton: {
-
-        alignSelf: "center",
-
-        paddingVertical: spacing.sm
-    },
-
     resetText: {
-
         fontSize: 13,
-
         fontWeight: "600"
     }
 })
