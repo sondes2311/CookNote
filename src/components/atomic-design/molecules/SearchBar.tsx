@@ -13,7 +13,6 @@ import { useTheme } from "@/theme/ThemeContext"
 
 import {
     spacing,
-    borderRadius
 } from "@/theme/spacing"
 
 import {
@@ -120,7 +119,7 @@ const styles = StyleSheet.create({
 
     container: {
 
-        minHeight: 48,
+        minHeight: 52,
 
         flexDirection: "row",
 
@@ -128,9 +127,9 @@ const styles = StyleSheet.create({
 
         borderWidth: 1,
 
-        borderRadius: borderRadius.md,
+        borderRadius: 999,
 
-        paddingHorizontal: spacing.md,
+        paddingHorizontal: spacing.lg,
 
         gap: spacing.sm
     },

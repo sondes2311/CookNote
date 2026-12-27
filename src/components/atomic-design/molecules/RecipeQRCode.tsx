@@ -1,10 +1,11 @@
 import React, {
     useState
 } from "react"
-
+import Svg, { Path, Rect } from "react-native-svg"
 import {
     View,
     Modal,
+    Pressable,
     StyleSheet
 } from "react-native"
 
@@ -47,14 +48,49 @@ function RecipeQRCode({
 
         <>
 
-            <Button
+         <Pressable
+    onPress={() => setVisible(true)}
+    accessibilityRole="button"
+    accessibilityLabel="Partager le QR code"
+    style={({ pressed }) => [
+        styles.qrShareButton,
+        { borderColor: colors.primary },
+        pressed && styles.qrPressed
+    ]}
+>
 
-                title="Partager par QR Code"
+    <Svg
+        width={24}
+        height={24}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke={colors.primary}
+        strokeWidth={1.8}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+    >
+        <Path d="M3 8V5a2 2 0 0 1 2-2h3" />
+        <Path d="M16 3h3a2 2 0 0 1 2 2v3" />
+        <Path d="M21 16v3a2 2 0 0 1-2 2h-3" />
+        <Path d="M8 21H5a2 2 0 0 1-2-2v-3" />
 
-                variant="secondary"
+        <Rect x={7} y={7} width={3} height={3} />
+        <Rect x={14} y={7} width={3} height={3} />
+        <Rect x={7} y={14} width={3} height={3} />
 
-                onPress={() => setVisible(true)}
-            />
+        <Path d="M14 14h3v3h-3z" />
+    </Svg>
+
+    <Text
+        style={[
+            styles.qrShareText,
+            { color: colors.primary }
+        ]}
+    >
+        Partager le QR code
+    </Text>
+
+</Pressable>
 
             <Modal
 
@@ -142,6 +178,29 @@ function RecipeQRCode({
 
 const styles = StyleSheet.create({
 
+  qrShareButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: spacing.sm,
+    minHeight: 52,
+    borderWidth: 1,
+    borderRadius: 16,
+    padding: spacing.md
+},
+
+    qrShareIcon: {
+        fontSize: 20,
+        lineHeight: 26
+    },
+
+   qrShareText: {
+    fontSize: 15,
+    fontWeight: "600"
+},
+qrPressed: {
+    opacity: 0.75
+},
     overlay: {
 
         flex: 1,

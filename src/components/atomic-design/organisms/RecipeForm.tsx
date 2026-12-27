@@ -1,33 +1,28 @@
 import React from "react"
-import PhotoPicker from "@/components/atomic-design/molecules/PhotoPicker"
+
 import {
     View,
     Pressable,
     StyleSheet
 } from "react-native"
 
-import type {
-    RecipeFormProps
-} from "@/types/RecipeForm"
+import Svg, { Path } from "react-native-svg"
 
-import type {
-    Category,
-    Difficulty
-} from "@/types/Recipe"
+import type { RecipeFormProps } from "@/types/RecipeForm"
 
-import {
-    useTheme
-} from "@/theme/ThemeContext"
+import type { Category, Difficulty } from "@/types/Recipe"
 
-import {
-    spacing
-} from "@/theme/spacing"
+import { useTheme } from "@/theme/ThemeContext"
+
+import { spacing } from "@/theme/spacing"
 
 import Text from "@/components/atomic-design/atoms/Text"
 
 import Input from "@/components/atomic-design/atoms/Input"
 
 import Button from "@/components/atomic-design/atoms/Button"
+
+import PhotoPicker from "@/components/atomic-design/molecules/PhotoPicker"
 
 import IngredientFields from "@/components/atomic-design/organisms/IngredientFields"
 
@@ -39,16 +34,9 @@ const categoryOptions: {
 }[] = [
 
     { value: "entree", label: "Entrée" },
-
     { value: "plat", label: "Plat" },
-
     { value: "dessert", label: "Dessert" },
-
-    {
-        value: "petit-dejeuner",
-        label: "Petit-déjeuner"
-    },
-
+    { value: "petit-dejeuner", label: "Petit-déjeuner" },
     { value: "collation", label: "Collation" }
 ]
 
@@ -58,64 +46,72 @@ const difficultyOptions: {
 }[] = [
 
     { value: "facile", label: "Facile" },
-
     { value: "moyen", label: "Moyen" },
-
     { value: "difficile", label: "Difficile" }
 ]
 
-function RecipeForm(
-    props: RecipeFormProps
-) {
+function RecipeForm(props: RecipeFormProps) {
 
     const {
-
         form,
-
         isEditing,
-
         onChange,
-
         onSubmit,
-
         onCancel
-
     } = props
 
-    const { colors } = useTheme()
+    const { colors, isDark } = useTheme()
+
+    const selectedColor = isDark
+        ? colors.background
+        : colors.white
 
     return (
 
         <View style={styles.container}>
 
-            <Text variant="subtitle">
-                Informations générales
-            </Text>
-<PhotoPicker
+            <PhotoPicker
 
-    title="Photo de la recette"
+                title="Photo de la recette"
 
-    photoUri={
-        form.image.startsWith("file://")
-            ? form.image
-            : ""
-    }
+                photoUri={
+                    form.image.startsWith("file://")
+                        ? form.image
+                        : ""
+                }
 
-    onChange={image =>
-        onChange({
-            ...form,
-            image
-        })
-    }
-/>
+                onChange={image =>
+                    onChange({
+                        ...form,
+                        image
+                    })
+                }
+            />
+
+            {/* Informations générales */}
+
+            <View
+                style={[
+                    styles.sectionHeader,
+                    { backgroundColor: `${colors.primary}15` }
+                ]}
+            >
+
+                <Text
+                    style={[
+                        styles.sectionTitle,
+                        { color: colors.primary }
+                    ]}
+                >
+                    Informations générales
+                </Text>
+
+            </View>
+
             <Input
-
                 label="Nom de la recette"
-
                 placeholder="Ex : Pâtes au poulet"
-
                 value={form.title}
-
                 onChangeText={title =>
                     onChange({
                         ...form,
@@ -124,7 +120,14 @@ function RecipeForm(
                 }
             />
 
-            <Text>
+            {/* Catégorie */}
+
+            <Text
+                style={[
+                    styles.sectionLabel,
+                    { color: colors.text }
+                ]}
+            >
                 Catégorie
             </Text>
 
@@ -138,14 +141,9 @@ function RecipeForm(
                     return (
 
                         <Pressable
-
                             key={option.value}
-
                             accessibilityRole="button"
-
-                            accessibilityState={{
-                                selected
-                            }}
+                            accessibilityState={{ selected }}
 
                             onPress={() =>
                                 onChange({
@@ -169,7 +167,14 @@ function RecipeForm(
                         >
 
                             <Text
-                                style={selected ? styles.selectedOptionText : { color: colors.text }}
+                                style={[
+                                    styles.optionText,
+                                    {
+                                        color: selected
+                                            ? selectedColor
+                                            : colors.text
+                                    }
+                                ]}
                             >
                                 {option.label}
                             </Text>
@@ -181,7 +186,14 @@ function RecipeForm(
 
             </View>
 
-            <Text>
+            {/* Difficulté */}
+
+            <Text
+                style={[
+                    styles.sectionLabel,
+                    { color: colors.text }
+                ]}
+            >
                 Difficulté
             </Text>
 
@@ -195,19 +207,13 @@ function RecipeForm(
                     return (
 
                         <Pressable
-
                             key={option.value}
-
                             accessibilityRole="button"
-
-                            accessibilityState={{
-                                selected
-                            }}
+                            accessibilityState={{ selected }}
 
                             onPress={() =>
                                 onChange({
                                     ...form,
-
                                     difficulty: option.value
                                 })
                             }
@@ -227,7 +233,14 @@ function RecipeForm(
                         >
 
                             <Text
-                                style={selected ? styles.selectedOptionText : { color: colors.text }}
+                                style={[
+                                    styles.optionText,
+                                    {
+                                        color: selected
+                                            ? selectedColor
+                                            : colors.text
+                                    }
+                                ]}
                             >
                                 {option.label}
                             </Text>
@@ -239,46 +252,50 @@ function RecipeForm(
 
             </View>
 
-            <Input
+            {/* Durée et portions */}
 
-                label="Durée (minutes)"
+            <View style={styles.numericRow}>
 
-                placeholder="Ex : 30"
+                <View style={styles.numericField}>
 
-                keyboardType="number-pad"
+                    <Input
+                        label="Durée (min)"
+                        placeholder="Ex : 30"
+                        keyboardType="number-pad"
+                        value={form.durationMin}
 
-                value={form.durationMin}
+                        onChangeText={durationMin =>
+                            onChange({
+                                ...form,
+                                durationMin
+                            })
+                        }
+                    />
 
-                onChangeText={durationMin =>
-                    onChange({
-                        ...form,
-                        durationMin
-                    })
-                }
-            />
+                </View>
 
-            <Input
+                <View style={styles.numericField}>
 
-                label="Nombre de portions"
+                    <Input
+                        label="Portions"
+                        placeholder="Ex : 4"
+                        keyboardType="number-pad"
+                        value={form.servings}
 
-                placeholder="Ex : 4"
+                        onChangeText={servings =>
+                            onChange({
+                                ...form,
+                                servings
+                            })
+                        }
+                    />
 
-                keyboardType="number-pad"
+                </View>
 
-                value={form.servings}
-
-                onChangeText={servings =>
-                    onChange({
-                        ...form,
-                        servings
-                    })
-                }
-            />
+            </View>
 
             <IngredientFields
-
                 ingredients={form.ingredients}
-
                 onChange={ingredients =>
                     onChange({
                         ...form,
@@ -288,9 +305,7 @@ function RecipeForm(
             />
 
             <StepFields
-
                 steps={form.steps}
-
                 onChange={steps =>
                     onChange({
                         ...form,
@@ -299,23 +314,56 @@ function RecipeForm(
                 }
             />
 
-            <Button
+            {/* Enregistrement */}
 
-                title={
+            <Pressable
+
+                onPress={onSubmit}
+
+                accessibilityRole="button"
+
+                accessibilityLabel={
                     isEditing
                         ? "Enregistrer les modifications"
                         : "Créer la recette"
                 }
 
-                onPress={onSubmit}
-            />
+                style={({ pressed }) => [
+                    styles.saveButton,
+                    { backgroundColor: colors.primary },
+                    pressed && styles.pressed
+                ]}
+            >
+
+                <Svg
+                    width={24}
+                    height={24}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke={selectedColor}
+                    strokeWidth={2.5}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                >
+                    <Path d="m5 12 4 4L19 6" />
+                </Svg>
+
+                <Text
+                    style={[
+                        styles.saveText,
+                        { color: selectedColor }
+                    ]}
+                >
+                    {isEditing
+                        ? "Enregistrer les modifications"
+                        : "Créer la recette"}
+                </Text>
+
+            </Pressable>
 
             <Button
-
                 title="Annuler"
-
                 variant="secondary"
-
                 onPress={onCancel}
             />
 
@@ -324,34 +372,77 @@ function RecipeForm(
 }
 
 const styles = StyleSheet.create({
-    selectedOptionText: { color: "#FFFFFF" },
-
 
     container: {
-
-        gap: spacing.lg,
-
+        gap: spacing.md,
         paddingBottom: spacing.xxl
     },
 
+    sectionHeader: {
+        padding: spacing.md,
+        borderRadius: 12,
+        marginTop: spacing.sm
+    },
+
+    sectionTitle: {
+        fontSize: 17,
+        fontWeight: "700"
+    },
+
+    sectionLabel: {
+        fontSize: 14,
+        fontWeight: "600"
+    },
+
     options: {
-
         flexDirection: "row",
-
         flexWrap: "wrap",
-
         gap: spacing.sm
     },
 
     option: {
-
         paddingVertical: spacing.sm,
-
         paddingHorizontal: spacing.md,
+        minHeight: 40,
+        justifyContent: "center",
+        borderRadius: 999,
+        borderWidth: 1
+    },
 
-        borderWidth: 1,
+    optionText: {
+        fontSize: 13,
+        fontWeight: "500"
+    },
 
-        borderRadius: 20
+    numericRow: {
+        flexDirection: "row",
+        gap: spacing.md
+    },
+
+    numericField: {
+        flex: 1,
+        minWidth: 0
+    },
+
+    saveButton: {
+        minHeight: 54,
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        borderRadius: 14,
+        padding: spacing.md,
+        gap: spacing.sm
+    },
+
+    saveText: {
+        fontSize: 15,
+        fontWeight: "700",
+        flexShrink: 1,
+        textAlign: "center"
+    },
+
+    pressed: {
+        opacity: 0.75
     }
 })
 

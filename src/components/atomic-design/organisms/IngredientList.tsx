@@ -10,44 +10,33 @@ import type {
     IngredientListProps
 } from "@/types/IngredientList"
 
-import {
-    useTheme
-} from "@/theme/ThemeContext"
+import { useTheme } from "@/theme/ThemeContext"
 
-import {
-    spacing
-} from "@/theme/spacing"
+import { spacing } from "@/theme/spacing"
 
-import {
-    formatQuantity
-} from "@/utils/scaleQuantity"
+import { formatQuantity } from "@/utils/scaleQuantity"
+
+import { getIngredientEmoji } from "@/utils/ingredientEmoji"
 
 import Text from "@/components/atomic-design/atoms/Text"
 
-function IngredientList(
-    props: IngredientListProps
-) {
+function IngredientList(props: IngredientListProps) {
 
-    const {
-        ingredients,
-        servings
-    } = props
+    const { ingredients } = props
 
     const { colors } = useTheme()
 
     return (
         <View style={styles.container}>
 
-            {/* Titre de la section */}
+            {/* En-tête */}
 
             <View style={styles.header}>
 
                 <Text
                     style={[
                         styles.title,
-                        {
-                            color: colors.text
-                        }
+                        { color: colors.text }
                     ]}
                 >
                     Ingrédients
@@ -56,126 +45,80 @@ function IngredientList(
                 <Text
                     style={[
                         styles.counter,
-                        {
-                            color: colors.textSecondary
-                        }
+                        { color: colors.textSecondary }
                     ]}
                 >
-                    {ingredients.length} ingrédient(s)
+                    {ingredients.length} ingrédient{ingredients.length > 1 ? "s" : ""}
                 </Text>
 
             </View>
 
-            {/* Nombre de portions */}
-
-            <View
-                style={[
-                    styles.servingsCard,
-                    {
-                        backgroundColor:
-                            colors.surface,
-
-                        borderColor:
-                            colors.border
-                    }
-                ]}
-            >
-
-                <Text style={styles.servingsIcon}>
-                    👥
-                </Text>
-
-                <Text
-                    style={[
-                        styles.servingsText,
-                        {
-                            color: colors.primary
-                        }
-                    ]}
-                >
-                    Quantités pour {servings}{" "}
-                    {servings === 1
-                        ? "personne"
-                        : "personnes"}
-                </Text>
-
-            </View>
-
-            {/* Liste des ingrédients */}
+            {/* Grille */}
 
             {ingredients.length === 0 ? (
 
                 <View style={styles.emptyContainer}>
-
-                    <Text
-                        style={[styles.centeredText, { color: colors.textSecondary }]}
-                    >
+                    <Text style={{ color: colors.textSecondary }}>
                         Aucun ingrédient disponible.
                     </Text>
-
                 </View>
 
             ) : (
 
-                <View style={styles.list}>
+                <View style={styles.grid}>
 
-                    {ingredients.map(
-                        (ingredient, index) => (
+                    {ingredients.map((ingredient, index) => (
+
+                        <View
+                            key={`${ingredient.name}-${index}`}
+                            style={[
+                                styles.card,
+                                {
+                                    backgroundColor: colors.surface,
+                                    borderColor: colors.border
+                                }
+                            ]}
+                        >
+                            {/* Icône */}
 
                             <View
-                                key={`${ingredient.name}-${index}`}
-
                                 style={[
-                                    styles.ingredientCard,
-                                    {
-                                        backgroundColor:
-                                            colors.surface,
-
-                                        borderColor:
-                                            colors.border
-                                    }
+                                    styles.iconBox,
+                                    { backgroundColor: colors.primary + "12" }
                                 ]}
                             >
+                                <Text style={styles.icon}>
+                                    {getIngredientEmoji(ingredient.name)}
+                                </Text>
+                            </View>
 
-                                <View
-                                    style={[
-                                        styles.indicator,
-                                        {
-                                            backgroundColor:
-                                                colors.primary
-                                        }
-                                    ]}
-                                />
+                            {/* Quantité + nom */}
+
+                            <View style={styles.info}>
 
                                 <Text
                                     style={[
-                                        styles.ingredientName,
-                                        {
-                                            color: colors.text
-                                        }
+                                        styles.quantity,
+                                        { color: colors.text }
+                                    ]}
+                                >
+                                    {formatQuantity(ingredient.quantity)}{" "}{ingredient.unit}
+                                </Text>
+
+                                <Text
+                                    style={[
+                                        styles.name,
+                                        { color: colors.textSecondary }
                                     ]}
                                 >
                                     {ingredient.name}
                                 </Text>
 
-                                <Text
-                                    style={[
-                                        styles.quantity,
-                                        {
-                                            color: colors.primary
-                                        }
-                                    ]}
-                                >
-                                    {formatQuantity(
-                                        ingredient.quantity
-                                    )}{" "}
-                                    {ingredient.unit}
-                                </Text>
-
                             </View>
 
-                        )
-                    )}
+                        </View>
+
+                    ))}
 
                 </View>
 
@@ -186,127 +129,79 @@ function IngredientList(
 }
 
 const styles = StyleSheet.create({
-    centeredText: { textAlign: "center" },
-
 
     container: {
-
-        gap: spacing.lg
+        gap: spacing.md
     },
 
     header: {
-
         flexDirection: "row",
-
         alignItems: "center",
-
-        justifyContent: "space-between",
-
-        flexWrap: "wrap",
-
-        gap: spacing.sm
+        justifyContent: "space-between"
     },
 
     title: {
-
-        fontSize: 22,
-
+        fontSize: 20,
         fontWeight: "700"
     },
 
     counter: {
-
-        fontSize: 12
+        fontSize: 13
     },
 
-    servingsCard: {
+    // Grille 2 colonnes avec gap
 
+    grid: {
         flexDirection: "row",
-
-        alignItems: "center",
-
-        borderWidth: 1,
-
-        borderRadius: 12,
-
-        padding: spacing.md,
-
-        gap: spacing.md
-    },
-
-    servingsIcon: {
-
-        fontSize: 22,
-
-        lineHeight: 30
-    },
-
-    servingsText: {
-
-        flex: 1,
-
-        fontSize: 14,
-
-        fontWeight: "600"
-    },
-
-    list: {
-
+        flexWrap: "wrap",
         gap: spacing.sm
     },
 
-    ingredientCard: {
+    // Carte individuelle — ~50% moins le gap
 
+    card: {
         flexDirection: "row",
-
         alignItems: "center",
-
+        gap: spacing.md,
+        width: "47.5%",
         borderWidth: 1,
+        borderRadius: 14,
+        padding: spacing.md
+    },
 
+    iconBox: {
+        width: 44,
+        height: 44,
         borderRadius: 12,
-
-        padding: spacing.lg,
-
-        minHeight: 60,
-
-        gap: spacing.md
+        alignItems: "center",
+        justifyContent: "center",
+        flexShrink: 0
     },
 
-    indicator: {
-
-        width: 8,
-
-        height: 8,
-
-        borderRadius: 4
+    icon: {
+        fontSize: 22,
+        lineHeight: 28
     },
 
-    ingredientName: {
-
+    info: {
         flex: 1,
-
-        fontSize: 15,
-
-        fontWeight: "500"
+        gap: 2
     },
 
     quantity: {
-
         fontSize: 14,
-
         fontWeight: "700",
+        lineHeight: 20
+    },
 
-        textAlign: "right",
-
-        maxWidth: "45%"
+    name: {
+        fontSize: 12,
+        lineHeight: 16
     },
 
     emptyContainer: {
-
         padding: spacing.xl,
-
         alignItems: "center",
-
         justifyContent: "center"
     }
 })

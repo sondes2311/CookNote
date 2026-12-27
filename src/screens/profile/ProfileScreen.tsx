@@ -183,122 +183,101 @@ const { showDialog } = useDialog()
                     averageRating={averageRating}
                 />
 
-                <View style={styles.section}>
+             <View style={styles.section}>
 
-                    <Text variant="subtitle">
+    <Text
+        style={[
+            styles.sectionTitle,
+            { color: colors.text }
+        ]}
+    >
+        Paramètres
+    </Text>
 
-                        Préférences
+    <View
+        style={[
+            styles.settingsCard,
+            {
+                backgroundColor: colors.surface,
+                borderColor: colors.border
+            }
+        ]}
+    >
 
-                    </Text>
+        <SettingsRow
 
-                    <View
-                        style={[
-                            styles.settingsCard,
-                            {
-                                backgroundColor:
-                                    colors.surface,
+            icon="☾"
 
-                                borderColor:
-                                    colors.border
-                            }
-                        ]}
-                    >
+            title="Thème sombre"
 
-                        <SettingsRow
+            description="Personnaliser l'apparence"
 
-                            icon="☾"
+            value={isDark}
 
-                            title="Thème sombre"
+            onValueChange={() => toggleTheme()}
+        />
 
-                            description="Personnaliser l'apparence"
+        <View
+            style={[
+                styles.divider,
+                { backgroundColor: colors.border }
+            ]}
+        />
 
-                            value={isDark}
+        <SettingsRow
 
-                            onValueChange={() =>
-                                toggleTheme()
-                            }
-                        />
+            icon="!"
 
-                    </View>
+            title="Simuler des erreurs"
 
-                </View>
+            description="Une requête sur trois échoue"
 
-                <View style={styles.section}>
+            value={simulateErrors}
 
-                    <Text variant="subtitle">
+            onValueChange={setSimulateErrors}
+        />
 
-                        Paramètres de développement
+    </View>
 
-                    </Text>
+</View>
 
-                    <View
-                        style={[
-                            styles.settingsCard,
-                            {
-                                backgroundColor:
-                                    colors.surface,
+<Button
 
-                                borderColor:
-                                    colors.border
-                            }
-                        ]}
-                    >
+    title="Se déconnecter"
 
-                        <SettingsRow
-
-                            icon="!"
-
-                            title="Simulation des erreurs"
-
-                            description="Tester les états d'erreur"
-
-                            value={simulateErrors}
-
-                            onValueChange={
-                                setSimulateErrors
-                            }
-                        />
-
-                    </View>
-
-                </View>
-
-                <Button
-
-                    title="Se déconnecter"
-
-                    variant="danger"
-
-                    onPress={handleLogout}
-                />
+    onPress={handleLogout}
+/>
 
             </View>
 
         </AppLayout>
     )
 }
-
 const styles = StyleSheet.create({
 
     container: {
-
         gap: spacing.xl,
-
         paddingBottom: spacing.xl
     },
 
     section: {
-
         gap: spacing.md
     },
 
+    sectionTitle: {
+        fontSize: 19,
+        fontWeight: "700"
+    },
+
     settingsCard: {
+        borderRadius: 18,
+        borderWidth: StyleSheet.hairlineWidth,
+        overflow: "hidden"
+    },
 
-        borderRadius: 20,
-
-        borderWidth: 1,
-
-        paddingHorizontal: spacing.md
+    divider: {
+        height: StyleSheet.hairlineWidth,
+        marginHorizontal: spacing.md
     }
 })
 

@@ -1,10 +1,20 @@
 import React from "react"
+import { useNavigation } from "@react-navigation/native"
 
+import type {
+    NavigationProp
+} from "@react-navigation/native"
+
+import type {
+    RootStackParamList
+} from "@/types/Navigation"
 import {
     View,
     FlatList,
     StyleSheet
 } from "react-native"
+
+import Svg, { Path } from "react-native-svg"
 
 import type {
     NativeStackScreenProps
@@ -18,22 +28,16 @@ import type {
     JournalEntry
 } from "@/types/JournalEntry"
 
-import {
-    useAuthStore
-} from "@/store/useAuthStore"
+import { useAuthStore } from "@/store/useAuthStore"
 
 import {
     useJournalStore,
     calculateAverageRating
 } from "@/store/useJournalStore"
 
-import {
-    useTheme
-} from "@/theme/ThemeContext"
+import { useTheme } from "@/theme/ThemeContext"
 
-import {
-    spacing
-} from "@/theme/spacing"
+import { spacing } from "@/theme/spacing"
 
 import AppLayout from "@/components/atomic-design/templates/AppLayout"
 
@@ -50,12 +54,11 @@ type JournalScreenProps = NativeStackScreenProps<
 
 const EMPTY_ENTRIES: JournalEntry[] = []
 
-function JournalScreen(
-    props: JournalScreenProps
-) {
+function JournalScreen(props: JournalScreenProps) {
 
     const { navigation } = props
-
+const profileNavigation =
+    useNavigation<NavigationProp<RootStackParamList>>()
     const { colors } = useTheme()
 
     const userId = useAuthStore(
@@ -64,9 +67,7 @@ function JournalScreen(
 
     const entries = useJournalStore(
         state => userId
-
             ? state.entries[userId] ?? EMPTY_ENTRIES
-
             : EMPTY_ENTRIES
     )
 
@@ -80,9 +81,7 @@ function JournalScreen(
         navigation.navigate("JournalForm")
     }
 
-    function handleEntryPress(
-        entryId: string
-    ) {
+    function handleEntryPress(entryId: string) {
 
         navigation.navigate(
             "JournalDetail",
@@ -92,16 +91,20 @@ function JournalScreen(
 
     return (
 
-        <AppLayout
+  <AppLayout
 
-            title="Mon carnet"
+    title="Mon carnet"
 
-            subtitle="Mes souvenirs culinaires"
+    subtitle="Mes souvenirs culinaires"
 
-            scrollable={false}
+    scrollable={false}
 
-            padded={false}
-        >
+    padded={false}
+
+    onProfilePress={() =>
+        profileNavigation.navigate("Profile")
+    }
+>
 
             <View style={styles.container}>
 
@@ -119,84 +122,98 @@ function JournalScreen(
 
                         <View style={styles.header}>
 
-                            <View style={styles.statistics}>
+                            {/* Statistiques */}
 
-                                <View
-                                    style={[
-                                        styles.statCard,
-                                        {
-                                            backgroundColor:
-                                                colors.surface,
+                            <View
+                                style={[
+                                    styles.statistics,
+                                    {
+                                        backgroundColor:
+                                            colors.primary + "12"
+                                    }
+                                ]}
+                            >
 
-                                            borderColor:
-                                                colors.border
-                                        }
-                                    ]}
-                                >
+                                {/* Plats réalisés */}
 
-                                    <Text style={styles.statIcon}>
+                                <View style={styles.statCard}>
 
-                                        🍳
+                                    <Svg
+                                        width={26}
+                                        height={26}
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke={colors.primary}
+                                        strokeWidth={1.8}
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    >
+                                        <Path d="M6 13.87A4 4 0 0 1 8.5 6.2a4 4 0 0 1 7 0A4 4 0 0 1 18 13.87V20H6Z" />
 
-                                    </Text>
+                                        <Path d="M6 17h12" />
+                                    </Svg>
 
                                     <Text
                                         style={[
                                             styles.statValue,
+                                            { color: colors.primary }
+                                        ]}
+                                    >
+                                        {cookedCount}
+                                    </Text>
+
+                                    <Text
+                                        style={[
+                                            styles.statLabel,
                                             {
-                                                color: colors.primary
+                                                color: colors.textSecondary
                                             }
                                         ]}
                                     >
-
-                                        {cookedCount}
-
-                                    </Text>
-
-                                    <Text muted>
-
-                                        Recettes cuisinées
-
+                                        Plats réalisés
                                     </Text>
 
                                 </View>
 
-                                <View
-                                    style={[
-                                        styles.statCard,
-                                        {
-                                            backgroundColor:
-                                                colors.surface,
+                                {/* Note moyenne */}
 
-                                            borderColor:
-                                                colors.border
-                                        }
-                                    ]}
-                                >
+                                <View style={styles.statCard}>
 
-                                    <Text style={styles.statIcon}>
+                                    <Svg
+                                        width={26}
+                                        height={26}
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke={colors.primary}
+                                        strokeWidth={1.8}
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    >
 
-                                        ⭐
+                                        <Path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z" />
 
-                                    </Text>
+                                    </Svg>
 
                                     <Text
                                         style={[
                                             styles.statValue,
+                                            { color: colors.primary }
+                                        ]}
+                                    >
+                                        {averageRating
+                                            .toFixed(1)
+                                            .replace(".", ",")}
+                                    </Text>
+
+                                    <Text
+                                        style={[
+                                            styles.statLabel,
                                             {
-                                                color: colors.primary
+                                                color: colors.textSecondary
                                             }
                                         ]}
                                     >
-
-                                        {averageRating.toFixed(1)}/5
-
-                                    </Text>
-
-                                    <Text muted>
-
                                         Note moyenne
-
                                     </Text>
 
                                 </View>
@@ -247,13 +264,15 @@ function JournalScreen(
                             </Text>
 
                             <Text
-                                style={[styles.centeredText, { color:
-                                        colors.textSecondary }]}
+                                style={[
+                                    styles.centeredText,
+                                    {
+                                        color: colors.textSecondary
+                                    }
+                                ]}
                             >
-
                                 Ajoutez votre première
                                 réalisation culinaire.
-
                             </Text>
 
                         </View>
@@ -267,83 +286,60 @@ function JournalScreen(
 }
 
 const styles = StyleSheet.create({
-    centeredText: { textAlign: "center" },
-
 
     container: {
-
         flex: 1
     },
 
+    centeredText: {
+        textAlign: "center"
+    },
+
     listContent: {
-
         flexGrow: 1,
-
         padding: spacing.lg,
-
         paddingBottom: spacing.xxl
     },
 
     header: {
-
         gap: spacing.lg,
-
         marginBottom: spacing.lg
     },
 
     statistics: {
-
         flexDirection: "row",
-
-        gap: spacing.md
+        borderRadius: 18,
+        paddingVertical: spacing.lg,
+        paddingHorizontal: spacing.md
     },
 
     statCard: {
-
         flex: 1,
-
         alignItems: "center",
-
         justifyContent: "center",
-
-        borderWidth: 1,
-
-        borderRadius: 16,
-
-        padding: spacing.md,
-
         gap: spacing.sm
     },
 
-    statIcon: {
-
-        fontSize: 28,
-
-        lineHeight: 36
-    },
-
     statValue: {
-
-        fontSize: 25,
-
+        fontSize: 28,
         fontWeight: "700"
     },
 
+    statLabel: {
+        fontSize: 13,
+        fontWeight: "400",
+        textAlign: "center"
+    },
+
     empty: {
-
         minHeight: 300,
-
         alignItems: "center",
-
         justifyContent: "center",
-
         gap: spacing.lg
     },
 
     emptyIcon: {
-
         fontSize: 64,
-
         lineHeight: 80
     }
 })

@@ -4,6 +4,7 @@ import React from "react"
 import {
     View,
     Pressable,
+    ScrollView,
     StyleSheet
 } from "react-native"
 
@@ -97,14 +98,23 @@ function RecipeFilters(props: RecipeFiltersProps) {
     return (
         <View style={styles.container}>
 
+            {/* Titre avec icône */}
+
             <View style={styles.header}>
 
                 <Text
                     style={[
+                        styles.filterIcon,
+                        { color: colors.text }
+                    ]}
+                >
+                    ⇌
+                </Text>
+
+                <Text
+                    style={[
                         styles.title,
-                        {
-                            color: colors.text
-                        }
+                        { color: colors.text }
                     ]}
                 >
                     Filtres
@@ -115,19 +125,16 @@ function RecipeFilters(props: RecipeFiltersProps) {
                     <Pressable
                         onPress={onReset}
                         accessibilityRole="button"
+                        style={styles.resetBtn}
                     >
-
                         <Text
                             style={[
                                 styles.reset,
-                                {
-                                    color: colors.primary
-                                }
+                                { color: colors.primary }
                             ]}
                         >
                             ↻ Réinitialiser
                         </Text>
-
                     </Pressable>
 
                 )}
@@ -136,87 +143,71 @@ function RecipeFilters(props: RecipeFiltersProps) {
 
             {/* Difficulté */}
 
-            <View style={styles.group}>
+            <View style={styles.row}>
 
                 <Text
                     style={[
                         styles.label,
-                        {
-                            color: colors.textSecondary
-                        }
+                        { color: colors.text }
                     ]}
                 >
                     Difficulté
                 </Text>
 
-                <View style={styles.options}>
-
+                <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    contentContainerStyle={styles.options}
+                >
                     {difficultyOptions.map(option => (
-
                         <FilterChip
-
                             key={option.value}
-
                             label={option.label}
-
                             selected={
                                 filters.difficulty ===
                                 option.value
                             }
-
                             onPress={() =>
-                                onDifficultyChange(
-                                    option.value
-                                )
+                                onDifficultyChange(option.value)
                             }
                         />
-
                     ))}
-
-                </View>
+                </ScrollView>
 
             </View>
 
             {/* Durée */}
 
-            <View style={styles.group}>
+            <View style={styles.row}>
 
                 <Text
                     style={[
                         styles.label,
-                        {
-                            color: colors.textSecondary
-                        }
+                        { color: colors.text }
                     ]}
                 >
-                    Durée maximale
+                    Durée max
                 </Text>
 
-                <View style={styles.options}>
-
+                <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    contentContainerStyle={styles.options}
+                >
                     {durationOptions.map(option => (
-
                         <FilterChip
-
                             key={String(option.value)}
-
                             label={option.label}
-
                             selected={
                                 filters.maxDuration ===
                                 option.value
                             }
-
                             onPress={() =>
-                                onDurationChange(
-                                    option.value
-                                )
+                                onDurationChange(option.value)
                             }
                         />
-
                     ))}
-
-                </View>
+                </ScrollView>
 
             </View>
 
@@ -227,52 +218,52 @@ function RecipeFilters(props: RecipeFiltersProps) {
 const styles = StyleSheet.create({
 
     container: {
-
         gap: spacing.md
     },
 
     header: {
-
         flexDirection: "row",
-
         alignItems: "center",
+        gap: spacing.sm
+    },
 
-        justifyContent: "space-between"
+    filterIcon: {
+        fontSize: 16,
+        lineHeight: 22
     },
 
     title: {
-
         fontSize: 17,
+        fontWeight: "700",
+        flex: 1
+    },
 
-        fontWeight: "700"
+    resetBtn: {
+        paddingVertical: 2
     },
 
     reset: {
-
         fontSize: 12,
-
         fontWeight: "600"
     },
 
-    group: {
-
+    row: {
+        flexDirection: "row",
+        alignItems: "center",
         gap: spacing.sm
     },
 
     label: {
-
         fontSize: 13,
-
-        fontWeight: "600"
+        fontWeight: "700",
+        flexShrink: 0
     },
 
     options: {
-
         flexDirection: "row",
-
-        flexWrap: "wrap",
-
-        gap: spacing.sm
+        flexWrap: "nowrap",
+        gap: 6,
+        flex: 1
     }
 })
 

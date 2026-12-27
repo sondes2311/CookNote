@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
 
         borderRadius: 18,
 
-        borderWidth: 1,
+        borderWidth: StyleSheet.hairlineWidth,
 
         overflow: "hidden"
     },
@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
 
         width: "100%",
 
-        aspectRatio: 1.25,
+        aspectRatio: 1.4,
 
         alignItems: "center",
 
@@ -182,14 +182,14 @@ const styles = StyleSheet.create({
 
     emoji: {
 
-        fontSize: 48,
+        fontSize: 40,
 
-        lineHeight: 60
+        lineHeight: 52
     },
 
     content: {
 
-        minHeight: 56,
+        minHeight: 48,
 
         alignItems: "center",
 
@@ -202,9 +202,9 @@ const styles = StyleSheet.create({
 
     title: {
 
-        fontSize: 15,
+        fontSize: 13,
 
-        fontWeight: "700",
+        fontWeight: "600",
 
         textAlign: "center"
     }

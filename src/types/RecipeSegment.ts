@@ -8,6 +8,10 @@ type RecipeSegmentProps = {
     onChange: (
         value: RecipeSegmentValue
     ) => void
+
+    favoritesCount: number
+
+    personalCount: number
 }
 
 export type {

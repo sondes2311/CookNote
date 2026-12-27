@@ -26,59 +26,50 @@ function ProfileHeader(props: ProfileHeaderProps) {
 
     return (
 
-        <View
-            style={[
-                styles.container,
-                {
-                    backgroundColor: colors.surface,
-
-                    borderColor: colors.border
-                }
-            ]}
-        >
+        <View style={styles.container}>
 
             <View
                 style={[
                     styles.avatar,
                     {
-                        backgroundColor: colors.primary
+                        backgroundColor:
+                            colors.primary + "18"
                     }
                 ]}
             >
 
-                <Text style={styles.initial}>
-
+                <Text
+                    style={[
+                        styles.initial,
+                        { color: colors.primary }
+                    ]}
+                >
                     {initial}
-
                 </Text>
 
             </View>
 
-            <Text
-                style={[
-                    styles.name,
-                    {
-                        color: colors.text
-                    }
-                ]}
-            >
+            <View style={styles.info}>
 
-                {name}
+                <Text
+                    style={[
+                        styles.name,
+                        { color: colors.text }
+                    ]}
+                >
+                    {name}
+                </Text>
 
-            </Text>
+                <Text
+                    style={[
+                        styles.email,
+                        { color: colors.textSecondary }
+                    ]}
+                >
+                    {email}
+                </Text>
 
-            <Text
-                style={[
-                    styles.email,
-                    {
-                        color: colors.textSecondary
-                    }
-                ]}
-            >
-
-                {email}
-
-            </Text>
+            </View>
 
         </View>
     )
@@ -87,55 +78,37 @@ function ProfileHeader(props: ProfileHeaderProps) {
 const styles = StyleSheet.create({
 
     container: {
-
-        borderRadius: 24,
-
-        borderWidth: 1,
-
-        padding: spacing.xl,
-
         alignItems: "center",
-
-        gap: spacing.sm
+        paddingVertical: spacing.lg,
+        gap: spacing.md
     },
 
     avatar: {
-
-        width: 88,
-
-        height: 88,
-
-        borderRadius: 44,
-
+        width: 90,
+        height: 90,
+        borderRadius: 45,
         alignItems: "center",
-
-        justifyContent: "center",
-
-        marginBottom: spacing.sm
+        justifyContent: "center"
     },
 
     initial: {
-
         fontSize: 36,
+        fontWeight: "700"
+    },
 
-        fontWeight: "700",
-
-        color: "#FFFFFF"
+    info: {
+        alignItems: "center",
+        gap: spacing.xs
     },
 
     name: {
-
-        fontSize: 25,
-
+        fontSize: 24,
         fontWeight: "700",
-
         textAlign: "center"
     },
 
     email: {
-
         fontSize: 14,
-
         textAlign: "center"
     }
 })

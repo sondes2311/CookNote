@@ -6,6 +6,8 @@ import {
     StyleSheet
 } from "react-native"
 
+import Svg, { Path } from "react-native-svg"
+
 import type {
     SettingsRowProps
 } from "@/types/Profile"
@@ -36,22 +38,51 @@ function SettingsRow(props: SettingsRowProps) {
                 style={[
                     styles.iconContainer,
                     {
-                        backgroundColor: colors.background
+                        backgroundColor:
+                            colors.primary + "12"
                     }
                 ]}
             >
 
-                <Text
-                    style={[styles.arrowIcon, { color: colors.primary }]}
+                <Svg
+                    width={23}
+                    height={23}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke={colors.primary}
+                    strokeWidth={1.8}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                 >
-                    {icon}
-                </Text>
+
+                    {icon === "☾" ? (
+
+                        <Path d="M20.9 13.3A9 9 0 1 1 10.7 3.1a7 7 0 0 0 10.2 10.2Z" />
+
+                    ) : (
+
+                        <>
+                            <Path d="M12 8v4" />
+
+                            <Path d="M12 16h.01" />
+
+                            <Path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+                        </>
+
+                    )}
+
+                </Svg>
 
             </View>
 
             <View style={styles.information}>
 
-                <Text style={styles.title}>
+                <Text
+                    style={[
+                        styles.title,
+                        { color: colors.text }
+                    ]}
+                >
                     {title}
                 </Text>
 
@@ -60,13 +91,12 @@ function SettingsRow(props: SettingsRowProps) {
                     <Text
                         style={[
                             styles.description,
-                            {
-                                color: colors.textSecondary
-                            }
+                            { color: colors.textSecondary }
                         ]}
                     >
                         {description}
                     </Text>
+
                 )}
 
             </View>
@@ -81,14 +111,10 @@ function SettingsRow(props: SettingsRowProps) {
 
                 trackColor={{
                     false: colors.border,
-                    true: colors.secondary
+                    true: colors.primary
                 }}
 
-                thumbColor={
-                    value
-                        ? colors.primary
-                        : colors.white
-                }
+                thumbColor={colors.white}
             />
 
         </View>
@@ -96,52 +122,36 @@ function SettingsRow(props: SettingsRowProps) {
 }
 
 const styles = StyleSheet.create({
-    arrowIcon: { fontSize: 22 },
-
 
     container: {
-
         flexDirection: "row",
-
         alignItems: "center",
-
         gap: spacing.md,
-
-        paddingVertical: spacing.md
+        paddingVertical: spacing.md,
+        paddingHorizontal: spacing.md
     },
 
     iconContainer: {
-
         width: 44,
-
         height: 44,
-
-        borderRadius: 14,
-
+        borderRadius: 12,
         alignItems: "center",
-
         justifyContent: "center"
     },
 
     information: {
-
         flex: 1,
-
         gap: spacing.xs
     },
 
     title: {
-
         fontSize: 15,
-
         fontWeight: "600"
     },
 
     description: {
-
         fontSize: 12,
-
-        lineHeight: 18
+        lineHeight: 17
     }
 })
 

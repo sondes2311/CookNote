@@ -3,10 +3,11 @@ import React, {
     useEffect,
     useState
 } from "react"
-
+import Svg, { Path, Rect } from "react-native-svg"
 import {
     View,
-    StyleSheet
+    StyleSheet,
+    Pressable
 } from "react-native"
 
 import type {
@@ -56,8 +57,6 @@ import SearchBar from "@/components/atomic-design/molecules/SearchBar"
 
 import Text from "@/components/atomic-design/atoms/Text"
 
-import Button from "@/components/atomic-design/atoms/Button"
-
 import {
     useAuthStore
 } from "@/store/useAuthStore"
@@ -105,8 +104,7 @@ function DiscoverScreen(
 
     const { navigation } = props
 
-    const { colors } = useTheme()
-
+const { colors, isDark } = useTheme()
     const session = useAuthStore(
         state => state.session
     )
@@ -265,16 +263,7 @@ function DiscoverScreen(
 
         <View style={styles.header}>
 
-            <Button
-
-                title="Scanner un QR Code"
-
-                variant="secondary"
-
-                onPress={() =>
-                    navigation.navigate("QRScanner")
-                }
-            />
+            {/* Recette aléatoire */}
 
             <RandomRecipe
 
@@ -283,32 +272,26 @@ function DiscoverScreen(
                 }
             />
 
+            {/* En-tête de la grille */}
+
             <View style={styles.sectionHeader}>
 
                 <Text
                     style={[
                         styles.sectionTitle,
-                        {
-                            color: colors.text
-                        }
+                        { color: colors.text }
                     ]}
                 >
-
-                    Explorer les catégories
-
+                    Catégories
                 </Text>
 
                 <Text
                     style={[
-                        styles.subtitle,
-                        {
-                            color: colors.textSecondary
-                        }
+                        styles.sectionSubtitle,
+                        { color: colors.textSecondary }
                     ]}
                 >
-
-                    Choisissez selon vos envies
-
+                    Explorez par type de cuisine
                 </Text>
 
             </View>
@@ -322,7 +305,9 @@ function DiscoverScreen(
             title="CookNote"
 
             subtitle={
-                `Bonjour ${session?.name ?? ""} 👋`
+                session?.name
+                    ? `Bonjour, ${session.name}`
+                    : undefined
             }
 
             scrollable={false}
@@ -336,31 +321,70 @@ function DiscoverScreen(
 
             <View style={styles.container}>
 
-                <View style={styles.searchSection}>
+                {/* Zone de recherche */}
 
+                <View
+                    style={[
+                        styles.searchSection,
+                        { borderBottomColor: colors.border }
+                    ]}
+                >
                     <Text
                         style={[
                             styles.title,
-                            {
-                                color: colors.text
-                            }
+                            { color: colors.text }
                         ]}
                     >
-
-                        Que cuisine-t-on aujourd'hui ?
-
+                        Que cuisinez-vous aujourd'hui ?
                     </Text>
+<View style={styles.searchRow}>
 
-                    <SearchBar
+    <View style={styles.searchBarWrapper}>
 
-                        value={searchQuery}
+        <SearchBar
+            value={searchQuery}
+            onChangeText={handleSearchChange}
+            placeholder="Rechercher une recette..."
+        />
 
-                        onChangeText={
-                            handleSearchChange
-                        }
+    </View>
 
-                        placeholder="Rechercher une recette..."
-                    />
+  <Pressable
+    onPress={() =>
+        navigation.navigate("QRScanner")
+    }
+    accessibilityRole="button"
+    accessibilityLabel="Scanner un QR Code"
+    style={({ pressed }) => [
+        styles.qrButton,
+        { backgroundColor: colors.primary },
+        pressed && styles.qrPressed
+    ]}
+>
+    <Svg
+        width={25}
+        height={25}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke={isDark ? colors.background : colors.white}
+        strokeWidth={1.8}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+    >
+        <Path d="M3 8V5a2 2 0 0 1 2-2h3" />
+        <Path d="M16 3h3a2 2 0 0 1 2 2v3" />
+        <Path d="M21 16v3a2 2 0 0 1-2 2h-3" />
+        <Path d="M8 21H5a2 2 0 0 1-2-2v-3" />
+
+        <Rect x={7} y={7} width={3} height={3} />
+        <Rect x={14} y={7} width={3} height={3} />
+        <Rect x={7} y={14} width={3} height={3} />
+
+        <Path d="M14 14h3v3h-3z" />
+    </Svg>
+</Pressable>
+
+</View>
 
                     <RecipeFilters
 
@@ -420,46 +444,87 @@ const styles = StyleSheet.create({
         flex: 1
     },
 
+    // --- Section recherche ---
+
     searchSection: {
 
         paddingHorizontal: spacing.lg,
 
-        paddingVertical: spacing.md,
+        paddingTop: spacing.lg,
 
-        gap: spacing.md
-    },
+        paddingBottom: spacing.md,
 
-    header: {
+        gap: spacing.md,
 
-        gap: spacing.xl
+        borderBottomWidth: StyleSheet.hairlineWidth
     },
 
     title: {
 
-        fontSize: 24,
+        fontSize: 22,
 
-        lineHeight: 32,
+        lineHeight: 30,
 
-        fontWeight: "700"
+        fontWeight: "800",
+
+        letterSpacing: -0.4
     },
+
+    searchRow: {
+
+        flexDirection: "row",
+
+        alignItems: "center",
+
+        gap: spacing.sm
+    },
+
+    searchBarWrapper: {
+
+        flex: 1,
+          minWidth: 0
+    },
+
+    // Bouton QR Code inline
+
+   qrButton: {
+    width: 52,
+    height: 52,
+    borderRadius: 16,
+    alignItems: "center",
+    justifyContent: "center"
+},
+
+qrPressed: {
+    opacity: 0.75
+},
+
+    header: {
+
+        gap: spacing.lg
+    },
+
+    // Titre de section
 
     sectionHeader: {
 
-        gap: spacing.xs
+        gap: 2
     },
 
     sectionTitle: {
 
-        fontSize: 20,
+        fontSize: 17,
 
-        fontWeight: "700"
+        fontWeight: "700",
+
+        letterSpacing: -0.1
     },
 
-    subtitle: {
+    sectionSubtitle: {
 
-        fontSize: 14,
+        fontSize: 13,
 
-        lineHeight: 21
+        lineHeight: 18
     }
 })
 

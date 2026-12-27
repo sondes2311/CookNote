@@ -176,9 +176,7 @@ function RecipeDetailHeader(
                     >
 
                         <Text style={styles.icon}>
-
                             ⏱
-
                         </Text>
 
                         <Text
@@ -226,9 +224,7 @@ function RecipeDetailHeader(
                     >
 
                         <Text style={styles.icon}>
-
                             👨‍🍳
-
                         </Text>
 
                         <Text
@@ -278,9 +274,7 @@ function RecipeDetailHeader(
                     >
 
                         <Text style={styles.icon}>
-
                             👥
-
                         </Text>
 
                         <Text
@@ -327,124 +321,86 @@ function RecipeDetailHeader(
 const styles = StyleSheet.create({
     flexFill: { flex: 1 },
 
-
     container: {
-
         gap: spacing.lg
     },
 
     imageContainer: {
-
-        height: 220,
-
-        borderRadius: 24,
-
+        height: 240,
+        borderRadius: 20,
         overflow: "hidden",
-
         alignItems: "center",
-
         justifyContent: "center"
     },
 
     recipeImage: {
-
         width: "100%",
-
         height: "100%"
     },
 
     foodEmoji: {
-
         fontSize: 90,
-
         lineHeight: 115
     },
 
     information: {
-
         gap: spacing.md
     },
 
     category: {
-
-        fontSize: 13,
-
+        fontSize: 12,
         fontWeight: "700",
-
         textTransform: "uppercase",
-
         letterSpacing: 1
     },
 
     titleRow: {
-
         flexDirection: "row",
-
         alignItems: "center",
-
         justifyContent: "space-between",
-
         gap: spacing.md
     },
 
     title: {
-
-        fontSize: 28,
-
-        lineHeight: 36,
-
-        fontWeight: "700"
+        fontSize: 26,
+        lineHeight: 34,
+        fontWeight: "700",
+        letterSpacing: -0.3
     },
 
     metadata: {
-
         flexDirection: "row",
-
         gap: spacing.sm
     },
 
     infoCard: {
-
         flex: 1,
-
-        minHeight: 105,
-
-        borderWidth: 1,
-
-        borderRadius: 16,
-
+        minHeight: 90,
+        borderWidth: StyleSheet.hairlineWidth,
+        borderRadius: 14,
         paddingVertical: spacing.md,
-
         paddingHorizontal: spacing.xs,
-
         alignItems: "center",
-
         justifyContent: "center",
-
-        gap: spacing.xs
+        gap: 4
     },
 
     icon: {
-
-        fontSize: 24,
-
-        lineHeight: 32
+        fontSize: 18,
+        lineHeight: 24
     },
 
     value: {
-
-        fontSize: 15,
-
+        fontSize: 14,
         fontWeight: "700",
-
         textAlign: "center"
     },
 
     label: {
-
-        fontSize: 12,
-
-        textAlign: "center"
+        fontSize: 11,
+        textAlign: "center",
+        textTransform: "uppercase",
+        letterSpacing: 0.3
     }
 })
 
