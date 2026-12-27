@@ -1,4 +1,4 @@
-
+﻿
 import React, { useEffect } from "react"
 
 import {
@@ -173,7 +173,7 @@ function RandomRecipe(props: RandomRecipeProps) {
                                     <View
                                         style={[
                                             styles.badge,
-                                            { backgroundColor: "rgba(255,255,255,0.90)" }
+                                            styles.badgeBackground
                                         ]}
                                     >
                                         <Text style={styles.badgeText}>
@@ -184,7 +184,7 @@ function RandomRecipe(props: RandomRecipeProps) {
                                     <View
                                         style={[
                                             styles.badge,
-                                            { backgroundColor: "rgba(255,255,255,0.90)" }
+                                            styles.badgeBackground
                                         ]}
                                     >
                                         <Text style={styles.badgeText}>
@@ -402,3 +402,4 @@ badgeBackground: {
 })
 
 export default RandomRecipe
+
