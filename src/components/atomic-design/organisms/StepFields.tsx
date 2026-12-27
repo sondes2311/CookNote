@@ -2,41 +2,29 @@ import React from "react"
 
 import {
     View,
+    Pressable,
     StyleSheet
 } from "react-native"
 
-import type {
-    StepFieldsProps
-} from "@/types/RecipeForm"
+import Svg, { Path } from "react-native-svg"
 
-import {
-    createEmptyStep
-} from "@/utils/recipeForm"
+import type { StepFieldsProps } from "@/types/RecipeForm"
 
-import {
-    useTheme
-} from "@/theme/ThemeContext"
+import { createEmptyStep } from "@/utils/recipeForm"
 
-import {
-    spacing
-} from "@/theme/spacing"
+import { useTheme } from "@/theme/ThemeContext"
+
+import { spacing } from "@/theme/spacing"
 
 import Text from "@/components/atomic-design/atoms/Text"
 
 import Input from "@/components/atomic-design/atoms/Input"
 
-import Button from "@/components/atomic-design/atoms/Button"
+function StepFields(props: StepFieldsProps) {
 
-function StepFields(
-    props: StepFieldsProps
-) {
+    const { steps, onChange } = props
 
-    const {
-        steps,
-        onChange
-    } = props
-
-    const { colors } = useTheme()
+    const { colors, isDark } = useTheme()
 
     function handleAdd() {
 
@@ -49,9 +37,7 @@ function StepFields(
     function handleRemove(id: string) {
 
         onChange(
-            steps.filter(
-                step => step.id !== id
-            )
+            steps.filter(step => step.id !== id)
         )
     }
 
@@ -61,8 +47,8 @@ function StepFields(
     ) {
 
         onChange(
-            steps.map(
-                step => step.id === id
+            steps.map(step =>
+                step.id === id
 
                     ? {
                         ...step,
@@ -78,71 +64,153 @@ function StepFields(
 
         <View style={styles.container}>
 
-            <Text variant="subtitle">
-                Étapes de préparation
-            </Text>
+            <View
+                style={[
+                    styles.sectionHeader,
+                    { backgroundColor: `${colors.primary}15` }
+                ]}
+            >
+
+                <Text
+                    style={[
+                        styles.sectionTitle,
+                        { color: colors.primary }
+                    ]}
+                >
+                    Préparation
+                </Text>
+
+                <Pressable
+
+                    onPress={handleAdd}
+
+                    accessibilityRole="button"
+
+                    accessibilityLabel="Ajouter une étape"
+
+                    style={[
+                        styles.addButton,
+                        {
+                            borderColor: colors.primary,
+                            backgroundColor: colors.surface
+                        }
+                    ]}
+                >
+
+                    <Svg
+                        width={17}
+                        height={17}
+                        viewBox="0 0 24 24"
+                        stroke={colors.primary}
+                        strokeWidth={2}
+                        strokeLinecap="round"
+                    >
+                        <Path d="M12 5v14M5 12h14" />
+                    </Svg>
+
+                    <Text
+                        style={[
+                            styles.addText,
+                            { color: colors.primary }
+                        ]}
+                    >
+                        Ajouter
+                    </Text>
+
+                </Pressable>
+
+            </View>
 
             {steps.map((step, index) => (
 
                 <View
-
                     key={step.id}
 
                     style={[
                         styles.card,
                         {
                             backgroundColor: colors.surface,
-
                             borderColor: colors.border
                         }
                     ]}
                 >
 
-                    <Input
+                    <View
+                        style={[
+                            styles.badge,
+                            { backgroundColor: colors.primary }
+                        ]}
+                    >
 
-                        label={`Étape ${index + 1}`}
+                        <Text
+                            style={[
+                                styles.badgeText,
+                                {
+                                    color: isDark
+                                        ? colors.background
+                                        : colors.white
+                                }
+                            ]}
+                        >
+                            {index + 1}
+                        </Text>
 
-                        placeholder="Décrivez cette étape..."
+                    </View>
 
-                        value={step.description}
+                    <View style={styles.stepContent}>
 
-                        multiline
+                        <Input
 
-                        onChangeText={value =>
-                            handleUpdate(
-                                step.id,
-                                value
-                            )
-                        }
-                    />
+                            label={`Étape ${index + 1}`}
+
+                            placeholder="Décrivez cette étape..."
+
+                            value={step.description}
+
+                            multiline
+
+                            onChangeText={value =>
+                                handleUpdate(step.id, value)
+                            }
+                        />
+
+                    </View>
 
                     {steps.length > 1 && (
 
-                        <Button
+                        <Pressable
 
-                            title="Supprimer l'étape"
+                            onPress={() => handleRemove(step.id)}
 
-                            variant="danger"
+                            accessibilityRole="button"
 
-                            onPress={() =>
-                                handleRemove(step.id)
-                            }
-                        />
+                            accessibilityLabel={`Supprimer l'étape ${index + 1}`}
+
+                            style={styles.deleteButton}
+                        >
+
+                            <Svg
+                                width={21}
+                                height={21}
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke={colors.error}
+                                strokeWidth={1.8}
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            >
+                                <Path d="M3 6h18M8 6V3h8v3" />
+                                <Path d="M5 6l1 15h12l1-15" />
+                                <Path d="M10 10v7M14 10v7" />
+                            </Svg>
+
+                        </Pressable>
 
                     )}
 
                 </View>
 
             ))}
-
-            <Button
-
-                title="+ Ajouter une étape"
-
-                variant="secondary"
-
-                onPress={handleAdd}
-            />
 
         </View>
     )
@@ -151,19 +219,72 @@ function StepFields(
 const styles = StyleSheet.create({
 
     container: {
-
         gap: spacing.md
     },
 
-    card: {
+    sectionHeader: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
+        padding: spacing.sm,
+        borderRadius: 12,
+        gap: spacing.sm
+    },
 
-        padding: spacing.md,
+    sectionTitle: {
+        fontSize: 17,
+        fontWeight: "700",
+        flex: 1
+    },
 
-        gap: spacing.md,
-
+    addButton: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: spacing.xs,
+        minHeight: 40,
+        paddingHorizontal: spacing.sm,
         borderWidth: 1,
+        borderRadius: 10
+    },
 
-        borderRadius: 16
+    addText: {
+        fontSize: 12,
+        fontWeight: "600"
+    },
+
+    card: {
+        flexDirection: "row",
+        alignItems: "flex-start",
+        padding: spacing.md,
+        gap: spacing.sm,
+        borderWidth: 1,
+        borderRadius: 14
+    },
+
+    badge: {
+        width: 28,
+        height: 28,
+        borderRadius: 14,
+        alignItems: "center",
+        justifyContent: "center"
+    },
+
+    badgeText: {
+        fontSize: 13,
+        fontWeight: "700"
+    },
+
+    stepContent: {
+        flex: 1,
+        minWidth: 0
+    },
+
+    deleteButton: {
+        width: 44,
+        height: 44,
+        alignItems: "center",
+        justifyContent: "center"
     }
 })
 

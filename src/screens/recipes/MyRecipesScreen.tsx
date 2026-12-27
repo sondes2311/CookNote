@@ -13,7 +13,9 @@ import {
 import {
     useFocusEffect
 } from "@react-navigation/native"
+import { Pressable } from "react-native"
 
+import Svg, { Path } from "react-native-svg"
 import type {
     ListRenderItem
 } from "react-native"
@@ -82,8 +84,12 @@ function MyRecipesScreen(
 
     const { navigation } = props
 
-    const { colors } = useTheme()
-    const { showDialog, showError } = useDialog()
+const { colors, isDark } = useTheme()
+
+const buttonColor = isDark
+    ? colors.background
+    : colors.white  
+ const { showDialog, showError } = useDialog()
     // Segment sélectionné
 
     const [segment, setSegment] =
@@ -332,102 +338,47 @@ function MyRecipesScreen(
 
                 <View style={styles.header}>
 
-                    {/* Statistiques */}
+                  
+                  <Pressable
+    onPress={handleCreate}
+    accessibilityRole="button"
+    accessibilityLabel="Nouvelle recette"
 
-                    <View style={styles.statistics}>
+    style={({ pressed }) => [
+        styles.createButton,
+        { backgroundColor: colors.primary },
+        pressed && styles.pressed
+    ]}
+>
 
-                        <View
-                            style={[
-                                styles.statCard,
-                                {
-                                    backgroundColor:
-                                        colors.surface,
+    <Svg
+        width={24}
+        height={24}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke={buttonColor}
+        strokeWidth={2}
+        strokeLinecap="round"
+    >
+        <Path d="M12 5v14M5 12h14" />
+    </Svg>
 
-                                    borderColor:
-                                        colors.border
-                                }
-                            ]}
-                        >
+    <Text
+        style={[
+            styles.createButtonText,
+            { color: buttonColor }
+        ]}
+    >
+        Nouvelle recette
+    </Text>
 
-                            <Text style={styles.statIcon}>
-                                ♥
-                            </Text>
-
-                            <Text
-                                style={[
-                                    styles.statValue,
-                                    {
-                                        color: colors.primary
-                                    }
-                                ]}
-                            >
-                                {favoriteIds.length}
-                            </Text>
-
-                            <Text style={{
-                                color: colors.textSecondary
-                            }}>
-                                Favoris
-                            </Text>
-
-                        </View>
-
-                        <View
-                            style={[
-                                styles.statCard,
-                                {
-                                    backgroundColor:
-                                        colors.surface,
-
-                                    borderColor:
-                                        colors.border
-                                }
-                            ]}
-                        >
-
-                            <Text style={styles.statIcon}>
-                                👨‍🍳
-                            </Text>
-
-                            <Text
-                                style={[
-                                    styles.statValue,
-                                    {
-                                        color: colors.primary
-                                    }
-                                ]}
-                            >
-                                {personalRecipes.length}
-                            </Text>
-
-                            <Text style={{
-                                color: colors.textSecondary
-                            }}>
-                                Mes créations
-                            </Text>
-
-                        </View>
-
-                    </View>
-
-                    {/* Nouvelle recette */}
-
-                    <Button
-
-                        title="+ Nouvelle recette"
-
-                        onPress={handleCreate}
-                    />
-
-                    {/* Segments */}
-
-                    <RecipeSegment
-
-                        value={segment}
-
-                        onChange={setSegment}
-                    />
-
+</Pressable>
+<RecipeSegment
+    value={segment}
+    onChange={setSegment}
+    favoritesCount={favoriteIds.length}
+    personalCount={personalRecipes.length}
+/>
                     {segment === "personal" && (
                         <RecipeTransferActions
                             hasRecipes={personalRecipes.length > 0}
@@ -657,7 +608,25 @@ const styles = StyleSheet.create({
         fontWeight: "700",
 
         textAlign: "center"
-    }
+    },
+    createButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: 52,
+    borderRadius: 14,
+    padding: spacing.md,
+    gap: spacing.sm
+},
+
+createButtonText: {
+    fontSize: 16,
+    fontWeight: "700"
+},
+
+pressed: {
+    opacity: 0.75
+},
 })
 
 export default MyRecipesScreen
