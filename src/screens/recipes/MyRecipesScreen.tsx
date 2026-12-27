@@ -27,7 +27,15 @@ import type {
 import type {
     MyRecipesStackParamList
 } from "@/types/Navigation"
+import { useNavigation } from "@react-navigation/native"
 
+import type {
+    NavigationProp
+} from "@react-navigation/native"
+
+import type {
+    RootStackParamList
+} from "@/types/Navigation"
 import type {
     Recipe
 } from "@/types/Recipe"
@@ -83,7 +91,8 @@ function MyRecipesScreen(
 ) {
 
     const { navigation } = props
-
+const profileNavigation =
+    useNavigation<NavigationProp<RootStackParamList>>()
 const { colors, isDark } = useTheme()
 
 const buttonColor = isDark
@@ -323,16 +332,20 @@ const buttonColor = isDark
         }
 
     return (
-        <AppLayout
+      <AppLayout
 
-            title="Mes recettes"
+    title="Mes recettes"
 
-            subtitle="Votre collection culinaire"
+    subtitle="Votre collection culinaire"
 
-            scrollable={false}
+    scrollable={false}
 
-            padded={false}
-        >
+    padded={false}
+
+    onProfilePress={() =>
+        profileNavigation.navigate("Profile")
+    }
+>
 
             <View style={styles.container}>
 

@@ -1,8 +1,20 @@
 import React, {
+    useEffect,
     useMemo,
     useState
 } from "react"
+import { useNavigation } from "@react-navigation/native"
 
+import type {
+    NavigationProp
+} from "@react-navigation/native"
+
+import type {
+    RootStackParamList
+} from "@/types/Navigation"
+import type {
+    Recipe
+} from "@/types/Recipe"
 import {
      View,
     Image,
@@ -60,7 +72,8 @@ const viewOptions = [
 function ShoppingScreen() {
 
     const { showDialog } = useDialog()
-
+const profileNavigation =
+    useNavigation<NavigationProp<RootStackParamList>>()
     const { colors, isDark } = useTheme()
 
     const [mergedView, setMergedView] =
@@ -69,8 +82,11 @@ function ShoppingScreen() {
     const userId = useAuthStore(
         state => state.session?.id
     )
-const catalogRecipes = useRecipesStore(
-    state => state.recipes
+const [catalogRecipes, setCatalogRecipes] =
+    useState<Recipe[]>([])
+
+const getCatalogForSelection = useRecipesStore(
+    state => state.getCatalogForSelection
 )
 
 const personalRecipes = useRecipesStore(
@@ -101,7 +117,37 @@ const personalRecipes = useRecipesStore(
     )
 
     // Fusion des ingrédients identiques
+useEffect(() => {
 
+    let active = true
+
+    async function loadCatalog() {
+
+        try {
+
+            const recipes =
+                await getCatalogForSelection()
+
+            if (active) {
+
+                setCatalogRecipes(recipes)
+            }
+
+        } catch {
+
+            // Les courses restent disponibles.
+            // Les images enregistrées ou les icônes
+            // de remplacement seront utilisées.
+        }
+    }
+
+    loadCatalog()
+
+    return () => {
+        active = false
+    }
+
+}, [getCatalogForSelection])
     const mergedItems = useMemo(
         () => mergeShoppingItems(items),
         [items]
@@ -245,16 +291,20 @@ const personalRecipes = useRecipesStore(
     }
 
     return (
-        <AppLayout
+    <AppLayout
 
-            title="Mes courses"
+    title="Mes courses"
 
-            subtitle="Organisez vos achats"
+    subtitle="Organisez vos achats"
 
-            scrollable={false}
+    scrollable={false}
 
-            padded={false}
-        >
+    padded={false}
+
+    onProfilePress={() =>
+        profileNavigation.navigate("Profile")
+    }
+>
 
             <SectionList
 
