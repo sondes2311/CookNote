@@ -185,10 +185,13 @@ const { showDialog } = useDialog()
 
                 <View style={styles.section}>
 
-                    <Text variant="subtitle">
-
+                    <Text
+                        style={[
+                            styles.sectionTitle,
+                            { color: colors.textSecondary }
+                        ]}
+                    >
                         Préférences
-
                     </Text>
 
                     <View
@@ -225,10 +228,13 @@ const { showDialog } = useDialog()
 
                 <View style={styles.section}>
 
-                    <Text variant="subtitle">
-
+                    <Text
+                        style={[
+                            styles.sectionTitle,
+                            { color: colors.textSecondary }
+                        ]}
+                    >
                         Paramètres de développement
-
                     </Text>
 
                     <View
@@ -281,24 +287,26 @@ const { showDialog } = useDialog()
 const styles = StyleSheet.create({
 
     container: {
-
-        gap: spacing.xl,
-
+        gap: spacing.lg,
         paddingBottom: spacing.xl
     },
 
     section: {
+        gap: spacing.sm
+    },
 
-        gap: spacing.md
+    sectionTitle: {
+        fontSize: 12,
+        fontWeight: "600",
+        textTransform: "uppercase",
+        letterSpacing: 0.6,
+        paddingHorizontal: spacing.xs
     },
 
     settingsCard: {
-
-        borderRadius: 20,
-
-        borderWidth: 1,
-
-        paddingHorizontal: spacing.md
+        borderRadius: 16,
+        borderWidth: StyleSheet.hairlineWidth,
+        overflow: "hidden"
     }
 })
 

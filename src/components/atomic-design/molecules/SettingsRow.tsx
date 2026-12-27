@@ -36,7 +36,7 @@ function SettingsRow(props: SettingsRowProps) {
                 style={[
                     styles.iconContainer,
                     {
-                        backgroundColor: colors.background
+                        backgroundColor: colors.primary + "18"
                     }
                 ]}
             >
@@ -96,8 +96,7 @@ function SettingsRow(props: SettingsRowProps) {
 }
 
 const styles = StyleSheet.create({
-    arrowIcon: { fontSize: 22 },
-
+    arrowIcon: { fontSize: 20 },
 
     container: {
 
@@ -107,16 +106,18 @@ const styles = StyleSheet.create({
 
         gap: spacing.md,
 
-        paddingVertical: spacing.md
+        paddingVertical: spacing.md,
+
+        paddingHorizontal: spacing.lg
     },
 
     iconContainer: {
 
-        width: 44,
+        width: 38,
 
-        height: 44,
+        height: 38,
 
-        borderRadius: 14,
+        borderRadius: 10,
 
         alignItems: "center",
 
@@ -127,7 +128,7 @@ const styles = StyleSheet.create({
 
         flex: 1,
 
-        gap: spacing.xs
+        gap: 2
     },
 
     title: {
@@ -141,7 +142,7 @@ const styles = StyleSheet.create({
 
         fontSize: 12,
 
-        lineHeight: 18
+        lineHeight: 17
     }
 })
 

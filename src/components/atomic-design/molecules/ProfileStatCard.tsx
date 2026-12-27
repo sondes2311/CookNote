@@ -42,7 +42,7 @@ function ProfileStatCard(props: ProfileStatCardProps) {
                 style={[
                     styles.iconContainer,
                     {
-                        backgroundColor: colors.background
+                        backgroundColor: colors.primary + "18"
                     }
                 ]}
             >
@@ -92,28 +92,28 @@ const styles = StyleSheet.create({
 
         flex: 1,
 
-        minHeight: 145,
+        minHeight: 120,
 
         alignItems: "center",
 
         justifyContent: "center",
 
-        borderRadius: 20,
+        borderRadius: 16,
 
-        borderWidth: 1,
+        borderWidth: StyleSheet.hairlineWidth,
 
         padding: spacing.md,
 
-        gap: spacing.sm
+        gap: 6
     },
 
     iconContainer: {
 
-        width: 46,
+        width: 40,
 
-        height: 46,
+        height: 40,
 
-        borderRadius: 14,
+        borderRadius: 12,
 
         alignItems: "center",
 
@@ -122,23 +122,27 @@ const styles = StyleSheet.create({
 
     icon: {
 
-        fontSize: 25,
+        fontSize: 20,
 
-        lineHeight: 32
+        lineHeight: 26
     },
 
     value: {
 
-        fontSize: 27,
+        fontSize: 24,
 
         fontWeight: "700"
     },
 
     label: {
 
-        fontSize: 12,
+        fontSize: 11,
 
-        textAlign: "center"
+        textAlign: "center",
+
+        textTransform: "uppercase",
+
+        letterSpacing: 0.4
     }
 })
 

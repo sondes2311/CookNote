@@ -11,11 +11,15 @@ import type {
 
 import { spacing } from "@/theme/spacing"
 
+import { useTheme } from "@/theme/ThemeContext"
+
 import Text from "@/components/atomic-design/atoms/Text"
 
 import ProfileStatCard from "@/components/atomic-design/molecules/ProfileStatCard"
 
 function ProfileStatistics(props: ProfileStatisticsProps) {
+
+    const { colors } = useTheme()
 
     const {
         recipesCount,
@@ -28,10 +32,13 @@ function ProfileStatistics(props: ProfileStatisticsProps) {
 
         <View style={styles.container}>
 
-            <Text variant="subtitle">
-
+            <Text
+                style={[
+                    styles.sectionTitle,
+                    { color: colors.textSecondary }
+                ]}
+            >
                 Mes statistiques
-
             </Text>
 
             <View style={styles.row}>
@@ -89,14 +96,18 @@ function ProfileStatistics(props: ProfileStatisticsProps) {
 const styles = StyleSheet.create({
 
     container: {
-
         gap: spacing.md
     },
 
+    sectionTitle: {
+        fontSize: 12,
+        fontWeight: "600",
+        textTransform: "uppercase",
+        letterSpacing: 0.6
+    },
+
     row: {
-
         flexDirection: "row",
-
         gap: spacing.md
     }
 })
