@@ -35,57 +35,75 @@ function ProfileStatistics(props: ProfileStatisticsProps) {
             <Text
                 style={[
                     styles.sectionTitle,
-                    { color: colors.textSecondary }
+                    { color: colors.text }
                 ]}
             >
                 Mes statistiques
             </Text>
 
-            <View style={styles.row}>
-
-                <ProfileStatCard
-
-                    icon="▤"
-
-                    label="Mes recettes"
-
-                    value={recipesCount}
-                />
-
-                <ProfileStatCard
-
-                    icon="♥"
-
-                    label="Favoris"
-
-                    value={favoritesCount}
-                />
-
-            </View>
-
-            <View style={styles.row}>
-
-                <ProfileStatCard
-
-                    icon="✓"
-
-                    label="Préparations"
-
-                    value={cookedCount}
-                />
-
-                <ProfileStatCard
-
-                    icon="★"
-
-                    label="Note moyenne"
-
-                    value={
-                        cookedCount > 0
-                            ? `${averageRating.toFixed(1)}/5`
-                            : "—"
+            <View
+                style={[
+                    styles.statisticsCard,
+                    {
+                        backgroundColor:
+                            colors.primary + "12"
                     }
+                ]}
+            >
+
+                <View style={styles.row}>
+
+                    <ProfileStatCard
+                        icon="♥"
+                        label="Favoris"
+                        value={favoritesCount}
+                    />
+
+                    <ProfileStatCard
+                        icon="▤"
+                        label="Recettes créées"
+                        value={recipesCount}
+                    />
+
+                </View>
+
+                <View
+                    style={[
+                        styles.divider,
+                        {
+                            backgroundColor:
+                                colors.primary + "25"
+                        }
+                    ]}
                 />
+
+                <View style={styles.row}>
+
+                    <ProfileStatCard
+
+                        icon="✓"
+
+                        label="Plats réalisés"
+
+                        value={cookedCount}
+                    />
+
+                    <ProfileStatCard
+
+                        icon="★"
+
+                        label="Note moyenne"
+
+                        value={
+                            cookedCount > 0
+                                ? averageRating
+                                    .toFixed(1)
+                                    .replace(".", ",")
+                                : "—"
+                        }
+                    />
+
+                </View>
 
             </View>
 
@@ -100,15 +118,24 @@ const styles = StyleSheet.create({
     },
 
     sectionTitle: {
-        fontSize: 12,
-        fontWeight: "600",
-        textTransform: "uppercase",
-        letterSpacing: 0.6
+        fontSize: 19,
+        fontWeight: "700"
+    },
+
+    statisticsCard: {
+        borderRadius: 20,
+        padding: spacing.md,
+        gap: spacing.sm
     },
 
     row: {
         flexDirection: "row",
-        gap: spacing.md
+        gap: spacing.sm
+    },
+
+    divider: {
+        height: StyleSheet.hairlineWidth,
+        marginHorizontal: spacing.md
     }
 })
 

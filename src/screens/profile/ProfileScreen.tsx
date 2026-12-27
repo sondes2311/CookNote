@@ -183,130 +183,101 @@ const { showDialog } = useDialog()
                     averageRating={averageRating}
                 />
 
-                <View style={styles.section}>
+             <View style={styles.section}>
 
-                    <Text
-                        style={[
-                            styles.sectionTitle,
-                            { color: colors.textSecondary }
-                        ]}
-                    >
-                        Préférences
-                    </Text>
+    <Text
+        style={[
+            styles.sectionTitle,
+            { color: colors.text }
+        ]}
+    >
+        Paramètres
+    </Text>
 
-                    <View
-                        style={[
-                            styles.settingsCard,
-                            {
-                                backgroundColor:
-                                    colors.surface,
+    <View
+        style={[
+            styles.settingsCard,
+            {
+                backgroundColor: colors.surface,
+                borderColor: colors.border
+            }
+        ]}
+    >
 
-                                borderColor:
-                                    colors.border
-                            }
-                        ]}
-                    >
+        <SettingsRow
 
-                        <SettingsRow
+            icon="☾"
 
-                            icon="☾"
+            title="Thème sombre"
 
-                            title="Thème sombre"
+            description="Personnaliser l'apparence"
 
-                            description="Personnaliser l'apparence"
+            value={isDark}
 
-                            value={isDark}
+            onValueChange={() => toggleTheme()}
+        />
 
-                            onValueChange={() =>
-                                toggleTheme()
-                            }
-                        />
+        <View
+            style={[
+                styles.divider,
+                { backgroundColor: colors.border }
+            ]}
+        />
 
-                    </View>
+        <SettingsRow
 
-                </View>
+            icon="!"
 
-                <View style={styles.section}>
+            title="Simuler des erreurs"
 
-                    <Text
-                        style={[
-                            styles.sectionTitle,
-                            { color: colors.textSecondary }
-                        ]}
-                    >
-                        Paramètres de développement
-                    </Text>
+            description="Une requête sur trois échoue"
 
-                    <View
-                        style={[
-                            styles.settingsCard,
-                            {
-                                backgroundColor:
-                                    colors.surface,
+            value={simulateErrors}
 
-                                borderColor:
-                                    colors.border
-                            }
-                        ]}
-                    >
+            onValueChange={setSimulateErrors}
+        />
 
-                        <SettingsRow
+    </View>
 
-                            icon="!"
+</View>
 
-                            title="Simulation des erreurs"
+<Button
 
-                            description="Tester les états d'erreur"
+    title="Se déconnecter"
 
-                            value={simulateErrors}
-
-                            onValueChange={
-                                setSimulateErrors
-                            }
-                        />
-
-                    </View>
-
-                </View>
-
-                <Button
-
-                    title="Se déconnecter"
-
-                    variant="danger"
-
-                    onPress={handleLogout}
-                />
+    onPress={handleLogout}
+/>
 
             </View>
 
         </AppLayout>
     )
 }
-
 const styles = StyleSheet.create({
 
     container: {
-        gap: spacing.lg,
+        gap: spacing.xl,
         paddingBottom: spacing.xl
     },
 
     section: {
-        gap: spacing.sm
+        gap: spacing.md
     },
 
     sectionTitle: {
-        fontSize: 12,
-        fontWeight: "600",
-        textTransform: "uppercase",
-        letterSpacing: 0.6,
-        paddingHorizontal: spacing.xs
+        fontSize: 19,
+        fontWeight: "700"
     },
 
     settingsCard: {
-        borderRadius: 16,
+        borderRadius: 18,
         borderWidth: StyleSheet.hairlineWidth,
         overflow: "hidden"
+    },
+
+    divider: {
+        height: StyleSheet.hairlineWidth,
+        marginHorizontal: spacing.md
     }
 })
 

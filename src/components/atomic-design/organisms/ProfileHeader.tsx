@@ -26,41 +26,31 @@ function ProfileHeader(props: ProfileHeaderProps) {
 
     return (
 
-        <View
-            style={[
-                styles.container,
-                {
-                    backgroundColor: colors.surface,
-                    borderColor: colors.border
-                }
-            ]}
-        >
-            {/* Bande colorée en haut */}
+        <View style={styles.container}>
+
             <View
                 style={[
-                    styles.banner,
-                    { backgroundColor: colors.primary }
+                    styles.avatar,
+                    {
+                        backgroundColor:
+                            colors.primary + "18"
+                    }
                 ]}
-            />
+            >
 
-            {/* Avatar centré sur la bande */}
-            <View style={styles.avatarWrapper}>
-                <View
+                <Text
                     style={[
-                        styles.avatar,
-                        {
-                            backgroundColor: colors.primary,
-                            borderColor: colors.surface
-                        }
+                        styles.initial,
+                        { color: colors.primary }
                     ]}
                 >
-                    <Text style={styles.initial}>
-                        {initial}
-                    </Text>
-                </View>
+                    {initial}
+                </Text>
+
             </View>
 
             <View style={styles.info}>
+
                 <Text
                     style={[
                         styles.name,
@@ -78,6 +68,7 @@ function ProfileHeader(props: ProfileHeaderProps) {
                 >
                     {email}
                 </Text>
+
             </View>
 
         </View>
@@ -87,53 +78,37 @@ function ProfileHeader(props: ProfileHeaderProps) {
 const styles = StyleSheet.create({
 
     container: {
-        borderRadius: 20,
-        borderWidth: StyleSheet.hairlineWidth,
-        overflow: "hidden",
         alignItems: "center",
-    },
-
-    banner: {
-        width: "100%",
-        height: 72,
-    },
-
-    avatarWrapper: {
-        marginTop: -40,
-        marginBottom: spacing.sm,
+        paddingVertical: spacing.lg,
+        gap: spacing.md
     },
 
     avatar: {
-        width: 80,
-        height: 80,
-        borderRadius: 40,
+        width: 90,
+        height: 90,
+        borderRadius: 45,
         alignItems: "center",
-        justifyContent: "center",
-        borderWidth: 4,
+        justifyContent: "center"
     },
 
     initial: {
-        fontSize: 32,
-        fontWeight: "700",
-        color: "#FFFFFF"
+        fontSize: 36,
+        fontWeight: "700"
     },
 
     info: {
         alignItems: "center",
-        gap: 4,
-        paddingBottom: spacing.xl,
-        paddingHorizontal: spacing.xl,
+        gap: spacing.xs
     },
 
     name: {
-        fontSize: 20,
+        fontSize: 24,
         fontWeight: "700",
-        textAlign: "center",
-        letterSpacing: -0.2
+        textAlign: "center"
     },
 
     email: {
-        fontSize: 13,
+        fontSize: 14,
         textAlign: "center"
     }
 })

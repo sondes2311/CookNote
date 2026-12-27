@@ -5,6 +5,8 @@ import {
     StyleSheet
 } from "react-native"
 
+import Svg, { Path } from "react-native-svg"
+
 import type {
     ProfileStatCardProps
 } from "@/types/Profile"
@@ -25,47 +27,75 @@ function ProfileStatCard(props: ProfileStatCardProps) {
 
     const { colors } = useTheme()
 
+    function renderIcon() {
+
+        switch (icon) {
+
+            // Favoris
+
+            case "♥":
+
+                return (
+                    <Path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z" />
+                )
+
+            // Recettes créées
+
+            case "▤":
+
+                return (
+                    <>
+                        <Path d="M12 7c-3-3-7-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V5c-3-1-7-1-10 2Z" />
+                        <Path d="M12 7v15" />
+                    </>
+                )
+
+            // Plats réalisés
+
+            case "✓":
+
+                return (
+                    <>
+                        <Path d="M6 13.87A4 4 0 0 1 8.5 6.2a4 4 0 0 1 7 0A4 4 0 0 1 18 13.87V20H6Z" />
+                        <Path d="M6 17h12" />
+                    </>
+                )
+
+            // Note moyenne
+
+            case "★":
+
+                return (
+                    <Path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z" />
+                )
+
+            default:
+
+                return null
+        }
+    }
+
     return (
 
-        <View
-            style={[
-                styles.card,
-                {
-                    backgroundColor: colors.surface,
+        <View style={styles.card}>
 
-                    borderColor: colors.border
-                }
-            ]}
-        >
-
-            <View
-                style={[
-                    styles.iconContainer,
-                    {
-                        backgroundColor: colors.primary + "18"
-                    }
-                ]}
+            <Svg
+                width={26}
+                height={26}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke={colors.primary}
+                strokeWidth={1.8}
+                strokeLinecap="round"
+                strokeLinejoin="round"
             >
-
-                <Text
-                    style={[
-                        styles.icon,
-                        {
-                            color: colors.primary
-                        }
-                    ]}
-                >
-                    {icon}
-                </Text>
-
-            </View>
+                {renderIcon()}
+            </Svg>
 
             <Text
                 style={[
                     styles.value,
-                    {
-                        color: colors.primary
-                    }
+                    { color: colors.primary }
                 ]}
             >
                 {value}
@@ -74,9 +104,7 @@ function ProfileStatCard(props: ProfileStatCardProps) {
             <Text
                 style={[
                     styles.label,
-                    {
-                        color: colors.textSecondary
-                    }
+                    { color: colors.textSecondary }
                 ]}
             >
                 {label}
@@ -89,60 +117,22 @@ function ProfileStatCard(props: ProfileStatCardProps) {
 const styles = StyleSheet.create({
 
     card: {
-
         flex: 1,
-
-        minHeight: 120,
-
+        minHeight: 100,
         alignItems: "center",
-
         justifyContent: "center",
-
-        borderRadius: 16,
-
-        borderWidth: StyleSheet.hairlineWidth,
-
-        padding: spacing.md,
-
-        gap: 6
-    },
-
-    iconContainer: {
-
-        width: 40,
-
-        height: 40,
-
-        borderRadius: 12,
-
-        alignItems: "center",
-
-        justifyContent: "center"
-    },
-
-    icon: {
-
-        fontSize: 20,
-
-        lineHeight: 26
+        padding: spacing.sm,
+        gap: spacing.sm
     },
 
     value: {
-
-        fontSize: 24,
-
+        fontSize: 28,
         fontWeight: "700"
     },
 
     label: {
-
-        fontSize: 11,
-
-        textAlign: "center",
-
-        textTransform: "uppercase",
-
-        letterSpacing: 0.4
+        fontSize: 13,
+        textAlign: "center"
     }
 })
 
