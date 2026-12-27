@@ -117,7 +117,9 @@ const useShoppingStore = create<ShoppingStore>()(
 
                         recipeId: recipe.id,
 
-                        recipeTitle: recipe.title,
+recipeTitle: recipe.title,
+
+recipeImage: recipe.image,
 
                         name: ingredient.name,
 

@@ -8,6 +8,7 @@ type ShoppingItem = {
     recipeId: string
 
     recipeTitle: string
+    recipeImage?: string
 
     name: string
 
