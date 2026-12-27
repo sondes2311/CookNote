@@ -69,6 +69,8 @@ function AuthTemplate(props: AuthTemplateProps) {
                     showsVerticalScrollIndicator={false}
                 >
 
+                    {/* Bouton retour */}
+
                     {onBackPress && (
 
                         <Pressable
@@ -93,71 +95,55 @@ function AuthTemplate(props: AuthTemplateProps) {
 
                     )}
 
-                    <View style={styles.brand}>
+                    {/* Bannière culinaire */}
+
+                    <View style={styles.banner}>
+
+                        <Image
+                            source={require(
+                                "../../../../assets/images/auth-banner.png"
+                            )}
+                            style={styles.bannerImage}
+                            resizeMode="cover"
+                            accessible={false}
+                        />
+
+                        {/* Voile sombre */}
 
                         <View
-                            style={[
-                                styles.logoContainer,
-                                isDark ? styles.darkLogoBackground : styles.lightLogoBackground
-                            ]}
-                        >
+                            style={styles.overlay}
+                            pointerEvents="none"
+                        />
 
-                            <Image
-                                source={require(
-                                    "../../../../assets/images/cooknote-logo.png"
-                                )}
-                                style={styles.logo}
-                                resizeMode="contain"
-                                accessible={true}
-                                accessibilityLabel="Logo CookNote"
-                            />
+
+                        {/* Titre et sous-titre */}
+
+                        <View style={styles.heading}>
+
+                            <Text
+                                style={styles.title}
+                                accessibilityRole="header"
+                            >
+                                {title}
+                            </Text>
+
+                            <Text style={styles.subtitle}>
+                                {subtitle}
+                            </Text>
 
                         </View>
 
-                        <Text
-                            style={[
-                                styles.tagline,
-                                {
-                                    color: colors.textSecondary
-                                }
-                            ]}
-                        >
-                            Votre compagnon culinaire
-                        </Text>
-
                     </View>
 
-                    <View style={styles.heading}>
-
-                        <Text
-                            style={[
-                                styles.title,
-                                {
-                                    color: colors.text
-                                }
-                            ]}
-                        >
-                            {title}
-                        </Text>
-
-                        <Text
-                            style={[
-                                styles.subtitle,
-                                {
-                                    color: colors.textSecondary
-                                }
-                            ]}
-                        >
-                            {subtitle}
-                        </Text>
-
-                    </View>
+                    {/* Formulaire */}
 
                     <View style={styles.form}>
 
                         {children}
 
                     </View>
+
+                    {/* Pied de page */}
 
                     {footer && (
 
@@ -178,80 +164,96 @@ function AuthTemplate(props: AuthTemplateProps) {
 }
 
 const styles = StyleSheet.create({
-    darkLogoBackground: { backgroundColor: "#FFF8EE" },
-    lightLogoBackground: { backgroundColor: "transparent" },
-
 
     safeArea: {
+
         flex: 1
     },
 
     keyboardContainer: {
+
         flex: 1
     },
 
     content: {
+
         flexGrow: 1,
-        paddingHorizontal: spacing.xl,
+
+        paddingHorizontal: spacing.lg,
+
         paddingVertical: spacing.lg,
+
         gap: spacing.xl
     },
 
     backButton: {
+
         alignSelf: "flex-start",
+
         paddingVertical: spacing.sm
     },
 
     backText: {
+
         fontSize: 15,
+
         fontWeight: "600"
     },
 
-    brand: {
-        alignItems: "center",
-        gap: spacing.sm,
-        paddingVertical: spacing.sm
-    },
+    banner: {
+    position: "relative",
+    width: "100%",
+    height: 180,
+    borderRadius: 20,
+    overflow: "hidden",
+    backgroundColor: "#2D6A4F",
+    justifyContent: "flex-end"
+},
 
-    logoContainer: {
-        width: 220,
-        maxWidth: "100%",
-        height: 180,
-        borderRadius: 24,
-        alignItems: "center",
-        justifyContent: "center"
-    },
+   bannerImage: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    width: "100%",
+    height: "100%"
+},
 
-    logo: {
-        width: "100%",
-        height: "100%"
-    },
+ overlay: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: "rgba(0, 0, 0, 0.40)"
+},
 
-    tagline: {
-        fontSize: 13,
-        textAlign: "center"
-    },
+heading: {
+    gap: spacing.xs,
+    alignItems: "center"
+},
 
-    heading: {
-        gap: spacing.sm
-    },
-
-    title: {
-        fontSize: 27,
-        fontWeight: "700"
-    },
-
-    subtitle: {
-        fontSize: 14,
-        lineHeight: 21
-    },
+   title: {
+    color: "#FFFFFF",
+    fontSize: 25,
+    fontWeight: "700",
+    textAlign: "center"
+},
+subtitle: {
+    color: "#F1F5F3",
+    fontSize: 13,
+    lineHeight: 19,
+    textAlign: "center"
+},
 
     form: {
+
         gap: spacing.lg
     },
 
     footer: {
+
         alignItems: "center",
+
         paddingVertical: spacing.md
     }
 })
