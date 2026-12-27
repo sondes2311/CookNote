@@ -24,8 +24,8 @@ export const lightColors: ThemeColors = {
   textSecondary: '#6B7280',
   border: '#E5E7EB',
   error: '#DC2626',
-  success: '#16A34A',
-  warning: '#D97706',
+  success: "#166534",
+  warning: "#92400E",
   white: '#FFFFFF',
 };
 

@@ -1,4 +1,3 @@
-
 import type {
     Recipe
 } from "@/types/Recipe"
@@ -28,7 +27,12 @@ type ShoppingActions = {
         itemId: string
     ) => void
 
+    toggleItems: (itemIds: string[]) => void
+
+    removeItems: (itemIds: string[]) => void
+
     removeChecked: () => void
+
 
     clearShoppingList: () => void
 

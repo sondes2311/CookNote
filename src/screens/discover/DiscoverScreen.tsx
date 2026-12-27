@@ -163,7 +163,7 @@ function DiscoverScreen(
             return
         }
 
-        void searchRecipes(debouncedQuery)
+        searchRecipes(debouncedQuery)
 
     }, [
         debouncedQuery,

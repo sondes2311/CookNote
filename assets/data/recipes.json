@@ -816,5 +816,1245 @@
       "Frotter le pain grillé avec l’ail.",
       "Répartir les tomates sur le pain et servir."
     ]
+  },
+  {
+    "id": "r-021",
+    "title": "Brik au thon",
+    "category": "entree",
+    "difficulty": "moyen",
+    "durationMin": 25,
+    "servings": 2,
+    "image": "brik-thon.jpg",
+    "ingredients": [
+      {
+        "name": "Feuilles de brick",
+        "quantity": 2,
+        "unit": "pièces"
+      },
+      {
+        "name": "Thon égoutté",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Œufs",
+        "quantity": 2,
+        "unit": "pièces"
+      },
+      {
+        "name": "Persil",
+        "quantity": 2,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Huile",
+        "quantity": 100,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Mélanger le thon égoutté et le persil haché.",
+      "Déposer une portion de farce sur chaque feuille et casser un œuf au centre. Replier et sceller les bords.",
+      "Faire dorer les bricks dans l’huile chaude des deux côtés, jusqu’à cuisson de l’œuf.",
+      "Égoutter sur du papier absorbant et servir chaud."
+    ]
+  },
+  {
+    "id": "r-022",
+    "title": "Salade méchouia",
+    "category": "entree",
+    "difficulty": "facile",
+    "durationMin": 40,
+    "servings": 4,
+    "image": "salade-mechouia.jpg",
+    "ingredients": [
+      {
+        "name": "Poivrons",
+        "quantity": 4,
+        "unit": "pièces"
+      },
+      {
+        "name": "Tomates",
+        "quantity": 3,
+        "unit": "pièces"
+      },
+      {
+        "name": "Ail",
+        "quantity": 2,
+        "unit": "gousses"
+      },
+      {
+        "name": "Huile d’olive",
+        "quantity": 2,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Carvi",
+        "quantity": 1,
+        "unit": "c. à café"
+      }
+    ],
+    "steps": [
+      "Griller les poivrons, les tomates et l’ail au four à 220 °C pendant environ 25 minutes.",
+      "Laisser tiédir, retirer la peau des légumes et les hacher.",
+      "Mélanger avec l’huile, le jus de citron et le carvi.",
+      "Servir frais ou à température ambiante."
+    ]
+  },
+  {
+    "id": "r-023",
+    "title": "Soupe de lentilles",
+    "category": "entree",
+    "difficulty": "facile",
+    "durationMin": 40,
+    "servings": 4,
+    "image": "soupe-lentilles.jpg",
+    "ingredients": [
+      {
+        "name": "Lentilles corail",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Carottes",
+        "quantity": 2,
+        "unit": "pièces"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Eau",
+        "quantity": 1000,
+        "unit": "ml"
+      },
+      {
+        "name": "Huile d’olive",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Cumin",
+        "quantity": 1,
+        "unit": "c. à café"
+      }
+    ],
+    "steps": [
+      "Rincer les lentilles et couper les légumes.",
+      "Faire revenir l’oignon dans l’huile, puis ajouter les carottes et le cumin.",
+      "Ajouter les lentilles et l’eau, puis laisser mijoter 25 minutes jusqu’à tendreté.",
+      "Mixer selon la texture désirée et servir chaud."
+    ]
+  },
+  {
+    "id": "r-024",
+    "title": "Salade grecque",
+    "category": "entree",
+    "difficulty": "facile",
+    "durationMin": 15,
+    "servings": 2,
+    "image": "salade-grecque.jpg",
+    "ingredients": [
+      {
+        "name": "Tomates",
+        "quantity": 2,
+        "unit": "pièces"
+      },
+      {
+        "name": "Concombre",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Feta",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Olives noires",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Oignon rouge",
+        "quantity": 0.5,
+        "unit": "pièce"
+      },
+      {
+        "name": "Huile d’olive",
+        "quantity": 2,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Laver et couper les tomates et le concombre.",
+      "Émincer l’oignon et couper la feta en cubes.",
+      "Mélanger avec les olives et l’huile d’olive.",
+      "Servir frais."
+    ]
+  },
+  {
+    "id": "r-025",
+    "title": "Spaghetti au poulet",
+    "category": "plat",
+    "difficulty": "facile",
+    "durationMin": 35,
+    "servings": 4,
+    "image": "spaghetti-poulet.jpg",
+    "ingredients": [
+      {
+        "name": "Spaghetti",
+        "quantity": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Filet de poulet",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Tomates concassées",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Ail",
+        "quantity": 2,
+        "unit": "gousses"
+      },
+      {
+        "name": "Huile d’olive",
+        "quantity": 2,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Faire cuire les spaghetti selon les indications du paquet.",
+      "Couper le poulet et le faire revenir avec l’oignon et l’ail.",
+      "Ajouter les tomates et laisser mijoter jusqu’à cuisson complète du poulet à 74 °C à cœur.",
+      "Mélanger avec les spaghetti égouttés et servir."
+    ]
+  },
+  {
+    "id": "r-026",
+    "title": "Lablabi tunisien",
+    "category": "plat",
+    "difficulty": "facile",
+    "durationMin": 25,
+    "servings": 2,
+    "image": "lablabi.jpg",
+    "ingredients": [
+      {
+        "name": "Pois chiches cuits",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Eau",
+        "quantity": 500,
+        "unit": "ml"
+      },
+      {
+        "name": "Pain",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Ail",
+        "quantity": 2,
+        "unit": "gousses"
+      },
+      {
+        "name": "Harissa",
+        "quantity": 1,
+        "unit": "c. à café"
+      },
+      {
+        "name": "Cumin",
+        "quantity": 1,
+        "unit": "c. à café"
+      },
+      {
+        "name": "Huile d’olive",
+        "quantity": 2,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "unit": "pièce"
+      }
+    ],
+    "steps": [
+      "Réchauffer les pois chiches dans l’eau avec l’ail et le cumin pendant 15 minutes.",
+      "Couper le pain en morceaux et le répartir dans deux bols.",
+      "Verser les pois chiches et leur bouillon sur le pain.",
+      "Ajouter l’harissa, l’huile d’olive et un filet de citron."
+    ]
+  },
+  {
+    "id": "r-027",
+    "title": "Lasagnes à la viande",
+    "category": "plat",
+    "difficulty": "moyen",
+    "durationMin": 65,
+    "servings": 4,
+    "image": "lasagnes-viande.jpg",
+    "ingredients": [
+      {
+        "name": "Feuilles de lasagnes",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Bœuf haché",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Sauce tomate",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "Béchamel",
+        "quantity": 400,
+        "unit": "ml"
+      },
+      {
+        "name": "Fromage râpé",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Huile d’olive",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Faire revenir l’oignon et cuire complètement le bœuf haché.",
+      "Ajouter la sauce tomate et laisser mijoter 10 minutes.",
+      "Alterner les feuilles de lasagnes, la sauce à la viande et la béchamel dans un plat.",
+      "Recouvrir de fromage et enfourner à 180 °C pendant environ 35 minutes."
+    ]
+  },
+  {
+    "id": "r-028",
+    "title": "Poulet rôti aux pommes de terre",
+    "category": "plat",
+    "difficulty": "moyen",
+    "durationMin": 70,
+    "servings": 4,
+    "image": "poulet-roti-pommes-de-terre.jpg",
+    "ingredients": [
+      {
+        "name": "Cuisses de poulet",
+        "quantity": 4,
+        "unit": "pièces"
+      },
+      {
+        "name": "Pommes de terre",
+        "quantity": 800,
+        "unit": "g"
+      },
+      {
+        "name": "Ail",
+        "quantity": 3,
+        "unit": "gousses"
+      },
+      {
+        "name": "Huile d’olive",
+        "quantity": 3,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Paprika",
+        "quantity": 1,
+        "unit": "c. à café"
+      },
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "unit": "pièce"
+      }
+    ],
+    "steps": [
+      "Préchauffer le four à 200 °C. Éplucher et couper les pommes de terre.",
+      "Mélanger l’huile, l’ail, le paprika et le jus de citron.",
+      "Enrober le poulet et les pommes de terre, puis les placer dans un plat.",
+      "Cuire environ 50 minutes, jusqu’à tendreté des pommes de terre et 74 °C à cœur du poulet."
+    ]
+  },
+  {
+    "id": "r-029",
+    "title": "Tiramisu sans œufs",
+    "category": "dessert",
+    "difficulty": "moyen",
+    "durationMin": 25,
+    "servings": 4,
+    "image": "tiramisu.jpg",
+    "ingredients": [
+      {
+        "name": "Mascarpone",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Crème liquide entière",
+        "quantity": 200,
+        "unit": "ml"
+      },
+      {
+        "name": "Sucre",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Biscuits à la cuillère",
+        "quantity": 160,
+        "unit": "g"
+      },
+      {
+        "name": "Café refroidi",
+        "quantity": 200,
+        "unit": "ml"
+      },
+      {
+        "name": "Cacao en poudre",
+        "quantity": 2,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Fouetter la crème froide avec le sucre, puis incorporer le mascarpone.",
+      "Tremper rapidement les biscuits dans le café refroidi.",
+      "Alterner les biscuits et la crème dans un plat.",
+      "Réfrigérer au moins 4 heures puis saupoudrer de cacao avant de servir."
+    ]
+  },
+  {
+    "id": "r-030",
+    "title": "Mousse au chocolat",
+    "category": "dessert",
+    "difficulty": "facile",
+    "durationMin": 20,
+    "servings": 4,
+    "image": "mousse-chocolat.jpg",
+    "ingredients": [
+      {
+        "name": "Chocolat noir",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Crème liquide entière",
+        "quantity": 300,
+        "unit": "ml"
+      },
+      {
+        "name": "Sucre",
+        "quantity": 15,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Faire fondre le chocolat avec 100 ml de crème, puis laisser tiédir.",
+      "Fouetter le reste de la crème froide avec le sucre.",
+      "Incorporer progressivement la crème fouettée au chocolat.",
+      "Répartir dans quatre verrines et réfrigérer au moins 3 heures."
+    ]
+  },
+  {
+    "id": "r-031",
+    "title": "Tarte aux pommes",
+    "category": "dessert",
+    "difficulty": "facile",
+    "durationMin": 50,
+    "servings": 6,
+    "image": "tarte-pommes.jpg",
+    "ingredients": [
+      {
+        "name": "Pâte brisée",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Pommes",
+        "quantity": 4,
+        "unit": "pièces"
+      },
+      {
+        "name": "Compote de pommes",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Sucre",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Cannelle",
+        "quantity": 1,
+        "unit": "c. à café"
+      }
+    ],
+    "steps": [
+      "Préchauffer le four à 180 °C et étaler la pâte dans un moule.",
+      "Répartir la compote sur la pâte.",
+      "Éplucher et trancher les pommes, puis les disposer sur la compote.",
+      "Saupoudrer de sucre et de cannelle, puis cuire 35 minutes."
+    ]
+  },
+  {
+    "id": "r-032",
+    "title": "Cheesecake aux fraises",
+    "category": "dessert",
+    "difficulty": "moyen",
+    "durationMin": 35,
+    "servings": 6,
+    "image": "cheesecake-fraises.jpg",
+    "ingredients": [
+      {
+        "name": "Biscuits secs",
+        "quantity": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Fromage frais",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Crème liquide entière",
+        "quantity": 200,
+        "unit": "ml"
+      },
+      {
+        "name": "Sucre",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Fraises",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Gélatine",
+        "quantity": 6,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Écraser les biscuits, mélanger au beurre fondu et tasser dans un moule.",
+      "Préparer la gélatine selon le paquet et la dissoudre dans un peu de crème chaude.",
+      "Mélanger le fromage, le sucre, la gélatine dissoute et le reste de la crème fouettée.",
+      "Verser sur la base, réfrigérer au moins 4 heures et décorer de fraises."
+    ]
+  },
+  {
+    "id": "r-033",
+    "title": "Toast à l’avocat",
+    "category": "petit-dejeuner",
+    "difficulty": "facile",
+    "durationMin": 15,
+    "servings": 2,
+    "image": "toast-avocat.jpg",
+    "ingredients": [
+      {
+        "name": "Pain complet",
+        "quantity": 4,
+        "unit": "tranches"
+      },
+      {
+        "name": "Avocat",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Œufs",
+        "quantity": 2,
+        "unit": "pièces"
+      },
+      {
+        "name": "Citron",
+        "quantity": 0.5,
+        "unit": "pièce"
+      },
+      {
+        "name": "Huile d’olive",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Griller les tranches de pain.",
+      "Écraser l’avocat avec le jus de citron.",
+      "Cuire les œufs à la poêle jusqu’à ce que le blanc et le jaune soient pris.",
+      "Répartir l’avocat et les œufs sur les toasts."
+    ]
+  },
+  {
+    "id": "r-034",
+    "title": "Œufs brouillés",
+    "category": "petit-dejeuner",
+    "difficulty": "facile",
+    "durationMin": 12,
+    "servings": 2,
+    "image": "oeufs-brouilles.jpg",
+    "ingredients": [
+      {
+        "name": "Œufs",
+        "quantity": 4,
+        "unit": "pièces"
+      },
+      {
+        "name": "Lait",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Ciboulette",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Battre les œufs avec le lait.",
+      "Faire fondre le beurre à feu doux.",
+      "Verser les œufs et remuer doucement jusqu’à ce qu’ils soient pris.",
+      "Parsemer de ciboulette et servir."
+    ]
+  },
+  {
+    "id": "r-035",
+    "title": "Gaufres maison",
+    "category": "petit-dejeuner",
+    "difficulty": "facile",
+    "durationMin": 30,
+    "servings": 4,
+    "image": "gaufres.jpg",
+    "ingredients": [
+      {
+        "name": "Farine",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Lait",
+        "quantity": 350,
+        "unit": "ml"
+      },
+      {
+        "name": "Œufs",
+        "quantity": 2,
+        "unit": "pièces"
+      },
+      {
+        "name": "Beurre fondu",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Sucre",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Levure chimique",
+        "quantity": 10,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Mélanger la farine, le sucre et la levure.",
+      "Ajouter les œufs, le lait progressivement et le beurre fondu.",
+      "Préchauffer le gaufrier et verser une portion de pâte.",
+      "Cuire chaque gaufre jusqu’à ce qu’elle soit dorée et cuite au centre."
+    ]
+  },
+  {
+    "id": "r-036",
+    "title": "Granola au yaourt",
+    "category": "petit-dejeuner",
+    "difficulty": "facile",
+    "durationMin": 10,
+    "servings": 2,
+    "image": "granola-yaourt.jpg",
+    "ingredients": [
+      {
+        "name": "Yaourt nature",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Granola",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Fraises",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Banane",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Miel",
+        "quantity": 2,
+        "unit": "c. à café"
+      }
+    ],
+    "steps": [
+      "Laver les fraises et couper les fruits.",
+      "Répartir le yaourt dans deux bols.",
+      "Ajouter le granola et les fruits.",
+      "Verser un filet de miel et servir."
+    ]
+  },
+  {
+    "id": "r-037",
+    "title": "Cookies au chocolat",
+    "category": "collation",
+    "difficulty": "facile",
+    "durationMin": 30,
+    "servings": 6,
+    "image": "cookies-chocolat.jpg",
+    "ingredients": [
+      {
+        "name": "Farine",
+        "quantity": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Beurre mou",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Sucre roux",
+        "quantity": 90,
+        "unit": "g"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Pépites de chocolat",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Levure chimique",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Préchauffer le four à 180 °C.",
+      "Mélanger le beurre et le sucre, puis ajouter l’œuf.",
+      "Incorporer la farine, la levure et le chocolat, puis former des boules.",
+      "Déposer sur une plaque et cuire 12 à 15 minutes jusqu’à cuisson de la pâte."
+    ]
+  },
+  {
+    "id": "r-038",
+    "title": "Muffins à la banane",
+    "category": "collation",
+    "difficulty": "facile",
+    "durationMin": 35,
+    "servings": 6,
+    "image": "muffins-banane.jpg",
+    "ingredients": [
+      {
+        "name": "Bananes mûres",
+        "quantity": 2,
+        "unit": "pièces"
+      },
+      {
+        "name": "Farine",
+        "quantity": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Œufs",
+        "quantity": 2,
+        "unit": "pièces"
+      },
+      {
+        "name": "Sucre",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Huile",
+        "quantity": 60,
+        "unit": "ml"
+      },
+      {
+        "name": "Levure chimique",
+        "quantity": 8,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Préchauffer le four à 180 °C et écraser les bananes.",
+      "Mélanger les bananes, les œufs, le sucre et l’huile.",
+      "Incorporer la farine et la levure.",
+      "Répartir dans des moules et cuire 20 à 25 minutes, jusqu’à ce qu’une lame ressorte propre."
+    ]
+  },
+  {
+    "id": "r-039",
+    "title": "Barres de céréales",
+    "category": "collation",
+    "difficulty": "facile",
+    "durationMin": 30,
+    "servings": 6,
+    "image": "barres-cereales.jpg",
+    "ingredients": [
+      {
+        "name": "Flocons d’avoine",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Miel",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Amandes",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Raisins secs",
+        "quantity": 40,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Mélanger les flocons, les amandes et les raisins secs.",
+      "Faire fondre le beurre avec le miel et verser sur le mélange.",
+      "Tasser dans un moule et enfourner à 170 °C environ 20 minutes.",
+      "Laisser refroidir complètement et découper six barres."
+    ]
+  },
+  {
+    "id": "r-040",
+    "title": "Wrap au poulet",
+    "category": "collation",
+    "difficulty": "facile",
+    "durationMin": 25,
+    "servings": 2,
+    "image": "wrap-poulet.jpg",
+    "ingredients": [
+      {
+        "name": "Tortillas",
+        "quantity": 2,
+        "unit": "pièces"
+      },
+      {
+        "name": "Filet de poulet",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Laitue",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Yaourt nature",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Huile d’olive",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Couper le poulet en lanières et le cuire dans l’huile jusqu’à 74 °C à cœur.",
+      "Laver et couper la laitue et la tomate.",
+      "Tartiner les tortillas de yaourt et répartir le poulet et les légumes.",
+      "Replier et rouler les tortillas avant de servir."
+    ]
+  },
+  {
+    "id": "r-041",
+    "title": "Couscous tunisien à l’agneau",
+    "category": "plat",
+    "difficulty": "difficile",
+    "durationMin": 120,
+    "servings": 4,
+    "image": "couscous-agneau.jpg",
+    "ingredients": [
+      {
+        "name": "Semoule de couscous",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Agneau en morceaux",
+        "quantity": 600,
+        "unit": "g"
+      },
+      {
+        "name": "Pois chiches cuits",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Carottes",
+        "quantity": 3,
+        "unit": "pièces"
+      },
+      {
+        "name": "Courgettes",
+        "quantity": 2,
+        "unit": "pièces"
+      },
+      {
+        "name": "Pommes de terre",
+        "quantity": 3,
+        "unit": "pièces"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "name": "Concentré de tomate",
+        "quantity": 2,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Huile d’olive",
+        "quantity": 3,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Harissa",
+        "quantity": 1,
+        "unit": "c. à café"
+      },
+      {
+        "name": "Ras el-hanout",
+        "quantity": 1,
+        "unit": "c. à café"
+      },
+      {
+        "name": "Eau",
+        "quantity": 1.2,
+        "unit": "l"
+      },
+      {
+        "name": "Sel",
+        "quantity": 1,
+        "unit": "c. à café"
+      }
+    ],
+    "steps": [
+      "Faire revenir l’oignon émincé et les morceaux d’agneau dans l’huile.",
+      "Ajouter le concentré de tomate, la harissa, les épices et le sel, puis couvrir d’eau. Laisser mijoter.",
+      "Humidifier la semoule selon les indications du paquet, puis l’égrener. La cuire à la vapeur au-dessus du bouillon dans un couscoussier.",
+      "Ajouter les carottes, puis les pommes de terre et les courgettes en tenant compte de leur temps de cuisson. Incorporer les pois chiches en fin de cuisson.",
+      "Égrener de nouveau la semoule et terminer sa cuisson à la vapeur. Poursuivre le mijotage jusqu’à ce que l’agneau soit bien cuit et tendre.",
+      "Mélanger la semoule avec un peu de sauce et servir avec la viande, les légumes et les pois chiches."
+    ]
+  },
+  {
+    "id": "r-042",
+    "title": "Baklawa tunisienne aux amandes",
+    "category": "dessert",
+    "difficulty": "difficile",
+    "durationMin": 150,
+    "servings": 8,
+    "image": "baklawa.jpg",
+    "ingredients": [
+      {
+        "name": "Feuilles de filo",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Amandes moulues",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Beurre fondu",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Sucre",
+        "quantity": 220,
+        "unit": "g"
+      },
+      {
+        "name": "Eau",
+        "quantity": 150,
+        "unit": "ml"
+      },
+      {
+        "name": "Eau de fleur d’oranger",
+        "quantity": 2,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Jus de citron",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      "Mélanger les amandes avec 50 g de sucre et une cuillère à soupe d’eau de fleur d’oranger.",
+      "Beurrer un moule et superposer la moitié des feuilles de filo en badigeonnant chaque feuille de beurre.",
+      "Répartir uniformément la farce aux amandes, puis recouvrir du reste des feuilles beurrées.",
+      "Découper les losanges avant cuisson et cuire à 170 °C jusqu’à ce que la pâte soit bien dorée, environ 40 à 50 minutes.",
+      "Préparer un sirop avec le sucre restant, l’eau et le jus de citron. Laisser frémir puis parfumer avec la fleur d’oranger restante.",
+      "Verser progressivement le sirop tiède sur la baklawa cuite. Laisser absorber et refroidir avant de séparer les parts."
+    ]
+  },
+  {
+    "id": "r-043",
+    "title": "Makroudh aux dattes",
+    "category": "dessert",
+    "difficulty": "difficile",
+    "durationMin": 90,
+    "servings": 6,
+    "image": "makroudh.jpg",
+    "ingredients": [
+      {
+        "name": "Semoule moyenne",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Beurre clarifié",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Pâte de dattes",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Eau de fleur d’oranger",
+        "quantity": 2,
+        "unit": "c. à soupe"
+      },
+      {
+        "name": "Eau",
+        "quantity": 100,
+        "unit": "ml"
+      },
+      {
+        "name": "Cannelle",
+        "quantity": 1,
+        "unit": "c. à café"
+      },
+      {
+        "name": "Miel",
+        "quantity": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Huile de friture",
+        "quantity": 500,
+        "unit": "ml"
+      },
+      {
+        "name": "Sel",
+        "quantity": 1,
+        "unit": "pincée"
+      }
+    ],
+    "steps": [
+      "Mélanger la semoule et le sel avec le beurre clarifié, puis laisser reposer 15 minutes.",
+      "Incorporer progressivement l’eau et la fleur d’oranger sans pétrir excessivement. Former une pâte souple.",
+      "Travailler la pâte de dattes avec la cannelle et former de fins rouleaux.",
+      "Creuser un sillon dans un boudin de semoule, placer le rouleau de dattes, refermer puis aplatir légèrement.",
+      "Découper les losanges et les faire frire par petites quantités dans l’huile chaude, jusqu’à coloration dorée.",
+      "Égoutter, tremper brièvement dans le miel tiédi et laisser refroidir sur une grille."
+    ]
+  },
+  {
+    "id": "r-044",
+    "title": "Croissants maison",
+    "category": "petit-dejeuner",
+    "difficulty": "difficile",
+    "durationMin": 240,
+    "servings": 6,
+    "image": "croissants.jpg",
+    "ingredients": [
+      {
+        "name": "Farine",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Lait",
+        "quantity": 120,
+        "unit": "ml"
+      },
+      {
+        "name": "Eau",
+        "quantity": 50,
+        "unit": "ml"
+      },
+      {
+        "name": "Levure boulangère sèche",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Sucre",
+        "quantity": 35,
+        "unit": "g"
+      },
+      {
+        "name": "Sel",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Beurre pour la pâte",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Beurre pour le tourage",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "unit": "pièce"
+      }
+    ],
+    "steps": [
+      "Mélanger la farine, la levure, le sucre, le sel, le lait, l’eau et le beurre de la pâte. Pétrir jusqu’à obtenir une pâte lisse.",
+      "Couvrir, laisser reposer 30 minutes puis placer la pâte au réfrigérateur pendant 30 minutes.",
+      "Former un rectangle avec le beurre de tourage froid et souple. Étaler la pâte et enfermer le beurre au centre.",
+      "Étaler délicatement, réaliser un tour simple en pliant en trois, puis réfrigérer 20 minutes. Répéter deux fois.",
+      "Étaler la pâte à 4 mm environ, découper des triangles et les rouler en croissants sans écraser les couches.",
+      "Laisser lever dans un endroit tempéré jusqu’à ce qu’ils soient gonflés. Dorer avec l’œuf battu et cuire à 190 °C environ 18 à 22 minutes."
+    ]
+  },
+  {
+    "id": "r-045",
+    "title": "Raviolis maison aux épinards et à la ricotta",
+    "category": "plat",
+    "difficulty": "difficile",
+    "durationMin": 100,
+    "servings": 4,
+    "image": "raviolis.jpg",
+    "ingredients": [
+      {
+        "name": "Farine",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Œufs",
+        "quantity": 3,
+        "unit": "pièces"
+      },
+      {
+        "name": "Ricotta",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Épinards",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Parmesan",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Sauge",
+        "quantity": 6,
+        "unit": "feuilles"
+      },
+      {
+        "name": "Sel",
+        "quantity": 1,
+        "unit": "c. à café"
+      },
+      {
+        "name": "Poivre",
+        "quantity": 1,
+        "unit": "pincée"
+      }
+    ],
+    "steps": [
+      "Pétrir la farine, les œufs et une pincée de sel jusqu’à obtenir une pâte lisse. Couvrir et laisser reposer 30 minutes.",
+      "Faire cuire les épinards, bien les égoutter et les hacher. Mélanger avec la ricotta et la moitié du parmesan, assaisonner.",
+      "Étaler finement la pâte au rouleau ou au laminoir. Déposer des petits tas de farce sur une bande de pâte.",
+      "Recouvrir avec une seconde bande, chasser l’air autour de chaque tas, sceller les bords et découper les raviolis.",
+      "Cuire dans une grande casserole d’eau bouillante salée pendant quelques minutes, jusqu’à ce que la pâte soit tendre et la farce bien chaude.",
+      "Faire fondre le beurre avec la sauge. Égoutter les raviolis et les enrober de sauce. Servir avec le parmesan restant."
+    ]
   }
 ]

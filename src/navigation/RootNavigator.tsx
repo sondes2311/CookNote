@@ -1,6 +1,6 @@
 
 import React from "react"
-
+import BootSplash from "react-native-bootsplash"
 import {
     NavigationContainer,
     DefaultTheme,
@@ -65,8 +65,17 @@ function RootNavigator() {
     }
 
     return (
-        <NavigationContainer theme={navigationTheme}>
+<NavigationContainer
 
+    theme={navigationTheme}
+
+    onReady={() => {
+
+        BootSplash.hide({
+            fade: true
+        })
+    }}
+>
             <Stack.Navigator
                 screenOptions={{
                     headerShown: false

@@ -1,11 +1,13 @@
-
 import React from "react"
-
+import { useShallow } from "zustand/react/shallow"
 import {
     View,
     StyleSheet
+    
 } from "react-native"
-
+import {
+    useDialog
+} from "@/context/DialogContext"
 import type {
     NativeStackScreenProps
 } from "@react-navigation/native-stack"
@@ -20,9 +22,8 @@ import { useRecipesStore } from "@/store/useRecipesStore"
 
 import { useFavoritesStore } from "@/store/useFavoritesStore"
 
-import { useJournalStore } from "@/store/useJournalStore"
-
 import {
+    useJournalStore,
     calculateAverageRating
 } from "@/store/useJournalStore"
 
@@ -31,6 +32,12 @@ import { useTheme } from "@/theme/ThemeContext"
 import { spacing } from "@/theme/spacing"
 
 import AppLayout from "@/components/atomic-design/templates/AppLayout"
+
+import ProfileHeader from "@/components/atomic-design/organisms/ProfileHeader"
+
+import ProfileStatistics from "@/components/atomic-design/organisms/ProfileStatistics"
+
+import SettingsRow from "@/components/atomic-design/molecules/SettingsRow"
 
 import Text from "@/components/atomic-design/atoms/Text"
 
@@ -42,18 +49,25 @@ type ProfileScreenProps = NativeStackScreenProps<
 >
 
 function ProfileScreen(props: ProfileScreenProps) {
-
+const { showDialog } = useDialog()
     const { navigation } = props
 
-    const { isDark, toggleTheme } = useTheme()
+    const {
+        colors,
+        isDark,
+        toggleTheme
+    } = useTheme()
 
-    const session = useAuthStore(
-        state => state.session
-    )
+  const { session, logout } = useAuthStore(
 
-    const logout = useAuthStore(
-        state => state.logout
-    )
+    useShallow(state => ({
+
+        session: state.session,
+
+        logout: state.logout
+
+    }))
+)
 
     const userId = session?.id
 
@@ -75,85 +89,187 @@ function ProfileScreen(props: ProfileScreenProps) {
             : undefined
     )
 
-    const simulateErrors = useRecipesStore(
-        state => state.simulateErrors
-    )
+ const {
+    simulateErrors,
+    setSimulateErrors
+} = useRecipesStore(
 
-    const setSimulateErrors = useRecipesStore(
-        state => state.setSimulateErrors
-    )
+    useShallow(state => ({
 
-    const averageRating =
-        calculateAverageRating(entries ?? [])
+        simulateErrors: state.simulateErrors,
+
+        setSimulateErrors: state.setSimulateErrors
+
+    }))
+)
+
+ const averageRating = useJournalStore(
+    state => userId
+
+        ? calculateAverageRating(
+            state.entries[userId] ?? []
+        )
+
+        : 0
+)
+   function handleLogout() {
+
+    showDialog(
+
+        "Déconnexion",
+
+        "Voulez-vous vous déconnecter de votre compte CookNote ?",
+
+        [
+
+            {
+                text: "Se déconnecter",
+
+                style: "destructive",
+
+                onPress: () => {
+
+                    logout()
+                }
+            },
+
+            {
+                text: "Annuler",
+
+                style: "cancel"
+            }
+        ],
+
+        "danger"
+    )
+}
 
     return (
+
         <AppLayout
+
             title="Mon profil"
-            subtitle="Votre espace personnel"
+
+            showBack
+
+            onBackPress={() => navigation.goBack()}
+
             scrollable
         >
 
             <View style={styles.container}>
 
-                <Text>
-                    Nom : {session?.name}
-                </Text>
+                <ProfileHeader
 
-                <Text>
-                    Email : {session?.email}
-                </Text>
+                    name={session?.name ?? ""}
 
-                <Text>
-                    Favoris : {favorites?.length ?? 0}
-                </Text>
-
-                <Text>
-                    Recettes personnelles :
-                    {" "}{personalRecipes?.length ?? 0}
-                </Text>
-
-                <Text>
-                    Préparations :
-                    {" "}{entries?.length ?? 0}
-                </Text>
-
-                <Text>
-                    Note moyenne :
-                    {" "}{averageRating.toFixed(1)}/5
-                </Text>
-
-                <Button
-                    title={
-                        isDark
-                            ? "Activer le thème clair"
-                            : "Activer le thème sombre"
-                    }
-                    variant="secondary"
-                    onPress={toggleTheme}
+                    email={session?.email ?? ""}
                 />
 
-                <Button
-                    title={
-                        simulateErrors
-                            ? "Désactiver les erreurs simulées"
-                            : "Activer les erreurs simulées"
+                <ProfileStatistics
+
+                    recipesCount={
+                        personalRecipes?.length ?? 0
                     }
-                    variant="secondary"
-                    onPress={() =>
-                        setSimulateErrors(!simulateErrors)
+
+                    favoritesCount={
+                        favorites?.length ?? 0
                     }
+
+                    cookedCount={
+                        entries?.length ?? 0
+                    }
+
+                    averageRating={averageRating}
                 />
 
-                <Button
-                    title="Retour"
-                    variant="secondary"
-                    onPress={() => navigation.goBack()}
-                />
+                <View style={styles.section}>
+
+                    <Text variant="subtitle">
+
+                        Préférences
+
+                    </Text>
+
+                    <View
+                        style={[
+                            styles.settingsCard,
+                            {
+                                backgroundColor:
+                                    colors.surface,
+
+                                borderColor:
+                                    colors.border
+                            }
+                        ]}
+                    >
+
+                        <SettingsRow
+
+                            icon="☾"
+
+                            title="Thème sombre"
+
+                            description="Personnaliser l'apparence"
+
+                            value={isDark}
+
+                            onValueChange={() =>
+                                toggleTheme()
+                            }
+                        />
+
+                    </View>
+
+                </View>
+
+                <View style={styles.section}>
+
+                    <Text variant="subtitle">
+
+                        Paramètres de développement
+
+                    </Text>
+
+                    <View
+                        style={[
+                            styles.settingsCard,
+                            {
+                                backgroundColor:
+                                    colors.surface,
+
+                                borderColor:
+                                    colors.border
+                            }
+                        ]}
+                    >
+
+                        <SettingsRow
+
+                            icon="!"
+
+                            title="Simulation des erreurs"
+
+                            description="Tester les états d'erreur"
+
+                            value={simulateErrors}
+
+                            onValueChange={
+                                setSimulateErrors
+                            }
+                        />
+
+                    </View>
+
+                </View>
 
                 <Button
+
                     title="Se déconnecter"
+
                     variant="danger"
-                    onPress={logout}
+
+                    onPress={handleLogout}
                 />
 
             </View>
@@ -165,7 +281,24 @@ function ProfileScreen(props: ProfileScreenProps) {
 const styles = StyleSheet.create({
 
     container: {
-        gap: spacing.lg
+
+        gap: spacing.xl,
+
+        paddingBottom: spacing.xl
+    },
+
+    section: {
+
+        gap: spacing.md
+    },
+
+    settingsCard: {
+
+        borderRadius: 20,
+
+        borderWidth: 1,
+
+        paddingHorizontal: spacing.md
     }
 })
 

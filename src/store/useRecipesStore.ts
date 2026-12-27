@@ -1,4 +1,3 @@
-
 import { create } from "zustand"
 
 import { persist } from "zustand/middleware"
@@ -79,6 +78,7 @@ const useRecipesStore = create<RecipesStore>()(
             selectedRecipe: null,
 
             randomRecipe: null,
+            pendingJournalRecipe: null,
 
             status: "idle",
 
@@ -87,6 +87,40 @@ const useRecipesStore = create<RecipesStore>()(
             simulateErrors: false,
 
             lastRequest: null,
+
+            // Catalogue complet pour la sélection
+
+            getCatalogForSelection: async () => {
+
+                return recipeRepository.getAll()
+            },
+
+            // Rechercher une recette du catalogue ou personnelle
+
+            resolveRecipeById: async (id) => {
+
+                const personalRecipe =
+                    get()
+                        .getPersonalRecipes()
+                        .find(recipe => recipe.id === id)
+
+                if (personalRecipe) {
+
+                    return personalRecipe
+                }
+
+                return recipeRepository.getById(id)
+            },
+
+            // Transmettre temporairement une recette scannée au carnet
+
+            setPendingJournalRecipe: (recipe) => {
+
+                set({
+
+                    pendingJournalRecipe: recipe
+                })
+            },
 
             // Charger le catalogue
 
@@ -271,14 +305,8 @@ const useRecipesStore = create<RecipesStore>()(
 
                 try {
 
-                    const personalRecipe =
-                        get()
-                            .getPersonalRecipes()
-                            .find(recipe => recipe.id === id)
-
                     const recipe =
-                        personalRecipe ??
-                        await recipeRepository.getById(id)
+                        await get().resolveRecipeById(id)
 
                     if (version !== requestVersion) {
                         return
@@ -538,6 +566,7 @@ const useRecipesStore = create<RecipesStore>()(
                     recipes: [],
                     selectedRecipe: null,
                     randomRecipe: null,
+                    pendingJournalRecipe: null,
                     status: "idle",
                     error: null,
                     simulateErrors: false,

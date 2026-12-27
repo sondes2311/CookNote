@@ -14,7 +14,7 @@ import AddToShoppingButton from "@/components/atomic-design/molecules/AddToShopp
 import type {
     NativeStackScreenProps
 } from "@react-navigation/native-stack"
-
+import RecipeQRCode from "@/components/atomic-design/molecules/RecipeQRCode"
 import type {
     DiscoverStackParamList,
     MyRecipesStackParamList
@@ -123,7 +123,7 @@ function RecipeDetailScreen(
 
         setSelection(null)
 
-        void loadRecipeById(recipeId)
+        loadRecipeById(recipeId)
 
     }, [
         recipeId,
@@ -175,7 +175,7 @@ function RecipeDetailScreen(
 
     function handleRetry() {
 
-        void loadRecipeById(recipeId)
+        loadRecipeById(recipeId)
     }
 
     // Navigation
@@ -274,11 +274,7 @@ function RecipeDetailScreen(
                         </Text>
 
                         <Text
-                            style={{
-                                color: colors.error,
-
-                                textAlign: "center"
-                            }}
+                            style={[styles.centeredText, { color: colors.error }]}
                         >
 
                             {error ??
@@ -300,7 +296,12 @@ function RecipeDetailScreen(
                     <>
 
                         {/* Informations de la recette */}
+<RecipeQRCode
 
+    recipeId={currentRecipe.id}
+
+    recipeTitle={currentRecipe.title}
+/>
                         <RecipeDetailHeader
 
                             recipe={currentRecipe}
@@ -374,11 +375,7 @@ function RecipeDetailScreen(
                         </Text>
 
                         <Text
-                            style={{
-                                color: colors.textSecondary,
-
-                                textAlign: "center"
-                            }}
+                            style={[styles.centeredText, { color: colors.textSecondary }]}
                         >
 
                             Cette recette n'est pas
@@ -406,6 +403,8 @@ function RecipeDetailScreen(
 }
 
 const styles = StyleSheet.create({
+    centeredText: { textAlign: "center" },
+
 
     container: {
 

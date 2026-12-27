@@ -54,7 +54,6 @@ const difficultyOptions: {
         value: "difficile"
     }
 ]
-
 const durationOptions: {
     label: string
     value: DurationFilter
@@ -66,17 +65,17 @@ const durationOptions: {
     },
 
     {
-        label: "15 min",
+        label: "≤ 15 min",
         value: 15
     },
 
     {
-        label: "30 min",
+        label: "≤ 30 min",
         value: 30
     },
 
     {
-        label: "60 min",
+        label: "≤ 60 min",
         value: 60
     }
 ]

@@ -50,10 +50,7 @@ export default function Header({
           ]}
         >
           <Text
-            style={{
-              color: colors.primary,
-              fontSize: 24,
-            }}
+            style={[styles.backIcon, { color: colors.primary }]}
           >
             ‹
           </Text>
@@ -85,11 +82,7 @@ export default function Header({
           accessibilityLabel="Ouvrir le profil"
           style={[
             styles.iconButton,
-            {
-              backgroundColor: colors.surface,
-              borderColor: colors.border,
-              borderWidth: 1,
-            },
+            styles.thinBorder, { backgroundColor: colors.surface, borderColor: colors.border },
           ]}
         >
           <Text style={styles.profileIcon}>
@@ -102,6 +95,9 @@ export default function Header({
 }
 
 const styles = StyleSheet.create({
+    backIcon: { fontSize: 24 },
+    thinBorder: { borderWidth: 1 },
+
   container: {
     flexDirection: 'row',
     alignItems: 'center',

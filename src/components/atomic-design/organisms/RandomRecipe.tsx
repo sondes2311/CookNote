@@ -3,6 +3,8 @@ import React, { useEffect } from "react"
 import FavoriteButton from "@/components/atomic-design/molecules/FavoriteButton"
 import {
     View,
+        Image,
+
     Pressable,
     ActivityIndicator,
     StyleSheet
@@ -11,7 +13,9 @@ import {
 import type {
     Difficulty
 } from "@/types/Recipe"
-
+import {
+    getRecipeImage
+} from "@/utils/recipeImages"
 import type {
     RandomRecipeProps
 } from "@/types/RandomRecipe"
@@ -61,14 +65,18 @@ function RandomRecipe(props: RandomRecipeProps) {
 
     useEffect(() => {
 
-        void loadRandomRecipe()
+        loadRandomRecipe()
 
     }, [loadRandomRecipe])
 
     const category = categories.find(
         item => item.id === recipe?.category
     )
+const imageSource = recipe
 
+    ? getRecipeImage(recipe.image)
+
+    : undefined
     const isLoading = status === "loading"
 
     return (
@@ -92,7 +100,7 @@ function RandomRecipe(props: RandomRecipeProps) {
                 <Pressable
 
                     onPress={() => {
-                        void loadRandomRecipe()
+                        loadRandomRecipe()
                     }}
 
                     disabled={isLoading}
@@ -104,9 +112,9 @@ function RandomRecipe(props: RandomRecipeProps) {
                     style={[
                         styles.refreshButton,
                         {
-                            backgroundColor: colors.surface,
-                            opacity: isLoading ? 0.5 : 1
-                        }
+                            backgroundColor: colors.surface
+                        },
+                        isLoading ? styles.loadingOpacity : styles.normalOpacity
                     ]}
                 >
 
@@ -161,10 +169,7 @@ function RandomRecipe(props: RandomRecipeProps) {
                         </Text>
 
                         <Text
-                            style={{
-                                color: colors.error,
-                                textAlign: "center"
-                            }}
+                            style={[styles.centeredText, { color: colors.error }]}
                         >
                             {error ??
                                 "Impossible de charger la recette."}
@@ -177,7 +182,7 @@ function RandomRecipe(props: RandomRecipeProps) {
                             variant="secondary"
 
                             onPress={() => {
-                                void loadRandomRecipe()
+                                loadRandomRecipe()
                             }}
                         />
 
@@ -206,9 +211,26 @@ function RandomRecipe(props: RandomRecipeProps) {
                             ]}
                         >
 
-                            <Text style={styles.foodEmoji}>
-                                {category?.emoji ?? "🍽️"}
-                            </Text>
+                           {imageSource ? (
+
+    <Image
+
+        source={imageSource}
+
+        style={styles.recipeImage}
+
+        resizeMode="cover"
+    />
+
+) : (
+
+    <Text style={styles.foodEmoji}>
+
+        {category?.emoji ?? "🍽️"}
+
+    </Text>
+
+)}
 
                         </Pressable>
 
@@ -231,10 +253,7 @@ function RandomRecipe(props: RandomRecipeProps) {
     <Text
         style={[
             styles.recipeTitle,
-            {
-                color: colors.text,
-                flex: 1
-            }
+            styles.flexFill, { color: colors.text }
         ]}
     >
         {recipe.title}
@@ -323,7 +342,7 @@ function RandomRecipe(props: RandomRecipeProps) {
                             variant="secondary"
 
                             onPress={() => {
-                                void loadRandomRecipe()
+                                loadRandomRecipe()
                             }}
                         />
 
@@ -338,6 +357,12 @@ function RandomRecipe(props: RandomRecipeProps) {
 }
 
 const styles = StyleSheet.create({
+    loadingOpacity: { opacity: 0.5 },
+    normalOpacity: { opacity: 1 },
+
+    centeredText: { textAlign: "center" },
+    flexFill: { flex: 1 },
+
 
     container: {
 
@@ -389,15 +414,22 @@ const styles = StyleSheet.create({
         overflow: "hidden"
     },
 
-    imagePlaceholder: {
+  imagePlaceholder: {
 
-        height: 170,
+    height: 220,
 
-        alignItems: "center",
+    overflow: "hidden",
 
-        justifyContent: "center"
-    },
+    alignItems: "center",
 
+    justifyContent: "center"
+},
+recipeImage: {
+
+    width: "100%",
+
+    height: "100%"
+},
     foodEmoji: {
 
         fontSize: 76,

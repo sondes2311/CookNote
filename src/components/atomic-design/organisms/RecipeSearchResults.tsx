@@ -124,10 +124,7 @@ function RecipeSearchResults(
                 </Text>
 
                 <Text
-                    style={{
-                        color: colors.error,
-                        textAlign: "center"
-                    }}
+                    style={[styles.centeredText, { color: colors.error }]}
                 >
 
                     {error ??
@@ -140,7 +137,7 @@ function RecipeSearchResults(
                     title="Réessayer"
 
                     onPress={() => {
-                        void retry()
+                        retry()
                     }}
                 />
 
@@ -221,10 +218,7 @@ function RecipeSearchResults(
                     </Text>
 
                     <Text
-                        style={{
-                            color: colors.textSecondary,
-                            textAlign: "center"
-                        }}
+                        style={[styles.centeredText, { color: colors.textSecondary }]}
                     >
 
                         Essayez une autre recherche
@@ -239,6 +233,8 @@ function RecipeSearchResults(
 }
 
 const styles = StyleSheet.create({
+    centeredText: { textAlign: "center" },
+
 
     list: {
 

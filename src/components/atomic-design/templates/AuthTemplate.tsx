@@ -1,9 +1,9 @@
-
 import React from "react"
 
 import {
     View,
     Text,
+    Image,
     ScrollView,
     StyleSheet,
     StatusBar,
@@ -64,9 +64,7 @@ function AuthTemplate(props: AuthTemplateProps) {
             >
 
                 <ScrollView
-                    contentContainerStyle={
-                        styles.content
-                    }
+                    contentContainerStyle={styles.content}
                     keyboardShouldPersistTaps="handled"
                     showsVerticalScrollIndicator={false}
                 >
@@ -99,30 +97,22 @@ function AuthTemplate(props: AuthTemplateProps) {
 
                         <View
                             style={[
-                                styles.logo,
-                                {
-                                    backgroundColor:
-                                        colors.surface
-                                }
+                                styles.logoContainer,
+                                isDark ? styles.darkLogoBackground : styles.lightLogoBackground
                             ]}
                         >
 
-                            <Text style={styles.logoIcon}>
-                                🍳
-                            </Text>
+                            <Image
+                                source={require(
+                                    "../../../../assets/images/cooknote-logo.png"
+                                )}
+                                style={styles.logo}
+                                resizeMode="contain"
+                                accessible={true}
+                                accessibilityLabel="Logo CookNote"
+                            />
 
                         </View>
-
-                        <Text
-                            style={[
-                                styles.brandName,
-                                {
-                                    color: colors.primary
-                                }
-                            ]}
-                        >
-                            CookNote
-                        </Text>
 
                         <Text
                             style={[
@@ -188,6 +178,9 @@ function AuthTemplate(props: AuthTemplateProps) {
 }
 
 const styles = StyleSheet.create({
+    darkLogoBackground: { backgroundColor: "#FFF8EE" },
+    lightLogoBackground: { backgroundColor: "transparent" },
+
 
     safeArea: {
         flex: 1
@@ -217,28 +210,26 @@ const styles = StyleSheet.create({
     brand: {
         alignItems: "center",
         gap: spacing.sm,
-        paddingVertical: spacing.md
+        paddingVertical: spacing.sm
     },
 
-    logo: {
-        width: 76,
-        height: 76,
+    logoContainer: {
+        width: 220,
+        maxWidth: "100%",
+        height: 180,
         borderRadius: 24,
         alignItems: "center",
         justifyContent: "center"
     },
 
-    logoIcon: {
-        fontSize: 36
-    },
-
-    brandName: {
-        fontSize: 30,
-        fontWeight: "700"
+    logo: {
+        width: "100%",
+        height: "100%"
     },
 
     tagline: {
-        fontSize: 13
+        fontSize: 13,
+        textAlign: "center"
     },
 
     heading: {

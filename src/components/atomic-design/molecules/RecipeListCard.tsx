@@ -1,8 +1,8 @@
-
 import React from "react"
 
 import {
     View,
+    Image,
     Pressable,
     StyleSheet
 } from "react-native"
@@ -20,6 +20,10 @@ import {
 } from "@/constants/categories"
 
 import {
+    getRecipeImage
+} from "@/utils/recipeImages"
+
+import {
     useTheme
 } from "@/theme/ThemeContext"
 
@@ -28,6 +32,8 @@ import {
 } from "@/theme/spacing"
 
 import Text from "@/components/atomic-design/atoms/Text"
+
+import Badge from "@/components/atomic-design/atoms/Badge"
 
 import FavoriteButton from "@/components/atomic-design/molecules/FavoriteButton"
 
@@ -40,7 +46,21 @@ const difficultyLabels: Record<Difficulty, string> = {
     difficile: "Difficile"
 }
 
-function RecipeListCard(props: RecipeListCardProps) {
+const difficultyVariants: Record<
+    Difficulty,
+    "success" | "warning" | "error"
+> = {
+
+    facile: "success",
+
+    moyen: "warning",
+
+    difficile: "error"
+}
+
+function RecipeListCard(
+    props: RecipeListCardProps
+) {
 
     const {
         recipe,
@@ -56,14 +76,20 @@ function RecipeListCard(props: RecipeListCardProps) {
         item => item.id === recipe.category
     )
 
+    const imageSource =
+        getRecipeImage(recipe.image)
+
     return (
+
         <View
             style={[
                 styles.card,
                 {
-                    backgroundColor: colors.surface,
+                    backgroundColor:
+                        colors.surface,
 
-                    borderColor: colors.border
+                    borderColor:
+                        colors.border
                 }
             ]}
         >
@@ -88,6 +114,8 @@ function RecipeListCard(props: RecipeListCardProps) {
                 ]}
             >
 
+                {/* Image de la recette */}
+
                 <View
                     style={[
                         styles.image,
@@ -96,7 +124,9 @@ function RecipeListCard(props: RecipeListCardProps) {
 
                                 ? (
                                     isDark
+
                                         ? category.darkColor
+
                                         : category.lightColor
                                 )
 
@@ -105,13 +135,30 @@ function RecipeListCard(props: RecipeListCardProps) {
                     ]}
                 >
 
-                    <Text style={styles.emoji}>
+                    {imageSource ? (
 
-                        {category?.emoji ?? "🍽️"}
+                        <Image
 
-                    </Text>
+                            source={imageSource}
+
+                            style={styles.recipePhoto}
+
+                            resizeMode="cover"
+                        />
+
+                    ) : (
+
+                        <Text style={styles.emoji}>
+
+                            {category?.emoji ?? "🍽️"}
+
+                        </Text>
+
+                    )}
 
                 </View>
+
+                {/* Informations de la recette */}
 
                 <View style={styles.details}>
 
@@ -132,7 +179,8 @@ function RecipeListCard(props: RecipeListCardProps) {
                         style={[
                             styles.category,
                             {
-                                color: colors.textSecondary
+                                color:
+                                    colors.textSecondary
                             }
                         ]}
                     >
@@ -142,32 +190,38 @@ function RecipeListCard(props: RecipeListCardProps) {
 
                     </Text>
 
+                    {/* Durée et difficulté */}
+
                     <View style={styles.metadata}>
 
                         <Text
-                            style={{
-                                color: colors.textSecondary
-                            }}
+                            style={[
+                                styles.duration,
+                                {
+                                    color:
+                                        colors.textSecondary
+                                }
+                            ]}
                         >
 
                             ⏱ {recipe.durationMin} min
 
                         </Text>
 
-                        <Text
-                            style={[
-                                styles.difficulty,
-                                {
-                                    color: colors.primary
-                                }
-                            ]}
-                        >
+                        <Badge
 
-                            {difficultyLabels[
-                                recipe.difficulty
-                            ]}
+                            label={
+                                difficultyLabels[
+                                    recipe.difficulty
+                                ]
+                            }
 
-                        </Text>
+                            variant={
+                                difficultyVariants[
+                                    recipe.difficulty
+                                ]
+                            }
+                        />
 
                     </View>
 
@@ -175,7 +229,10 @@ function RecipeListCard(props: RecipeListCardProps) {
 
             </Pressable>
 
+            {/* Gestion des favoris */}
+
             <FavoriteButton
+
                 recipeId={recipe.id}
             />
 
@@ -219,9 +276,18 @@ const styles = StyleSheet.create({
 
         borderRadius: 12,
 
+        overflow: "hidden",
+
         alignItems: "center",
 
         justifyContent: "center"
+    },
+
+    recipePhoto: {
+
+        width: "100%",
+
+        height: "100%"
     },
 
     emoji: {
@@ -256,14 +322,14 @@ const styles = StyleSheet.create({
 
         flexWrap: "wrap",
 
+        alignItems: "center",
+
         gap: spacing.sm
     },
 
-    difficulty: {
+    duration: {
 
-        fontSize: 12,
-
-        fontWeight: "600"
+        fontSize: 12
     }
 })
 

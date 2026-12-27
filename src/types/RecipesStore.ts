@@ -31,12 +31,18 @@ type RecipesState = {
     error: string | null
 
     simulateErrors: boolean
-
+pendingJournalRecipe: Recipe | null
     lastRequest: RecipesRequest | null
 }
 
 type RecipesActions = {
-
+getCatalogForSelection: () => Promise<Recipe[]>
+setPendingJournalRecipe: (
+    recipe: Recipe | null
+) => void
+resolveRecipeById: (
+    id: string
+) => Promise<Recipe>
     loadRecipes: () => Promise<void>
 
     loadByCategory: (

@@ -1,8 +1,8 @@
-
 import React from "react"
 
 import {
     View,
+    Image,
     StyleSheet
 } from "react-native"
 
@@ -19,6 +19,10 @@ import {
 } from "@/constants/categories"
 
 import {
+    getRecipeImage
+} from "@/utils/recipeImages"
+
+import {
     useTheme
 } from "@/theme/ThemeContext"
 
@@ -27,7 +31,9 @@ import {
 } from "@/theme/spacing"
 
 import Text from "@/components/atomic-design/atoms/Text"
+
 import FavoriteButton from "@/components/atomic-design/molecules/FavoriteButton"
+
 const difficultyLabels: Record<Difficulty, string> = {
 
     facile: "Facile",
@@ -42,23 +48,33 @@ function RecipeDetailHeader(
 ) {
 
     const {
+
         recipe,
+
         servings = recipe.servings
+
     } = props
 
     const {
+
         colors,
+
         isDark
+
     } = useTheme()
 
     const category = categories.find(
         item => item.id === recipe.category
     )
 
+    const imageSource =
+        getRecipeImage(recipe.image)
+
     return (
+
         <View style={styles.container}>
 
-            {/* Illustration de la recette */}
+            {/* Image de la recette */}
 
             <View
                 style={[
@@ -68,7 +84,9 @@ function RecipeDetailHeader(
 
                             ? (
                                 isDark
+
                                     ? category.darkColor
+
                                     : category.lightColor
                             )
 
@@ -77,11 +95,26 @@ function RecipeDetailHeader(
                 ]}
             >
 
-                <Text style={styles.foodEmoji}>
+                {imageSource ? (
 
-                    {category?.emoji ?? "🍽️"}
+                    <Image
 
-                </Text>
+                        source={imageSource}
+
+                        style={styles.recipeImage}
+
+                        resizeMode="cover"
+                    />
+
+                ) : (
+
+                    <Text style={styles.foodEmoji}>
+
+                        {category?.emoji ?? "🍽️"}
+
+                    </Text>
+
+                )}
 
             </View>
 
@@ -103,27 +136,27 @@ function RecipeDetailHeader(
 
                 </Text>
 
-               <View style={styles.titleRow}>
+                {/* Titre et favoris */}
 
-    <Text
-        style={[
-            styles.title,
-            {
-                color: colors.text,
-                flex: 1
-            }
-        ]}
-    >
+                <View style={styles.titleRow}>
 
-        {recipe.title}
+                    <Text
+                        style={[
+                            styles.title,
+                            styles.flexFill, { color: colors.text }
+                        ]}
+                    >
 
-    </Text>
+                        {recipe.title}
 
-    <FavoriteButton
-        recipeId={recipe.id}
-    />
+                    </Text>
 
-</View>
+                    <FavoriteButton
+
+                        recipeId={recipe.id}
+                    />
+
+                </View>
 
                 <View style={styles.metadata}>
 
@@ -143,7 +176,9 @@ function RecipeDetailHeader(
                     >
 
                         <Text style={styles.icon}>
+
                             ⏱
+
                         </Text>
 
                         <Text
@@ -191,7 +226,9 @@ function RecipeDetailHeader(
                     >
 
                         <Text style={styles.icon}>
+
                             👨‍🍳
+
                         </Text>
 
                         <Text
@@ -241,7 +278,9 @@ function RecipeDetailHeader(
                     >
 
                         <Text style={styles.icon}>
+
                             👥
+
                         </Text>
 
                         <Text
@@ -268,7 +307,9 @@ function RecipeDetailHeader(
                         >
 
                             {servings === 1
+
                                 ? "Portion"
+
                                 : "Portions"}
 
                         </Text>
@@ -284,6 +325,8 @@ function RecipeDetailHeader(
 }
 
 const styles = StyleSheet.create({
+    flexFill: { flex: 1 },
+
 
     container: {
 
@@ -296,9 +339,18 @@ const styles = StyleSheet.create({
 
         borderRadius: 24,
 
+        overflow: "hidden",
+
         alignItems: "center",
 
         justifyContent: "center"
+    },
+
+    recipeImage: {
+
+        width: "100%",
+
+        height: "100%"
     },
 
     foodEmoji: {
@@ -326,23 +378,23 @@ const styles = StyleSheet.create({
 
     titleRow: {
 
-    flexDirection: "row",
+        flexDirection: "row",
 
-    alignItems: "center",
+        alignItems: "center",
 
-    justifyContent: "space-between",
+        justifyContent: "space-between",
 
-    gap: spacing.md
-},
+        gap: spacing.md
+    },
 
-title: {
+    title: {
 
-    fontSize: 28,
+        fontSize: 28,
 
-    lineHeight: 36,
+        lineHeight: 36,
 
-    fontWeight: "700"
-},
+        fontWeight: "700"
+    },
 
     metadata: {
 

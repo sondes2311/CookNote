@@ -400,10 +400,7 @@ function LoginScreen(props: LoginScreenProps) {
                     <Text
                         accessibilityLiveRegion="polite"
 
-                        style={{
-                            color: colors.error,
-                            fontSize: 14
-                        }}
+                        style={[styles.errorMessageSize, { color: colors.error }]}
                     >
                         {error}
                     </Text>
@@ -430,6 +427,8 @@ function LoginScreen(props: LoginScreenProps) {
 }
 
 const styles = StyleSheet.create({
+    errorMessageSize: { fontSize: 14 },
+
 
     field: {
 
