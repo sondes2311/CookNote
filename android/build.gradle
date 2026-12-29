@@ -7,14 +7,27 @@ buildscript {
         ndkVersion = "28.2.13676358"
         kotlinVersion = "2.3.21"
     }
+
     repositories {
         google()
         mavenCentral()
     }
+
     dependencies {
         classpath("com.android.tools.build:gradle")
         classpath("com.facebook.react:react-native-gradle-plugin")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
+    }
+}
+
+// Harmoniser le SDK de react-native-image-picker
+subprojects { subproject ->
+    if (subproject.name == "react-native-image-picker") {
+        subproject.plugins.withId("com.android.library") {
+            subproject.androidComponents.finalizeDsl { androidDsl ->
+                androidDsl.compileSdk = rootProject.ext.compileSdkVersion
+            }
+        }
     }
 }
 
